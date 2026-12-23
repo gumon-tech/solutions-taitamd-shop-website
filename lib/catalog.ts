@@ -83,12 +83,7 @@ export const CATALOG: CatalogCategory[] = CATALOG_DATA;
 export const MEDICAL_NOTICE =
   "For clients aged 18 and over. Results vary from person to person. Every treatment begins with a consultation to assess suitability; microblading and tattoo removal start with a consultation and patch test. Our practitioner licence is displayed in the shop and can be inspected on your visit.";
 
-export type MedicalCategory = CatalogCategory & {
-  /** A row that asks for a consultation: no price. Only for what may not be advertised by name. */
-  consultation?: { name: string; desc: string; message: string };
-};
-
-export const CATALOG_MEDICAL: MedicalCategory[] = [
+export const CATALOG_MEDICAL: CatalogCategory[] = [
   {
     slug: "injectables",
     title: "Cosmetic Injectables & Treatments",

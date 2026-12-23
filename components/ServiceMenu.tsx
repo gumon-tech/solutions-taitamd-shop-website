@@ -198,29 +198,6 @@ export default function ServiceMenu() {
                       </ul>
                     </li>
                   ))}
-                  {cat.consultation && (
-                    <li className="rounded-[22px] border border-ink/10 bg-ink/[0.03] p-5">
-                      <h4 className="font-semibold leading-snug text-ink">{cat.consultation.name}</h4>
-                      <a
-                        href={buildWhatsAppLink(cat.consultation.message, sourceForSlug(cat.slug))}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="group -mx-2 mt-3 flex items-center justify-between gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-gold/[0.07]"
-                        aria-label={`Book a ${cat.consultation.name}, on WhatsApp`}
-                      >
-                        <span className="text-sm text-ink/75">{cat.consultation.desc}</span>
-                        <span className="flex items-center gap-2">
-                          <span className="text-[11px] font-medium uppercase tracking-wide text-mist group-hover:text-[#25563e]">
-                            Book
-                          </span>
-                          <MessageCircle
-                            aria-hidden="true"
-                            className="h-4 w-4 text-mist transition-colors group-hover:text-[#25563e]"
-                          />
-                        </span>
-                      </a>
-                    </li>
-                  )}
                 </ul>
               </div>
             ))}
