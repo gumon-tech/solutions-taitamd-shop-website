@@ -6,8 +6,9 @@
 // - Nothing is pushed for Google until grantConsent() is called (a visitor's Accept, now or
 //   stored), and the first command ever pushed to dataLayer is the consent default (all denied).
 //   gtag.js itself is requested by Analytics.tsx only after the update to granted.
-// - Accept is measurement only: ad_storage and ad_user_data granted; ad_personalization
-//   (remarketing) and analytics_storage stay denied.
+// - Accept is measurement only: ad_storage, ad_user_data and analytics_storage granted;
+//   ad_personalization (remarketing) stays denied. analytics_storage was denied until
+//   2026-12-24, when Google Analytics was given its cookies after Accept (banner v4).
 // - Every access to web storage is wrapped: if storage fails there is no stored choice, and a
 //   choice that cannot be saved loads nothing.
 
@@ -47,7 +48,7 @@ const GRANTED = {
   ad_storage: "granted",
   ad_user_data: "granted",
   ad_personalization: "denied",
-  analytics_storage: "denied",
+  analytics_storage: "granted",
 } as const;
 
 declare global {

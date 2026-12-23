@@ -455,6 +455,9 @@ const edit = (x, fn) => {
   noC("services", "a note changed", S, edit(S, (s) => { s.categories[0].services[1].note = "Any stage welcome."; }), /note: may not/);
   noC("services", "a new service with a note", S, edit(S, (s) => s.categories[0].services.push({ name: "Couples Massage", note: "Call first.", variants: [v(60, 130)] })), /note: may not/);
   noC("services", "a medical treatment added", S, edit(S, (s) => s.categories[0].services.push({ name: "Botox Top-Up", variants: [v(30, 150)] })), /medical or aesthetic/);
+  for (const name of ["Lip Filler Top-Up", "Anti Wrinkle Injections", "Anti-Wrinkle Treatment", "Wrinkle Relaxing Session", "B12 Shot", "Lip Enhancement", "Microblading Brows", "Vitamin Shot", "HIFU Neck"]) {
+    noC("services", `a medical treatment added: ${name}`, S, edit(S, (s) => s.categories[0].services.push({ name, variants: [v(30, 60)] })), /medical or aesthetic/);
+  }
   noC("services", "a health claim in a new desc", S, edit(S, (s) => { s.categories[0].services[0].desc = "Firm pressure for lasting relief."; }), /health-result/);
   noC("services", "an unknown field", S, edit(S, (s) => { s.categories[0].services[0].badge = "New"; }), /unknown fields badge/);
   noC("services", "an emoji in an option", S, edit(S, (s) => { s.categories[0].services[0].variants[0].option = "Short \u{2728}"; }), /emoji/);

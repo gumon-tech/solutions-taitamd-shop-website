@@ -28,6 +28,9 @@ export default function CookiesPage() {
         Q-KWS-118).
         23 December 2026: the ad click reference kept after Accept (Q-KADS-014), key ttd-consent:v3.
         Set the date to the London day it actually goes live if that is not 23 December.
+        24 December 2026: analytics_storage granted on Accept, so _ga and _ga_R8SGQ58R5E are set
+        and listed again, key ttd-consent:v4. Set the date to the London day it actually goes
+        live if that is not 23 December.
       */}
       <p className="mt-2 text-sm text-mist">Effective 23 December 2026 · taitam-d.com</p>
 
@@ -65,9 +68,10 @@ export default function CookiesPage() {
             If you accept, the website loads Google&apos;s tag for Google Ads and Google
             Analytics. It is set up for measurement only: Google Ads may store the cookies
             below to link a visit to an ad click, so that we can see which of our ads lead to
-            WhatsApp enquiries, and{" "}
+            WhatsApp enquiries, and Google Analytics uses its own to count visits and to tell new
+            visitors from returning ones.{" "}
             <span className="text-ink">
-              Google does not use it to personalise the adverts you see
+              Google does not use any of this to personalise the adverts you see
             </span>
             .
             {LINKING
@@ -116,13 +120,13 @@ export default function CookiesPage() {
                   </td>
                 </tr>
                 {/*
-                  Re-measured 2026-11-25 for the basic-mode tag (Accept grants ad_storage and
-                  ad_user_data only; analytics_storage stays denied). Both routes, CLAUDE.md rule 2:
+                  Re-measured 2026-11-25 for the basic-mode tag (Accept then granted ad_storage and
+                  ad_user_data only; see the 2026-12-24 note above the _ga rows). Both routes, CLAUDE.md rule 2:
                   plain visit → Accept: _gcl_au (cookie, 90 days) + _gcl_ls (local storage);
                   ?gclid=TEST → Accept: _gcl_au + _gcl_aw (cookie, 90 days) + _gcl_ls.
                   Reject, or no answer, with or without gclid: nothing at all.
-                  _ga and _ga_R8SGQ58R5E no longer appear (analytics_storage denied), so their rows
-                  were removed. _gcl_au now reproduces on every accepted visit, which is the trigger
+                  Then _ga and _ga_R8SGQ58R5E no longer appeared (analytics_storage was denied), so their rows
+                  were removed. _gcl_au then reproduced on every accepted visit, which is the trigger
                   Q-KWS-013 set for adding it; its reserve wording ended "Does not identify you",
                   changed here (KWEB legal call, 2026-11-25) because an ad-click reference is an
                   online identifier under UK GDPR: we say what it does not contain instead.
@@ -156,7 +160,19 @@ export default function CookiesPage() {
                   </td>
                   <td className="py-2">90 days</td>
                 </tr>
-                <tr className={LINKING ? "border-b border-ink/10" : undefined}>
+                <tr className="border-b border-ink/10">
+                  <td className="py-2 pr-4"><code>_gcl_gs</code></td>
+                  <td className="py-2 pr-4">
+                    Only if you accept — and only when you arrived from a Google ad
+                  </td>
+                  <td className="py-2 pr-4">
+                    Google Ads — records that you arrived from a Google ad and which kind of
+                    ad, used with the cookie above to count an enquiry. It does not contain
+                    your name or contact details.
+                  </td>
+                  <td className="py-2">90 days</td>
+                </tr>
+                <tr className="border-b border-ink/10">
                   <td className="py-2 pr-4"><code>_gcl_ls</code></td>
                   <td className="py-2 pr-4">Only if you accept</td>
                   <td className="py-2 pr-4">
@@ -165,6 +181,33 @@ export default function CookiesPage() {
                     cleared. It does not contain your name or contact details.
                   </td>
                   <td className="py-2">90 days</td>
+                </tr>
+                {/*
+                  2026-12-24: Accept now grants analytics_storage (lib/consent.ts), so the two Google
+                  Analytics rows are back (the 2026-11-25 note above says why they had been removed).
+                  Measured 2026-12-24 on this build (hits blocked), plain visit, ?gclid= and ?wbraid=: both
+                  400 days, host-only; Reject deletes both. A full ad link (gad_source, gad_campaignid and a click
+                  id) also sets _gcl_gs, 90 days: that row is new, and test links must carry gad_source. Google Analytics holds events for about five
+                  seconds, so one collected just before Reject still leaves after it: "Changing your mind" says so.
+                */}
+                <tr className="border-b border-ink/10">
+                  <td className="py-2 pr-4"><code>_ga</code></td>
+                  <td className="py-2 pr-4">Only if you accept</td>
+                  <td className="py-2 pr-4">
+                    Google Analytics — a random number for this browser, used to tell new visitors
+                    from returning ones and to count visits. It does not contain your name or
+                    contact details.
+                  </td>
+                  <td className="py-2">400 days</td>
+                </tr>
+                <tr className={LINKING ? "border-b border-ink/10" : undefined}>
+                  <td className="py-2 pr-4"><code>_ga_R8SGQ58R5E</code></td>
+                  <td className="py-2 pr-4">Only if you accept</td>
+                  <td className="py-2 pr-4">
+                    Google Analytics — keeps track of the current visit, such as when it began and
+                    how many pages were viewed. It does not contain your name or contact details.
+                  </td>
+                  <td className="py-2">400 days</td>
                 </tr>
                 {/* Ours, not Google's: name from lib/clickstore.ts, days from lib/site.ts. */}
                 {LINKING && (
@@ -237,8 +280,8 @@ export default function CookiesPage() {
         <section>
           <h2 className="text-lg font-medium text-ink">Who else sees this data</h2>
           <p className="mt-2 text-mist">
-            If you accept, measurement data is shared with Google LLC (Google Ads, and
-            Google Analytics without cookies).
+            If you accept, measurement data is shared with Google LLC (Google Ads and
+            Google Analytics).
             {LINKING ? (
               <>
                 {" "}If you came from one of our Google ads and accepted, pressing a WhatsApp button,
@@ -266,7 +309,8 @@ export default function CookiesPage() {
             You can change your choice at any time with the button below or the Cookie
             settings link at the bottom of every page. If you change to Reject, this website
             stops Google&apos;s tag and deletes the Google cookies listed above
-            {LINKING ? " and the ad click reference" : ""} from this website. You can also clear this site&apos;s data in your browser settings.
+            {LINKING ? " and the ad click reference" : ""} from this website. Something you did on the page just
+            before that, such as scrolling, may still reach Google a few seconds later. You can also clear this site&apos;s data in your browser settings.
           </p>
           <ManageConsent />
         </section>

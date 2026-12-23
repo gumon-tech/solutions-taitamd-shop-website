@@ -112,7 +112,7 @@ micropigmentation · aesthetics (ข้อ 1.3) **แต่นั่นไม่
 | Eyelash extensions | 7 | 7 | 20-60 | ต้องนิ่งและสายตาดี ทำพร้อมงานอื่นไม่ได้ |
 | Body and spa | 5 | 5 | 25-60 | คิวกลาง |
 | Infrared sauna | 1 | 4 | 30-60 | ไม่ต้องมีคนอยู่ด้วย แต่ **ต้องมีคนเปิดเครื่องล่วงหน้า 45 นาที** (`lib/catalog.ts` blurb หมวด sauna) |
-| HIFU, SPMU, tattoo removal | 18 | 20 | 15-90 | ต้อง consultation ก่อนทุกราย เว็บบังคับปุ่มเป็น Consult ไม่ใช่ book (`components/ServiceMenu.tsx:21-26,195-197`) |
+| HIFU, SPMU, tattoo removal | 18 | 20 | 15-90 | ต้อง consultation ก่อนทุกราย ปุ่มบนเว็บเป็น Book ตั้งแต่ 24 ธ.ค. 2026 (Q-KWS-212) |
 
 ### 1.3 ช่องว่างที่เว็บฟ้องตัวเองอยู่แล้ว
 

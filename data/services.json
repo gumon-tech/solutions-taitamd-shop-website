@@ -354,7 +354,7 @@
           "name": "Foot Massage Express",
           "variants": [
             {
-              "minutes": 20,
+              "minutes": 15,
               "price": {
                 "gbp": 20,
                 "wasGbp": 25
@@ -979,8 +979,8 @@
             {
               "minutes": 30,
               "price": {
-                "gbp": 30,
-                "wasGbp": 35
+                "gbp": 35,
+                "wasGbp": 40
               },
               "treatwell_sku": null
             }
@@ -1019,7 +1019,8 @@
             {
               "minutes": 55,
               "price": {
-                "gbp": 45
+                "gbp": 45,
+                "wasGbp": 60
               },
               "treatwell_sku": null
             }
@@ -1031,7 +1032,8 @@
             {
               "minutes": 60,
               "price": {
-                "gbp": 65
+                "gbp": 65,
+                "wasGbp": 80
               },
               "treatwell_sku": null
             }
@@ -1043,7 +1045,8 @@
             {
               "minutes": 95,
               "price": {
-                "gbp": 65
+                "gbp": 65,
+                "wasGbp": 80
               },
               "treatwell_sku": null
             }
@@ -1055,7 +1058,8 @@
             {
               "minutes": 105,
               "price": {
-                "gbp": 80
+                "gbp": 80,
+                "wasGbp": 95
               },
               "treatwell_sku": null
             }
@@ -1276,7 +1280,7 @@
           "desc": "A relaxing deep-cleanse and deep-hydration facial.",
           "variants": [
             {
-              "minutes": 60,
+              "minutes": 55,
               "price": {
                 "gbp": 69,
                 "wasGbp": 79
@@ -1318,7 +1322,7 @@
           "desc": "Professional Eberlin skincare to rebalance and calm the skin.",
           "variants": [
             {
-              "minutes": 65,
+              "minutes": 60,
               "price": {
                 "gbp": 89,
                 "wasGbp": 99
@@ -1332,7 +1336,7 @@
           "desc": "Professional Eberlin skincare for deep hydration and glow.",
           "variants": [
             {
-              "minutes": 65,
+              "minutes": 60,
               "price": {
                 "gbp": 99,
                 "wasGbp": 119
@@ -1346,7 +1350,7 @@
           "desc": "Professional Eberlin brightening skincare for a more even tone.",
           "variants": [
             {
-              "minutes": 65,
+              "minutes": 60,
               "price": {
                 "gbp": 99,
                 "wasGbp": 119
@@ -1360,7 +1364,7 @@
           "desc": "Our most indulgent Eberlin facial, for radiance and firmness.",
           "variants": [
             {
-              "minutes": 95,
+              "minutes": 90,
               "price": {
                 "gbp": 120,
                 "wasGbp": 139
@@ -1774,7 +1778,7 @@
     {
       "slug": "brows",
       "title": "Brows, Lashes & Threading",
-      "blurb": "Threading, tinting, brow shaping and lash lifts.",
+      "blurb": "Threading, tinting and brow shaping.",
       "image": "/images/services/brows.jpg",
       "services": [
         {
@@ -1844,18 +1848,6 @@
               "minutes": 20,
               "price": {
                 "gbp": 20
-              },
-              "treatwell_sku": null
-            }
-          ]
-        },
-        {
-          "name": "Eyelash Perm & Tint",
-          "variants": [
-            {
-              "minutes": 50,
-              "price": {
-                "gbp": 45
               },
               "treatwell_sku": null
             }

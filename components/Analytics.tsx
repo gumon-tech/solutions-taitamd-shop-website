@@ -24,8 +24,8 @@ import { SOURCE_CAREERS, chatLinkWithTag, isWhatsAppBookingLink, readChatLinkTag
 // Google Consent Mode v2, BASIC implementation (ads-and-web-standard §1.3, 2026-11-25). Until the
 // visitor clicks Accept, now or on an earlier visit, nothing is requested from Google: no gtag.js,
 // no googletagmanager / google-analytics / doubleclick request, no cookieless ping. Reject leaves
-// it that way. Accept is measurement only: ad_storage and ad_user_data granted, ad_personalization
-// and analytics_storage denied (lib/consent.ts), then gtag.js loads once with the Google Ads tag
+// it that way. Accept is measurement only: ad_storage, ad_user_data and analytics_storage granted,
+// ad_personalization denied (lib/consent.ts), then gtag.js loads once with the Google Ads tag
 // and GA4. GA4 is for analysis only and is not the source of the Ads conversion (standard §1.5);
 // its lead events still fire, after Accept only, because KMKT keeps importing
 // whatsapp_booking_click until the Ads tag's own conversion has matched it for 14 days.
@@ -34,6 +34,8 @@ import { SOURCE_CAREERS, chatLinkWithTag, isWhatsAppBookingLink, readChatLinkTag
 // pings before consent, and Accept granted everything including ad_personalization. The banner
 // wording changed with it, so the stored key moved to ttd-consent:v2 and older answers are deleted.
 // v3 since 2026-12-23: the banner says the ad click reference is kept after Accept (lib/clickref.ts).
+// v4 since 2026-12-24: analytics_storage is granted on Accept, so GA4 sets _ga and _ga_<id>, and the
+// banner says that visits are measured including whether the visitor has been here before.
 export const GA_ID = "G-R8SGQ58R5E";
 const { tagId: ADS_ID, whatsappConversion, conversionValue, currency, clickRef, consentLayout } = SITE.googleAds;
 
@@ -437,7 +439,7 @@ export default function Analytics() {
         </Link>
       </div>
       <p id="cookie-banner-text" className={modal ? "mt-2 text-[15px] leading-normal" : "mt-0.5 text-sm leading-snug"}>
-        With your permission, we and Google use cookies to measure visits and our ads.{" "}
+        With your permission, we and Google use cookies to measure visits, including whether you have been here before, and our ads.{" "}
         {clickRef.endpoint
           ? `If you came from an ad, we also keep its click reference in your browser for up to ${clickRef.keepDays} days, share it with our booking assistant, and tell Google if you book or visit and what you paid. `
           : null}

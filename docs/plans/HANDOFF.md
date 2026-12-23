@@ -22,7 +22,16 @@ QR ใหม่สร้างจาก `qrencode`-เทียบเท่า: 
 ```
 เวลาทุกค่าที่เขียนลงไฟล์มาจาก `date -u` เท่านั้น (`stat -f '%Sm'` พิมพ์เวลาเครื่อง +07 ได้วันคนละวัน)
 
-## ล่าสุด 2026-12-23 · Q-KADS-014 เก็บรหัสคลิกหลัง Accept + กล่องเลือกคุกกี้ (KWEB@air)
+## ล่าสุด 2026-12-24 · เมนูตรง Treatwell ทุกหมวด + GA4 มีคุกกี้หลัง Accept (Q-KWS-212 · Q-KWEB-025 · KWEB@air)
+
+- เจ้าของสั่งคืนหมวดฉีด: /services/ มี Cosmetic Injectables พร้อมราคา เวลา และปุ่ม Book ⛔ ห้ามซ่อนกลับ · HIFU · SPMU · ลบรอยสัก เป็นปุ่ม Book ทั้งหมด · `MEDICAL_NOTICE` คงไว้
+- ข้อยกเว้นเดียว: Anti-Wrinkle Injections (โบทูลินัม · ยาที่ต้องมีใบสั่งแพทย์) ขึ้นเป็นแถวปรึกษา "Lines and Wrinkles" ไม่มีชื่อยาและราคา **รอคำตอบเจ้าของ** · Vitamin B&C injection (15 นาที £60) ยังไม่ขึ้นจนกว่าร้านจะตอบว่ามี B12 ไหม ระหว่างนี้จองผ่าน Vitamin Injections £60
+- เทียบกับวิดเจ็ต Treatwell สด 24 ธ.ค. แล้วแก้ 11 รายการ + เพิ่ม Patch Test £5 · ยังไม่พบบน Treatwell: Eyebrow Waxing & Tint £18 (คงไว้) · Eyelash Perm & Tint £45 (50 นาที หมวด brows และประโยคใน /lash-extensions-kings-cross/) เอาออกชั่วคราวเพราะร้านปิดรับ กาวหมดตั้งแต่ 3 ก.ย. ⇒ ใส่กลับเมื่อ Treatwell เปิด
+- หมวดฉีดเทียบกับ Treatwell สดแล้วหลังเปิดขายครบ 24 ธ.ค. ราคาและเวลาตรง
+- Accept ให้ `analytics_storage` เพิ่ม (`ad_personalization` ยัง denied) · key เป็น `ttd-consent:v4` ทุกคนถูกถามใหม่ · /privacy/ 1.4
+- คุกกี้วัดบน build นี้: `_ga` `_ga_R8SGQ58R5E` 400 วัน · ลิงก์โฆษณาเต็ม (`gad_source` + คลิกไอดี) มี `_gcl_gs` 90 วัน ⇒ ลิงก์ทดสอบต้องใส่ `gad_source` ด้วย · วัดซ้ำบน production หลัง deploy
+
+## ก่อนหน้า 2026-12-23 · Q-KADS-014 เก็บรหัสคลิกหลัง Accept + กล่องเลือกคุกกี้ (KWEB@air)
 
 - หลัง Accept เบราว์เซอร์เก็บ `ttd-ad-click` (ชนิด · รหัส · เวลามาถึง) ไม่เกิน `googleAds.clickRef.keepDays` = 30 วัน (`lib/clickstore.ts`) · Reject ถอน หรือยังไม่เลือก = ไม่เก็บไม่ส่ง · key ความยินยอมเป็น `ttd-consent:v3` ทุกคนถูกถามใหม่
 - แบนเนอร์เป็นกล่องที่ต้องเลือกก่อน (คำสั่งเจ้าของ 2026-12-23) · สลับด้วย `googleAds.consentLayout` `"modal"`/`"bar"` ใน `lib/site.ts` · /cookies /privacy /terms เป็นแถบเสมอ · Accept สีหลัก Reject เทามีขอบ เป็นคำสั่งเจ้าของ คำเคาะ L-12
@@ -52,6 +61,7 @@ QR ใหม่สร้างจาก `qrencode`-เทียบเท่า: 
 ## ก่อนหน้า 2026-11-25T16:57Z · มาตรฐานวัดผลโฆษณา §1 (KWEB@air ห้องใหม่ แทน local_a4d70ff2 ที่ปิดแล้ว)
 
 - main `24b5e1e` live (deploy run 45658933885 success) · มาตรฐาน `~/dev/gumon-marketing-hub/playbooks/ads-and-web-standard.md` §1 · ต้นแบบ solution-sst-website PR #31 #33 #38
+- (แทนด้วย consent v4 เมื่อ 2026-12-24: Accept เปิด analytics_storage และมี `_ga` กลับมา)
 - **Consent Mode v2 basic** (`components/Analytics.tsx` · `lib/consent.ts`): ก่อน Accept / Reject = ไม่มี request ถึง Google Ads/Analytics/บอท · Accept = ad_storage + ad_user_data เท่านั้น · key `ttd-consent:<consentVersion>` 182 วัน (ค่ารุ่นเก่าถูกลบ) · Cookie settings ที่ footer, /privacy, /cookies เปิดแบนเนอร์ซ้ำ ⇒ Reject ลบ `_gcl_*` `_ga*`
 - **Google Ads tag** `AW-18372517071` หลัง Accept (cookie_domain none) · conversion `AW-18372517071/XVeLCLK1uL8dEM-52bhE` "WhatsApp chat start (web)" £1 ทุกครั้งที่กดลิงก์แชต · ไม่ยิงกับ share / tel / `[web-CR]` · GA4 คงไว้เพื่อวิเคราะห์ (analytics_storage denied ⇒ cookieless) · KMKT ถอด GA4 conversion ออกจากบัญชีแล้ว
 - **[web-AD]** (`components/AdSource.tsx`): landing มี gclid/gbraid/wbraid หรือ utm google/cpc ⇒ ทุกปุ่มแชตยกเว้น `[web-CR]` · เก็บในหน่วยความจำหน้าเท่านั้น
@@ -208,7 +218,7 @@ token fine-grained ในซีเครต `shop-agent-env` (ต้องมี
 ครูนก        ใบปลิวซาวน่าเขียน "worth £35" แต่เมนูไม่มี £35 (30 นาที 1 คน £30 เดิม £40) · เว็บใช้ตามใบปลิว (Campaigns.tsx:56)
 เจ้าของ      W-18 · treatwell/ 14 ใบ เราถ่ายเองหรือของ Treatwell · founder-860x1260.jpg ลบได้ไหม (ดู QUEUE-WEB.md)
 OFFICE       FAQ 2 ข้อที่ยังไม่มี: จ่ายบัตร · บัตรของขวัญ ⇒ ได้คำตอบแล้วเติม components/ShopFaq.tsx ไฟล์เดียว
-OFFICE+เจ้าของ  วิดเจ็ต Treatwell บน /book/ แสดง Botox · ทางปิดคือ OFFICE ซ่อนรายการใน Treatwell Connect (ไม่แก้โค้ด)
+OFFICE+เจ้าของ  วิดเจ็ต Treatwell บน /book/ แสดง Botox · ปิดแล้ว: เจ้าของสั่งเปิดกลับ 2026-12-24 (Q-KWS-212)
 MKT          geo / Search Console (MKT รอสิทธิ์)
 ```
 **ภาพ AI เหลือ 1 ใบ** `public/images/contact/contact-ritual-gemini.jpg` ใน `components/Contact.tsx` — เปลี่ยนเมื่อมีรูปจริง ไม่มีนาฬิกา (WS เคาะใน Q-SHOP-020)

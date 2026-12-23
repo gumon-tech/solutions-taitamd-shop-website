@@ -25,7 +25,7 @@ export const CONCERNS = Object.keys(TOP);
 // service menu). `tokens`: the {{name}} placeholders the site's validator replaces in that file (any other brace is
 // refused; undefined = not checked, as for promotions). `content`: the newer content files, where "therapist" is an
 // ordinary word and < > are refused as the validators do. `medical`: the service menu, where no medical or aesthetic
-// treatment may be added (those are ruled on in lib/catalog.ts, not data).
+// treatment may be added (they are listed in lib/catalog.ts, under the notice).
 const TEXT = {
   promotions: { pound: true },
   closures: { pound: false, tokens: [], content: true },
@@ -86,9 +86,10 @@ const WEB_TAG = /\[web-/i;
 const HEALTH =
   /\b(detox\w*|toxins?|circulation|pain\w*|ache\w*|headache\w*|stress\w*|swell\w*|immun\w*|inflammation|cure\w*|heal\w*|relie\w*|tension|sleep\w*|therap\w*|recover\w*|muscle\w*|well-?being|anxiety|depression|insomnia|arthritis|sciatica|migraines?|fatigue|injur\w*|rehab\w*|alleviat\w*|remed\w*|rheumat\w*|fibromyalgia|eczema|asthma|diabet\w*|cancer|covid|stiff\w*|sore\w*|cramp\w*|spasm\w*|chronic|symptom\w*|diagnos\w*|illness|disease|medical|clinical|physio\w*|chiropract\w*|osteo\w*|blood pressure|joints|posture|knot\w*|back problem\w*|lymph\w*|drainage|weight|slim\w*|digest\w*|energ\w*|hormon\w*|breath\w*|nerve\w*|tight\w*)\b/i;
 const HEALTH_ALL = new RegExp(HEALTH.source, "gi");
-// Treatments that are medical or aesthetic procedures (Q-LAW-046): never added through the service menu file.
+// Medical and aesthetic treatments are sold on the site (owner's order 2026-12-24, Q-KWS-212), from lib/catalog.ts, where the
+// 18+ and consultation notice stands above them. The categories of data/services.json never show that notice, so none is added here.
 const MEDICAL =
-  /\b(botox|botulinum|anti-?wrinkle|inject\w*|filler\w*|hifu|micro-?needl\w*|tattoo removal|laser|prp|mesotherap\w*|skin ?boosters?|spmu|micropigment\w*|semi-?permanent|permanent make-?up|dermal|chemical peel\w*|lipo\w*|fat dissolv\w*|iv drip\w*|vitamin injections?)\b/i;
+  /\b(botox|botulinum|dysport|azzalure|bocouture|xeomin|anti[- ]?wrinkle|wrinkle[- ]relax\w*|b-?12|inject\w*|filler\w*|hifu|micro-?needl\w*|tattoo removal|laser|prp|mesotherap\w*|skin ?boosters?|spmu|micropigment\w*|semi-?permanent|permanent make-?up|dermal|chemical peel\w*|lipo\w*|fat dissolv\w*|iv drip\w*|vitamin (?:injections?|shots?|drips?)|microblad\w*|enhancement)\b/i;
 // The shop's own name is not a claim.
 const SHOP_NAMES = [/Taitam-D Massage & Beauty/gi, /Taitam-D/gi];
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -115,7 +116,7 @@ export function textProblems(at, strings, staffNames = [], opts = TEXT.promotion
   const text = fields.join(" \n ").replace(/\s+/g, " ");
   if (opts.content && /[<>]/.test(text)) out.push(`${at}: < or > (the site never renders HTML from data)`);
   if (!opts.pound && /[£€$]/.test(text)) out.push(`${at}: a price or currency sign (prices live in data/services.json)`);
-  if (opts.medical && MEDICAL.test(text)) out.push(`${at}: a medical or aesthetic treatment "${MEDICAL.exec(text)[0]}" (those stay in lib/catalog.ts)`);
+  if (opts.medical && MEDICAL.test(text)) out.push(`${at}: a medical or aesthetic treatment "${MEDICAL.exec(text)[0]}" (add it in lib/catalog.ts, under the 18+ notice)`);
   if (THAI.test(text)) out.push(`${at}: Thai script (the public text is English)`);
   if (EMOJI.test(text)) out.push(`${at}: an emoji`);
   const odd = [...text.replace(/\s/g, "")].filter((c) => !ALLOWED_CHAR.test(c) && !THAI.test(c) && !EMOJI.test(c));

@@ -23,6 +23,7 @@ export const SOURCE_BY_SLUG: Record<string, string> = {
   sauna: "B",
   lashes: "L",
   brows: "L",
+  injectables: "A",
   hifu: "A",
   spmu: "A",
   "tattoo-removal": "A",
