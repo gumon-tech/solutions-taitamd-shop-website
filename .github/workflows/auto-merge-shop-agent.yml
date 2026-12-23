@@ -38,9 +38,14 @@ name: Merge shop system data changes
 #   merge  needs check, only for shop-agent/* pull requests that are not drafts: no checkout, no npm. Rule 5 first.
 #   report comments on a failed check of a shop-agent/* pull request.
 #
-# pull_request_target is deliberate: the workflow definition always comes from main, so a pull request cannot edit this
-# file to skip a check. The pull request's own code is never trusted: rule 2 means it can only change one JSON file
-# (and add pictures, which nothing executes).
+# The trigger is pull_request, the same as in the Sri Siam site repository. It was pull_request_target, which worked on
+# 18 Nov 2026 and then stopped: GitHub's default policy blocks that event in public repositories, and every run seen from
+# 23 Dec 2026 ended in startup_failure. The workflow definition now comes from the pull request's merge commit, so a
+# branch that edits this file could drop the rules. That gives nobody new rights: only those who can already push here can
+# open a branch inside this repository, and a pull request from a fork gets a read-only token and is skipped by the check
+# job. The shop system's own token should not have the Workflows permission. Do not rely on site-check alone in a ruleset.
+# GitHub starts no pull_request run while the pull request conflicts with main, so there is no failure comment either:
+# rebuild the branch from the current main.
 #
 # A merge made with GITHUB_TOKEN does not start other workflows, so the merge job starts nextjs.yml (the Pages deploy)
 # by workflow_dispatch, the one event GITHUB_TOKEN may trigger. If main ever gets a rule that needs a review, the merge
@@ -53,7 +58,7 @@ name: Merge shop system data changes
 # current main could not be read) | reason=refused (GitHub refused the merge).
 # A run that was replaced by a newer commit on the pull request (the system edits its branch) stays silent.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize, ready_for_review]
     branches: [main]
 
@@ -77,9 +82,7 @@ jobs:
       SHA: ${{ github.event.pull_request.head.sha }}
       HEAD_REF: ${{ github.event.pull_request.head.ref }}
     steps:
-      # A pull request from a person: none of its code runs here. pull_request_target hands every job a runtime token
-      # that can write to the Actions cache, so running npm ci or next build from an unchecked branch could plant a
-      # cache entry for a later run to restore. visual-gate.yml already builds such pull requests under pull_request.
+      # A pull request from a person: none of its code runs here, visual-gate.yml already builds such pull requests.
       # This job still runs and succeeds, so site-check exists on every pull request.
       - name: Not a shop-agent pull request, nothing runs here (visual-gate.yml builds it)
         if: ${{ !startsWith(github.event.pull_request.head.ref, 'shop-agent/') }}
