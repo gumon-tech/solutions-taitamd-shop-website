@@ -120,7 +120,7 @@ export const SITE = {
       // For the privacy notice; these are the bot's numbers (KBOT), not the website's.
       unclaimedDays: 8, // a code nobody messages with is deleted after this
       maxDays: 90, // any other click reference is cleared within this long after the WhatsApp press, reported or not
-      serverLogMonths: 12, // the bot's security logs (IP address, browser details)
+      serverLogMonths: 13, // the bot's security logs (IP address, browser details): 365 days, backup copies up to about 387
     },
   },
 

@@ -49,9 +49,10 @@ export default function PrivacyPage() {
         1.4: after Accept, Google Analytics also recognises the browser on a later visit
         (analytics_storage granted, banner v4). This room's own ruling, 2026-12-24. Set the date to
         the London day it actually goes live if that is not 23 December.
+        1.5: the booking system's security logs are kept for up to 13 months, backup copies included.
       */}
       <p className="mt-2 text-sm text-mist">
-        Version 1.4 · Effective 23 December 2026 · taitam-d.com
+        Version 1.5 · Effective 23 December 2026 · taitam-d.com
       </p>
 
       <div className="mt-8 space-y-8 text-sm leading-relaxed text-ink/90">
@@ -223,8 +224,8 @@ export default function PrivacyPage() {
                 It does not send your name, your phone number or your message.
               </span>{" "}
               As with any request over the internet, our booking assistant also receives your
-              IP address and details of your browser. These are kept in its security logs for{" "}
-              {CLICK_REF.serverLogMonths} months and are not stored with the click reference.
+              IP address and details of your browser. These are kept in its security logs, including
+              backup copies, for up to {CLICK_REF.serverLogMonths} months and are not stored with the click reference.
             </p>
             <p className="mt-2 text-mist">
               So that this still works if you open another page or come back later, the website
