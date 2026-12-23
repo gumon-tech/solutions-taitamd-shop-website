@@ -30,9 +30,9 @@ export default function CookiesPage() {
         Set the date to the London day it actually goes live if that is not 23 December.
         24 December 2026: analytics_storage granted on Accept, so _ga and _ga_R8SGQ58R5E are set
         and listed again, key ttd-consent:v4. Set the date to the London day it actually goes
-        live if that is not 24 December.
+        live if that is not 23 December.
       */}
-      <p className="mt-2 text-sm text-mist">Effective 24 December 2026 · taitam-d.com</p>
+      <p className="mt-2 text-sm text-mist">Effective 23 December 2026 · taitam-d.com</p>
 
       <div className="mt-8 space-y-8 text-sm leading-relaxed text-ink/90">
         <section>

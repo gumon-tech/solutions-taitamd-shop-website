@@ -48,10 +48,10 @@ export default function PrivacyPage() {
       {/*
         1.4: after Accept, Google Analytics also recognises the browser on a later visit
         (analytics_storage granted, banner v4). This room's own ruling, 2026-12-24. Set the date to
-        the London day it actually goes live if that is not 24 December.
+        the London day it actually goes live if that is not 23 December.
       */}
       <p className="mt-2 text-sm text-mist">
-        Version 1.4 · Effective 24 December 2026 · taitam-d.com
+        Version 1.4 · Effective 23 December 2026 · taitam-d.com
       </p>
 
       <div className="mt-8 space-y-8 text-sm leading-relaxed text-ink/90">
