@@ -22,7 +22,13 @@ QR ใหม่สร้างจาก `qrencode`-เทียบเท่า: 
 ```
 เวลาทุกค่าที่เขียนลงไฟล์มาจาก `date -u` เท่านั้น (`stat -f '%Sm'` พิมพ์เวลาเครื่อง +07 ได้วันคนละวัน)
 
-## ล่าสุด 2026-12-23 · Q-KADS-014 เก็บรหัสคลิกหลัง Accept + กล่องเลือกคุกกี้ (KWEB@air)
+## ล่าสุด 2026-12-24 · A52 ปุ่มจอง HIFU/ลบรอยสัก + GA4 มีคุกกี้หลัง Accept (Q-KWEB-025 · KWEB@air)
+
+- /services/ หมวด `hifu` และ `tattoo-removal` ปุ่มเป็น "Book" ส่งข้อความจอง (บริการจองบน Treatwell ได้อยู่แล้ว · มติ A52) · `spmu` ยังเป็น "Consult" **รอคำตอบจากร้าน** · สลับด้วยฟิลด์ `action` ใน `lib/catalog.ts` · `MEDICAL_NOTICE` คงเดิม
+- Accept ให้ `analytics_storage` เพิ่ม (`ad_personalization` ยัง denied) · key ความยินยอมเป็น `ttd-consent:v4` ทุกคนถูกถามใหม่ · `_ga` `_ga_R8SGQ58R5E` กลับเข้าตาราง /cookies/ · /privacy/ 1.4
+- อายุ 400 วันในตารางยังไม่ได้วัดบน production ⇒ วัดหลัง deploy (กฎข้อ 2 · เส้นทาง gclid ด้วย ดูว่ามี `_gac_*` ไหม)
+
+## ก่อนหน้า 2026-12-23 · Q-KADS-014 เก็บรหัสคลิกหลัง Accept + กล่องเลือกคุกกี้ (KWEB@air)
 
 - หลัง Accept เบราว์เซอร์เก็บ `ttd-ad-click` (ชนิด · รหัส · เวลามาถึง) ไม่เกิน `googleAds.clickRef.keepDays` = 30 วัน (`lib/clickstore.ts`) · Reject ถอน หรือยังไม่เลือก = ไม่เก็บไม่ส่ง · key ความยินยอมเป็น `ttd-consent:v3` ทุกคนถูกถามใหม่
 - แบนเนอร์เป็นกล่องที่ต้องเลือกก่อน (คำสั่งเจ้าของ 2026-12-23) · สลับด้วย `googleAds.consentLayout` `"modal"`/`"bar"` ใน `lib/site.ts` · /cookies /privacy /terms เป็นแถบเสมอ · Accept สีหลัก Reject เทามีขอบ เป็นคำสั่งเจ้าของ คำเคาะ L-12

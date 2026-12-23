@@ -16,11 +16,12 @@ import {
   SOURCE_PRODUCT,
   SOURCE_BY_SLUG,
 } from "@/lib/whatsapp";
-import ServicePriceGrid from "@/components/ServicePriceGrid";
+import ServicePriceGrid, { bookMessage } from "@/components/ServicePriceGrid";
 
-// Medical / aesthetic rows never book the treatment directly (Q-LAW-046):
-// the enquiry asks for a consultation, and still names the exact option + price
-// so the team knows what the client is considering.
+// For medical / aesthetic categories whose `action` is "consult" (lib/catalog.ts): the enquiry
+// asks for a consultation (Q-LAW-046), and still names the exact option + price so the team
+// knows what the client is considering. Until 2026-12-24 every medical row did this; hifu and
+// tattoo-removal now book, being already bookable on Treatwell (ruling A52, Q-KWEB-025).
 function consultMessage(service: string, v: Variant) {
   return `Hi Taitam-D, I’d like to book a consultation about ${serviceEnquiryLabel(service, v)}. Please share availability.`;
 }
@@ -140,7 +141,8 @@ export default function ServiceMenu() {
         ))}
 
         {/* Advanced aesthetics — Q-LAW-046. Group 3 with prices under the mandatory
-            notice (button = consultation); group 2 by name only, no price. */}
+            notice (button = the category's `action`, book or consultation; A52, Q-KWEB-025,
+            2026-12-24); group 2 by name only, no price. */}
         <div id="aesthetics" className="scroll-mt-28">
           <header className="border-b border-ink/10 pb-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -178,11 +180,14 @@ export default function ServiceMenu() {
                         {svc.variants.map((v, i) => (
                           <li key={i}>
                             <a
-                              href={buildWhatsAppLink(consultMessage(svc.name, v), sourceForSlug(cat.slug))}
+                              href={buildWhatsAppLink(
+                                (cat.action === "book" ? bookMessage : consultMessage)(svc.name, v),
+                                sourceForSlug(cat.slug),
+                              )}
                               target="_blank"
                               rel="noreferrer"
                               className="group -mx-2 flex items-center justify-between gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-gold/[0.07]"
-                              aria-label={`Book a consultation about ${svc.name}, ${variantLabel(v)}, £${v.price.gbp}, on WhatsApp`}
+                              aria-label={`${cat.action === "book" ? "Book" : "Book a consultation about"} ${svc.name}, ${variantLabel(v)}, £${v.price.gbp}, on WhatsApp`}
                             >
                               <span className="text-sm text-ink/75">{variantLabel(v)}</span>
                               <span className="flex items-center gap-2">
@@ -193,7 +198,7 @@ export default function ServiceMenu() {
                                   <span className="font-semibold text-ink">£{v.price.gbp}</span>
                                 </span>
                                 <span className="text-[11px] font-medium uppercase tracking-wide text-mist group-hover:text-[#25563e]">
-                                  Consult
+                                  {cat.action === "book" ? "Book" : "Consult"}
                                 </span>
                                 <MessageCircle
                                   aria-hidden="true"

@@ -45,8 +45,13 @@ export default function PrivacyPage() {
         the booking assistant counts it. This room's own ruling, 2026-12-23. Set the date to the
         London day it actually goes live if that is not 23 December.
       */}
+      {/*
+        1.4: after Accept, Google Analytics also recognises the browser on a later visit
+        (analytics_storage granted, banner v4). This room's own ruling, 2026-12-24. Set the date to
+        the London day it actually goes live if that is not 24 December.
+      */}
       <p className="mt-2 text-sm text-mist">
-        Version 1.3 · Effective 23 December 2026 · taitam-d.com
+        Version 1.4 · Effective 24 December 2026 · taitam-d.com
       </p>
 
       <div className="mt-8 space-y-8 text-sm leading-relaxed text-ink/90">
@@ -127,10 +132,11 @@ export default function PrivacyPage() {
           below, which sends Google the click reference only.
 
           Written to the code, 2026-11-25: components/Analytics.tsx (basic Consent Mode: nothing
-          from Google before Accept; Accept grants ad_storage and ad_user_data only), AdSource.tsx
+          from Google before Accept; ad_personalization is never granted), AdSource.tsx
           ([web-AD], module memory only), lib/clickref.ts (the code and the POST) and, since
-          2026-12-23, lib/clickstore.ts (the click reference kept after Accept). Change the code
-          and this section in the same commit.
+          2026-12-23, lib/clickstore.ts (the click reference kept after Accept). Since 2026-12-24
+          Accept also grants analytics_storage (lib/consent.ts). Change the code and this section
+          in the same commit.
         */}
         <section>
           <h2 className="text-lg font-medium text-ink">This website and Google Ads</h2>
@@ -160,7 +166,9 @@ export default function PrivacyPage() {
             on your device, and receives your IP address and details of your visit: the pages
             you view, your browser and device, and each press of one of our WhatsApp, phone or
             share buttons, with the message the button types for you but not anything you add. We use this to count visits and to
-            learn which of our Google ads lead to WhatsApp enquiries. The tag is set up so that
+            learn which of our Google ads lead to WhatsApp enquiries. Google Analytics
+            also recognises your browser on a later visit, so that we can tell new visitors from
+            returning ones and see which pages people read before they message us. The tag is set up so that
             Google does not use it to personalise the adverts you see. Google may also set cookies
             on its own domains, which this website cannot read or delete. Google handles this under
             its own privacy policy and may process it outside the UK, including in the United
@@ -183,7 +191,8 @@ export default function PrivacyPage() {
             You can change your mind at any time with Cookie settings, here or at the bottom of
             every page. If you change to Reject, this website stops Google&rsquo;s tag and
             deletes the Google cookies it set on this website
-            {LINKING ? ", and the ad click reference described below" : ""}. Google&rsquo;s own controls for
+            {LINKING ? ", and the ad click reference described below" : ""}. Something you did on the page just before
+            that, such as scrolling, may still reach Google a few seconds later. Google&rsquo;s own controls for
             your account are at myadcenter.google.com.
           </p>
           <CookieSettingsButton className="mt-3 rounded-full border border-gold/40 text-gold text-sm px-5 py-2 hover:border-gold hover:text-gold2 transition">

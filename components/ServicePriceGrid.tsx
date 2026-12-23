@@ -2,7 +2,7 @@ import { MessageCircle } from "lucide-react";
 import { variantLabel, serviceEnquiryLabel, type Service, type Variant } from "@/lib/catalog";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
-function bookMessage(service: string, v: Variant) {
+export function bookMessage(service: string, v: Variant) {
   return `Hi Taitam-D, I’d like to book ${serviceEnquiryLabel(service, v)}. Please share availability.`;
 }
 
@@ -16,9 +16,11 @@ function bookMessage(service: string, v: Variant) {
  * landing page's whole purpose is to be counted apart from the same treatments listed
  * on /services/. Same rows, same prices, different letter on the way out.
  *
- * The medical rows in ServiceMenu deliberately do NOT use this: they carry a Consult
- * label and ask for a consultation instead of a booking (Q-LAW-046), and folding that
- * difference in behind a flag would hide the one thing about them that matters.
+ * The medical rows in ServiceMenu deliberately do NOT use this: they sit under the mandatory
+ * notice (Q-LAW-046), carry a visible Book or Consult label set per category, and folding that
+ * difference in behind a flag would hide the one thing about them that matters. Since
+ * 2026-12-24 the rows that book (ruling A52, Q-KWEB-025: already bookable on Treatwell) send
+ * the same message as here, from bookMessage.
  */
 export default function ServicePriceGrid({
   services,

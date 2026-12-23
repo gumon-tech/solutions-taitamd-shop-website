@@ -98,7 +98,9 @@ export const SITE = {
     // Accept counts only for the words it was given to: change the banner's meaning, bump this.
     // v3 (2026-12-23): the banner now says the ad click reference is kept in the browser and that
     // we tell Google about a booking or visit and what was paid. Everyone is asked again, and nothing is stored until they accept the new words.
-    consentVersion: "v3",
+    // v4 (2026-12-24): the banner now says that it recognises returning visitors (Google Analytics
+    // gets its cookies after Accept), so everyone is asked again.
+    consentVersion: "v4",
     // How the choice is asked for (components/Analytics.tsx): "modal" = a box to answer before going
     // on (owner's order, 2026-12-23), "bar" = a banner the visitor can leave unanswered. Same words,
     // so switching needs no new consentVersion; /privacy and /cookies follow it by themselves.

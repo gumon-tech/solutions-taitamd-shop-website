@@ -23,6 +23,9 @@
 //   ruled it need not be published on the site — the site says "verify in store".
 //   So: group 3 renders WITH prices + the mandatory notice; group 2 renders as
 //   consultation-only (no price, no book button); group 1 is never rendered.
+//   Changed 2026-12-24 (ruling A52, Q-KWEB-025): HIFU & skin treatments and tattoo removal
+//   now BOOK the treatment, because they are already bookable on Treatwell. The notice and
+//   blurbs stay. SPMU / microblading still asks for a consultation, waiting for the shop.
 // - Internal "NOT ON TREATWELL / NOT ON WIDGET" rows are excluded on purpose
 //   (Bupa massages, internal body waxing, internal eyelash perming, free henna).
 
@@ -88,8 +91,11 @@ export const CATALOG: CatalogCategory[] = CATALOG_DATA;
 
 
 // ---------------------------------------------------------------------------
-// Group 3 per Q-LAW-046 — rendered WITH prices, under MEDICAL_NOTICE, and the button
-// books a CONSULTATION, never the treatment. Owner confirmed clause E 2026-08-18.
+// Group 3 per Q-LAW-046 — rendered WITH prices, under MEDICAL_NOTICE. Owner confirmed clause E
+// 2026-08-18. What the button asks for is set per category (`action`). Until 2026-12-24 every
+// category here asked for a CONSULTATION; from then hifu and tattoo-removal BOOK, because these
+// services are already bookable on Treatwell (ruling A52, Q-KWEB-025). spmu is unchanged,
+// waiting for the shop's answer.
 // ---------------------------------------------------------------------------
 export const MEDICAL_NOTICE =
   "For clients aged 18 and over. Results vary from person to person. Every treatment begins with a consultation to assess suitability; microblading and tattoo removal start with a consultation and patch test. Our practitioner licence is displayed in the shop and can be inspected on your visit.";
@@ -115,9 +121,15 @@ export const CONSULTATION_ONLY: { title: string; blurb: string; items: string[] 
   ],
 };
 
-export const CATALOG_MEDICAL: CatalogCategory[] = [
+export type MedicalCategory = CatalogCategory & {
+  /** "book" = the row books the treatment; "consult" = it asks for a consultation. */
+  action: "book" | "consult";
+};
+
+export const CATALOG_MEDICAL: MedicalCategory[] = [
   {
     slug: "hifu",
+    action: "book",
     title: "HIFU & Skin Treatments",
     blurb: "Non-surgical skin tightening and rejuvenation. Consultation first.",
     services: [
@@ -133,6 +145,7 @@ export const CATALOG_MEDICAL: CatalogCategory[] = [
   },
   {
     slug: "spmu",
+    action: "consult",
     title: "Semi-Permanent Make-up",
     blurb: "Microblading and cosmetic tattooing for brows, eyeliner and lips. Consultation and patch test first.",
     services: [
@@ -149,6 +162,7 @@ export const CATALOG_MEDICAL: CatalogCategory[] = [
   },
   {
     slug: "tattoo-removal",
+    action: "book",
     title: "Tattoo Removal",
     blurb: "Laser tattoo removal. Consultation and patch test before any session.",
     services: [
