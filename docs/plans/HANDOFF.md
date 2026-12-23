@@ -29,6 +29,7 @@ QR ใหม่สร้างจาก `qrencode`-เทียบเท่า: 
 1. ตัวรวมงานของบอทซ่อมแล้ว (PR 19 · ใช้ `pull_request` เพราะ GitHub กัน `pull_request_target` ในรีโป public) · เหลือดู PR จริงของบอทใบแรกว่ารวมและ deploy เองได้
 2. กลุ่มฉีดขึ้นครบ 13 รายการแล้ว (PR 18) รวม Anti-Wrinkle Injections £120 และ Vitamin B & C £60 · คุณคมเพชรยืนยันเอง 24 ธ.ค. 2026 ⛔ อย่าถามซ้ำ ห้ามซ่อนกลับ ห้ามใส่ชื่อยา
 3. ส่งผลให้ KWS แล้ว (ท้ายใบ Q-KWEB-025)
+   · privacy (TTD รุ่น 1.5 และ SST): log ความปลอดภัยของระบบจองเก็บไม่เกิน 13 เดือนรวมสำเนาสำรอง (หลัก 365 วัน · สำเนาลบรายสัปดาห์เมื่อเกิน 380 วัน จาก `gumon-cluster-watchdog/deploy/logs`) · `ad_personalization` เป็น denied ทั้งสองเว็บและบอกไว้แล้ว
 4. คิวถัดไป: Q-KWS-208 (`machines/komphet-air/queue/ALL` · แก้ SST `scripts/check-site.mjs` และเปิดด่านห้ามรหัสห้องใน CI) → Q-KADS-016 (ตอบอย่างเดียว ลง `machines/tongo/queue/TBIL/ack/Q-KADS-016/KWEB@komphet-air.md`) → Q-GTM-008
 5. 30 ธ.ค. 18:30 (+07) มีงานตั้งเวลา `kweb-web-chat-check-after-cookie-box` ตรวจแชตจากเว็บหลังมีกล่องคุกกี้ · ผ่านแล้วค่อยลบกิ่ง `claude/rollback-ad-click` ทั้งสองรีโป
 6. Eyelash Perm & Tint £45 ใส่กลับเมื่อ Treatwell เปิดขาย
