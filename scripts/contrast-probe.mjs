@@ -146,8 +146,8 @@ await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFac
 await send("Page.navigate", { url });
 await sleep(6000);
 
-// Same preamble as the screenshot script: decline consent (the bar is fixed over the bottom of
-// every viewport and is not under test), then scroll the page once so framer-motion's
+// Same preamble as the screenshot script: reject on the cookie box (it covers the page and is
+// not under test), then scroll the page once so framer-motion's
 // whileInView sections are actually painted before anything is measured.
 const pageHeight = await evaluate(`(async () => {
   // Stop the reveal animation dead before anything is measured.
@@ -170,7 +170,7 @@ const pageHeight = await evaluate(`(async () => {
   const kill = document.createElement("style");
   kill.textContent = '[style*="opacity"],[style*="filter"],[style*="transform"]{opacity:1!important;filter:none!important;transform:none!important}*{animation:none!important;transition:none!important}';
   document.head.appendChild(kill);
-  const btn = [...document.querySelectorAll("button")].find((b) => /decline/i.test(b.textContent));
+  const btn = [...document.querySelectorAll("button")].find((b) => /^(reject|decline)$/i.test(b.textContent.trim()));
   if (btn) btn.click();
   document.querySelectorAll("img").forEach((i) => { i.loading = "eager"; });
   const H = document.body.scrollHeight;

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   CONSENT_STORAGE_KEY,
   clearGoogleStorage,
@@ -9,7 +10,9 @@ import {
   dropOldChoices,
   grantConsent,
   gtag,
+  otherVersionChoice,
   readChoice,
+  storageReadable,
   writeChoice,
   type Choice,
 } from "@/lib/consent";
@@ -30,8 +33,9 @@ import { SOURCE_CAREERS, chatLinkWithTag, isWhatsAppBookingLink, readChatLinkTag
 // Until 2026-11-25 this file ran ADVANCED mode: the tag loaded on every visit and sent cookieless
 // pings before consent, and Accept granted everything including ad_personalization. The banner
 // wording changed with it, so the stored key moved to ttd-consent:v2 and older answers are deleted.
+// v3 since 2026-12-23: the banner says the ad click reference is kept after Accept (lib/clickref.ts).
 export const GA_ID = "G-R8SGQ58R5E";
-const { tagId: ADS_ID, whatsappConversion, conversionValue, currency } = SITE.googleAds;
+const { tagId: ADS_ID, whatsappConversion, conversionValue, currency, clickRef, consentLayout } = SITE.googleAds;
 
 let loaded = false; // gtag.js was requested in this page
 let accepted = false; // the visitor's current answer in this page
@@ -73,8 +77,8 @@ function loadTags() {
   // address bar, so the Ads tag is told the address the visit landed on (as on Sri Siam).
   const landing = landingUrl();
   gtag("config", ADS_ID, hasClickId(landing) ? { cookie_domain: "none", page_location: landing } : { cookie_domain: "none" });
-  // Signals and ad personalisation off at the property too, so "not used to show you ads
-  // elsewhere" does not depend on a console setting.
+  // Signals and ad personalisation off at the property too, so what /cookies and /privacy
+  // say (not used to personalise adverts) does not depend on a console setting.
   gtag("config", GA_ID, { cookie_domain: "none", allow_google_signals: false, allow_ad_personalization_signals: false });
 
   if (document.getElementById("ttd-gtag")) return;
@@ -85,11 +89,11 @@ function loadTags() {
   document.head.appendChild(s);
 }
 
-/** Reject or withdrawal: consent back to denied, no more events, Google's cookies and _gcl_ storage deleted. */
-function stopTags() {
+/** Reject or withdrawal: consent back to denied, no more events, Google's cookies, _gcl_ storage and the stored ad click deleted. */
+function stopTags(keepStorage = false) {
   accepted = false;
   if (loaded) setTagsDisabled(true);
-  denyConsent();
+  denyConsent(keepStorage);
 }
 
 // A wa.me link means one of two opposite things, and the difference is the whole
@@ -168,16 +172,73 @@ function onLeadClick(e: MouseEvent) {
   }
 }
 
+/** Both answers: same size, 44px tall at least, one press. */
+const CHOICE_BUTTON =
+  "min-h-[44px] flex-1 rounded-full border text-sm font-semibold px-4 py-2 transition outline-none focus-visible:ring-2 focus-visible:ring-[#183d2d] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f5efe3]";
+// Colours by the owner's order (2026-12-23): the booking bar's cream box and green primary button for
+// Accept; a light grey one for Reject, with dark text and a clear border so it never looks disabled.
+const ACCEPT_BUTTON = `${CHOICE_BUTTON} border-[#183d2d] bg-[#183d2d] text-[#f7f3e9] hover:border-[#25563e] hover:bg-[#25563e]`;
+const REJECT_BUTTON = `${CHOICE_BUTTON} border-[#5b6d62] bg-gray-200 text-[#183d2d] hover:border-[#183d2d] hover:bg-gray-300`;
+
+/** The pages that explain the choice stay readable before it is made: always the bar there. */
+const POLICY_PAGE = /^\/(cookies|privacy|terms)\/?$/;
+
+/** Safari before 15.4 has no HTMLDialogElement at all, and naming it there throws. */
+function isDialog(el: HTMLElement | null): el is HTMLDialogElement {
+  return typeof HTMLDialogElement !== "undefined" && el instanceof HTMLDialogElement;
+}
+
+/**
+ * The box, unless it could lock someone out: a browser that blocks storage would ask again on every
+ * page, and one without <dialog> cannot show it. Those get the bar.
+ */
+function canUseModal(pathname: string): boolean {
+  return (
+    consentLayout === "modal" &&
+    !POLICY_PAGE.test(pathname) &&
+    storageReadable() &&
+    typeof HTMLDialogElement !== "undefined" &&
+    typeof HTMLDialogElement.prototype.showModal === "function"
+  );
+}
+
+/** Stops the page scrolling behind the box, without a sideways jump where scrollbars take space. Returns the undo. */
+function lockScroll(): () => void {
+  const root = document.documentElement;
+  const body = document.body;
+  const before = { overflow: body.style.overflow, gutter: root.style.scrollbarGutter, padding: body.style.paddingRight };
+  const bar = window.innerWidth - root.clientWidth;
+  if (bar > 0) {
+    if (typeof CSS !== "undefined" && CSS.supports("scrollbar-gutter", "stable")) root.style.scrollbarGutter = "stable";
+    else body.style.paddingRight = `${bar}px`;
+  }
+  body.style.overflow = "hidden";
+  return () => {
+    body.style.overflow = before.overflow;
+    root.style.scrollbarGutter = before.gutter;
+    body.style.paddingRight = before.padding;
+  };
+}
+
 export default function Analytics() {
+  const pathname = usePathname();
   // Closed until storage has been read, so the banner never flashes for someone who already chose.
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState<Choice | null>(null);
   const [reopened, setReopened] = useState(false);
   const opener = useRef<HTMLElement | null>(null);
-  const region = useRef<HTMLDivElement | null>(null);
+  const region = useRef<HTMLElement | null>(null);
+  const [modalFailed, setModalFailed] = useState(false);
+  const answered = useRef(false); // a choice was made in this page, saved or not
+  const closing = useRef(false); // the box is being closed by us, not by the browser
+  const modal = open && !modalFailed && canUseModal(pathname);
+  // Escape (or Back on Android) may only close it when an earlier choice stands. It is never a choice itself.
+  const dismissible = reopened && current !== null;
+  const dismiss = useRef(dismissible);
+  dismiss.current = dismissible;
 
   // First load: a stored Accept loads the tags; anything else loads nothing and deletes Google's
-  // storage (left by the advanced-mode banner, or by an Accept since withdrawn elsewhere).
+  // storage and the stored ad click (left by an Accept to older words, or one since withdrawn or expired).
   useEffect(() => {
     // Read the landing address now, before any in-site page change drops its query: an Accept
     // given on a later page still passes it to the Ads tag (AdSource reads it too).
@@ -212,25 +273,12 @@ export default function Analytics() {
     [],
   );
 
-  // A choice made in another tab of this site applies here too (withdrawal stops the tags at once).
-  useEffect(() => {
-    const onStorage = (e: StorageEvent) => {
-      if (e.key !== CONSENT_STORAGE_KEY && e.key !== null) return;
-      const c = readChoice();
-      setCurrent(c);
-      if (c === "granted") {
-        loadTags();
-        setOpen(false);
-      } else {
-        stopTags();
-        if (c === "denied") setOpen(false);
-      }
-    };
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
-  }, []);
-
   const close = useCallback(() => {
+    // Closed natively first: while the box is modal nothing behind it can take the focus back.
+    if (isDialog(region.current) && region.current.open) {
+      closing.current = true;
+      region.current.close();
+    }
     setOpen(false);
     setReopened(false);
     const back = opener.current;
@@ -238,10 +286,40 @@ export default function Analytics() {
     if (back?.isConnected) back.focus();
   }, []);
 
+  // A choice made in another tab of this site applies here too (withdrawal stops the tags at once). A
+  // page restored by Back got no storage events while it was away, so it reads the choice again.
+  useEffect(() => {
+    const sync = () => {
+      const c = readChoice();
+      // Answered in a tab with other banner words: this tab is out of date. It stops its own tags, leaves
+      // what that Accept keeps, and does not ask again.
+      const other = otherVersionChoice();
+      setCurrent(c);
+      if (c === "granted") loadTags();
+      else stopTags(c === null && other === "granted");
+      if (c !== null) close();
+      else if (!answered.current && other === null) setOpen(true);
+    };
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === CONSENT_STORAGE_KEY || e.key === null) sync();
+    };
+    const onPageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) sync();
+    };
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("pageshow", onPageShow);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("pageshow", onPageShow);
+    };
+  }, [close]);
+
   const decide = useCallback(
     (c: Choice) => {
       const saved = writeChoice(c);
-      // Reject, or an Accept that could not be saved: nothing loads, nothing is sent.
+      answered.current = true;
+      // Reject, or an Accept that could not be saved: nothing loads, nothing is sent. The banner closes
+      // for this page either way.
       if (c === "granted" && saved) loadTags();
       else stopTags();
       setCurrent(saved ? c : null);
@@ -250,80 +328,161 @@ export default function Analytics() {
     [close],
   );
 
-  // Escape closes the banner only when it was reopened (the earlier choice stands); a first visit must choose.
+  // The bar: Escape closes it only when an earlier choice stands. The box handles its own below.
   useEffect(() => {
-    if (!open || !reopened) return;
+    if (!open || modal || !dismissible) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [open, reopened, close]);
+  }, [open, modal, dismissible, close]);
+
+  // Reopened by someone who has already chosen, then left alone: do not follow them to the next page as
+  // a box they must answer. An undecided visitor leaving /cookies, /privacy or /terms does get the box back.
+  useEffect(() => {
+    if (!dismiss.current || !canUseModal(pathname)) return;
+    setOpen(false);
+    setReopened(false);
+    opener.current = null;
+  }, [pathname]);
+
+  // The box: a native modal dialog, so the page behind is inert and focus stays inside. Focus starts on
+  // the box, not on Accept.
+  useEffect(() => {
+    const el = region.current;
+    if (!modal || !isDialog(el)) return;
+    const show = () => {
+      closing.current = false;
+      try {
+        if (!el.open) el.showModal();
+        el.focus();
+      } catch {
+        setModalFailed(true); // the bar instead
+      }
+    };
+    const onCloseRequest = (e: Event) => {
+      if (e instanceof KeyboardEvent && e.key !== "Escape") return;
+      e.preventDefault();
+      if (dismiss.current) close();
+    };
+    // Chrome lets a second Escape through whatever the page says: put the box back.
+    const onClose = () => {
+      if (closing.current) return;
+      if (dismiss.current) close();
+      else show();
+    };
+    // Back on Android may close it only when a choice already stands.
+    el.setAttribute("closedby", dismiss.current ? "closerequest" : "none");
+    el.addEventListener("keydown", onCloseRequest);
+    el.addEventListener("cancel", onCloseRequest);
+    el.addEventListener("close", onClose);
+    const unlock = lockScroll();
+    show();
+    return () => {
+      unlock();
+      el.removeEventListener("keydown", onCloseRequest);
+      el.removeEventListener("cancel", onCloseRequest);
+      el.removeEventListener("close", onClose);
+    };
+  }, [modal, close]);
+
+  // While the bar is open, keep focused elements clear of it and the booking bar under it (WCAG 2.4.11):
+  // scroll-padding makes the page scroll a focused element above them, and the same space at the end
+  // of the page lets the last links get there. Nothing above moves. As on Sri Siam.
+  useEffect(() => {
+    const el = region.current;
+    if (!open || modal || !el) return;
+    const root = document.documentElement;
+    const body = document.body;
+    const bar = document.getElementById("book-bar");
+    const update = () => {
+      // The bar is taller where its label wraps (320px wide): globals.css only knows the one-line height.
+      if (bar?.offsetHeight) el.style.setProperty("--book-bar", `${bar.offsetHeight}px`);
+      const px = `${Math.max(0, Math.ceil(window.innerHeight - el.offsetTop))}px`;
+      root.style.scrollPaddingBottom = px;
+      body.style.paddingBottom = px;
+    };
+    update();
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
+    ro?.observe(el);
+    if (bar) ro?.observe(bar);
+    window.addEventListener("resize", update);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener("resize", update);
+      root.style.scrollPaddingBottom = "";
+      body.style.paddingBottom = "";
+    };
+  }, [open, modal]);
 
   if (!open) return null;
 
-  // Compact on phones on purpose. Legal's wording is unchanged; only the footprint
-  // shrank. At the previous size this sheet covered roughly a third of a 375px screen,
-  // which on the Signature landing page put the Book on WhatsApp button behind it before
-  // the visitor had answered anything.
-  // The mobile offset is bottom-1, not bottom-20, for the same reason one page further on.
-  // Measured on production 2026-08-23: the home hero's "WhatsApp to book" sits at 577-623px
-  // from the top on every phone width, and the sheet is 152px tall, so a bottom-20 (80px)
-  // offset put the sheet over that button on every viewport shorter than 855px — which is
-  // every iPhone from the SE through the 15 (667/780/812/821/844/852). A hit test at the
-  // button's centre returned this dialog, not the link. At bottom-1 the sheet clears the
-  // button from 780px upwards. Below ~700px nothing bottom-anchored clears it, so keep the
-  // old 80px there: it at least leaves the button's centre tappable on an SE.
-  // Nothing about consent changed — this is geometry, not policy.
-  // Legal's ruling (2026-08-11): PECR reg 6 forbids setting non-essential cookies before
-  // consent — it does not ask us to obscure the page, and a banner covering the only
-  // route to contact us pushes the consent itself toward a cookie wall.
-  // Using the site is never treated as agreement, and the banner stays answerable.
-  //
-  // 2026-11-25 (basic mode): the wording above is replaced, this room's own ruling (the legal
-  // room closed under Q-KWS-118). The text is kept to the old sheet's length so the geometry
-  // above still holds; re-measure the sheet height in the visual gate if it grows. Accept and
-  // Reject are the same size and the same style: Reject must be as easy as Accept, and a
-  // filled Accept beside an outlined Decline was a nudge.
-  // "Reject loads no Google Ads or Analytics", not "nothing from Google": the map on the home
-  // and contact pages is a Google Maps frame that loads whatever the choice (see /privacy).
-  return (
-    <div
-      ref={region}
-      role="dialog"
-      aria-label="Cookie consent"
-      tabIndex={-1}
-      className="fixed inset-x-3 bottom-1 [@media(max-height:700px)]:bottom-20 md:bottom-4 md:left-auto md:right-4 md:max-w-sm z-[70] rounded-2xl border border-gold/30 bg-bg1/95 backdrop-blur p-3 md:p-4 shadow-2xl outline-none"
-    >
-      <p className="text-xs leading-relaxed text-ink/90 md:text-sm">
-        Accept lets Google measure our visits and, with Google Ads cookies, which of our ads
-        lead to WhatsApp enquiries. It is not used to show you ads elsewhere. Reject loads no
-        Google Ads or Analytics.{" "}
-        <Link href="/cookies" className="underline text-gold hover:text-gold2">
+  // Two layouts, one content. The box (owner's order, 2026-12-23) asks for an answer before going on;
+  // either answer is one press and the site is the same after both, so it is not a cookie wall. The
+  // bar sits just above the sticky booking bar on phones, under the open phone menu (z-50), and may be
+  // left unanswered. Using the site, scrolling, Escape or a press outside is never a choice.
+  // Accept is green and Reject light grey; same size, same layer, one press each.
+  // "None of this happens unless you accept" is about this measurement: the map on the home and contact
+  // pages is a Google Maps frame that loads whatever the choice (see /privacy).
+  // Words: this room's own ruling (Q-KWS-118). A change of meaning bumps consentVersion (lib/site.ts).
+  const content = (
+    <>
+      <div className="flex items-baseline justify-between gap-3">
+        <p id="cookie-banner-title" className="text-base font-semibold leading-tight">
+          Your cookie choice
+        </p>
+        <Link href="/cookies" className="shrink-0 text-sm leading-tight underline text-[#6d5223] hover:text-[#183d2d]">
           Cookie Policy
         </Link>
+      </div>
+      <p id="cookie-banner-text" className={modal ? "mt-2 text-[15px] leading-normal" : "mt-0.5 text-sm leading-snug"}>
+        With your permission, we and Google use cookies to measure visits and our ads.{" "}
+        {clickRef.endpoint
+          ? `If you came from an ad, we also keep its click reference in your browser for up to ${clickRef.keepDays} days, share it with our booking assistant, and tell Google if you book or visit and what you paid. `
+          : null}
+        None of this happens unless you accept, and you can book either way.
       </p>
-      {reopened && current && (
-        <p className="mt-1.5 text-xs text-mist">
-          Your current choice: {current === "granted" ? "Accepted" : "Rejected"}.
+      {dismissible && (
+        <p className="mt-1 text-sm">
+          Your current choice: {current === "granted" ? "Accepted. Reject stops this from now on." : "Rejected."}
         </p>
       )}
-      <div className="mt-2.5 flex gap-2 md:mt-3">
-        <button
-          type="button"
-          onClick={() => decide("granted")}
-          className="flex-1 rounded-full border border-gold/40 text-ink text-sm font-medium px-4 py-2 hover:border-gold hover:text-gold2 transition"
-        >
+      <div className={modal ? "mt-4 flex gap-3" : "mt-2 flex gap-2 md:mt-3"}>
+        <button type="button" onClick={() => decide("granted")} className={ACCEPT_BUTTON}>
           Accept
         </button>
-        <button
-          type="button"
-          onClick={() => decide("denied")}
-          className="flex-1 rounded-full border border-gold/40 text-ink text-sm font-medium px-4 py-2 hover:border-gold hover:text-gold2 transition"
-        >
+        <button type="button" onClick={() => decide("denied")} className={REJECT_BUTTON}>
           Reject
         </button>
       </div>
-    </div>
+    </>
+  );
+  const setRegion = (el: HTMLElement | null) => {
+    region.current = el;
+  };
+
+  if (modal) {
+    return (
+      <dialog
+        ref={setRegion}
+        aria-labelledby="cookie-banner-title"
+        aria-describedby="cookie-banner-text"
+        tabIndex={-1}
+        className="cookie-dialog rounded-2xl border border-[#d6c198] bg-[#f5efe3] p-4 text-[#183d2d] shadow-2xl outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#183d2d] md:p-6"
+      >
+        {content}
+      </dialog>
+    );
+  }
+  return (
+    <section
+      ref={setRegion}
+      aria-labelledby="cookie-banner-title"
+      tabIndex={-1}
+      className="cookie-banner z-[45] rounded-2xl border border-[#d6c198] bg-[#f5efe3] px-3 py-2.5 text-[#183d2d] md:p-4 shadow-2xl outline-none focus:ring-2 focus:ring-inset focus:ring-[#183d2d]"
+    >
+      {content}
+    </section>
   );
 }
