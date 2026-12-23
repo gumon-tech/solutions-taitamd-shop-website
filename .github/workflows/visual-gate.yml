@@ -30,6 +30,11 @@ jobs:
         with:
           path: pr
 
+      # The live site must not name, or wait for, a development chat room (Q-KWS-208).
+      - name: No room code in the site
+        working-directory: pr
+        run: python3 scripts/no-room-in-runtime --self-test && python3 scripts/no-room-in-runtime
+
       - name: Checkout the base branch
         uses: actions/checkout@v7
         with:
