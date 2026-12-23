@@ -169,6 +169,10 @@ jobs:
         if: startsWith(github.event.pull_request.head.ref, 'shop-agent/')
         run: npm run test:shop-agent
 
+      - name: Rule 3, no room code in the site
+        if: startsWith(github.event.pull_request.head.ref, 'shop-agent/')
+        run: python3 scripts/no-room-in-runtime
+
       - name: Install dependencies
         if: startsWith(github.event.pull_request.head.ref, 'shop-agent/')
         run: npm ci
