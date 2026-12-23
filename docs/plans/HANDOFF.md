@@ -25,7 +25,7 @@ QR ใหม่สร้างจาก `qrencode`-เทียบเท่า: 
 ## ล่าสุด 2026-12-24 · เมนูตรง Treatwell ทุกหมวด + GA4 มีคุกกี้หลัง Accept (Q-KWS-212 · Q-KWEB-025 · KWEB@air)
 
 - เจ้าของสั่งคืนหมวดฉีด: /services/ มี Cosmetic Injectables พร้อมราคา เวลา และปุ่ม Book ⛔ ห้ามซ่อนกลับ · HIFU · SPMU · ลบรอยสัก เป็นปุ่ม Book ทั้งหมด · `MEDICAL_NOTICE` คงไว้
-- ข้อยกเว้นเดียว: Anti-Wrinkle Injections (โบทูลินัม · ยาที่ต้องมีใบสั่งแพทย์) ขึ้นเป็นแถวปรึกษา "Lines and Wrinkles" ไม่มีชื่อยาและราคา **รอคำตอบเจ้าของ** · Vitamin B&C injection (15 นาที £60) ยังไม่ขึ้นจนกว่าร้านจะตอบว่ามี B12 ไหม ระหว่างนี้จองผ่าน Vitamin Injections £60
+- ข้อยกเว้นเดียว: Anti-Wrinkle Injections (โบทูลินัม · ยาที่ต้องมีใบสั่งแพทย์) ขึ้นเป็นแถวปรึกษา "Lines and Wrinkles" ไม่มีชื่อยาและราคา **รอคำตอบเจ้าของ** · Vitamin B & C ใช้ชื่อตาม Treatwell (KWS ตัดสิน 24 ธ.ค.)
 - เทียบกับวิดเจ็ต Treatwell สด 24 ธ.ค. แล้วแก้ 11 รายการ + เพิ่ม Patch Test £5 · ยังไม่พบบน Treatwell: Eyebrow Waxing & Tint £18 (คงไว้) · Eyelash Perm & Tint £45 (50 นาที หมวด brows และประโยคใน /lash-extensions-kings-cross/) เอาออกชั่วคราวเพราะร้านปิดรับ กาวหมดตั้งแต่ 3 ก.ย. ⇒ ใส่กลับเมื่อ Treatwell เปิด
 - หมวดฉีดเทียบกับ Treatwell สดแล้วหลังเปิดขายครบ 24 ธ.ค. ราคาและเวลาตรง
 - Accept ให้ `analytics_storage` เพิ่ม (`ad_personalization` ยัง denied) · key เป็น `ttd-consent:v4` ทุกคนถูกถามใหม่ · /privacy/ 1.4

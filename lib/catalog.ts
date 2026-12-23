@@ -10,12 +10,10 @@
 //   Book button, under MEDICAL_NOTICE (18+, results vary, consultation first). Owner's order,
 //   2026-12-24 (Q-KWS-212, A52): "bring it all back, and make the website match Treatwell". It
 //   replaces the consultation-only listing of Q-LAW-046. Do not take prices or buttons off again.
-//   One exception (and one check), waiting for the owner's own answer: Anti-Wrinkle Injections (botulinum toxin)
+//   One exception, waiting for the owner's own answer: Anti-Wrinkle Injections (botulinum toxin)
 //   is a prescription-only medicine, and advertising one to the public is an offence (Human
 //   Medicines Regulations 2012). So the site offers a "lines and wrinkles" consultation instead
-//   of naming or pricing it. Asked on 2026-12-24 by KWEB. Treatwell's "Vitamin B&C injection" (15 min,
-//   £60) is left out for the same reason until the shop says whether it contains B12, which is
-//   prescription-only as an injection; "Vitamin Injections" at the same price covers it meanwhile.
+//   of naming or pricing it. Asked on 2026-12-24 by KWEB.
 // - Internal "NOT ON TREATWELL / NOT ON WIDGET" rows are excluded on purpose
 //   (Bupa massages, internal body waxing, internal eyelash perming, free henna).
 
@@ -112,6 +110,7 @@ export const CATALOG_MEDICAL: MedicalCategory[] = [
       { name: "Intramuscular Injection (IM)", variants: [
         { option: "Biotin, skin and hair", minutes: 15, price: { gbp: 60 } },
         { option: "Glutathione, antioxidant", minutes: 15, price: { gbp: 60 } },
+        { option: "Vitamin B & C", minutes: 15, price: { gbp: 60 } },
       ]},
     ],
     consultation: {
