@@ -1778,7 +1778,7 @@
     {
       "slug": "brows",
       "title": "Brows, Lashes & Threading",
-      "blurb": "Threading, tinting, brow shaping and lash lifts.",
+      "blurb": "Threading, tinting and brow shaping.",
       "image": "/images/services/brows.jpg",
       "services": [
         {
@@ -1848,18 +1848,6 @@
               "minutes": 20,
               "price": {
                 "gbp": 20
-              },
-              "treatwell_sku": null
-            }
-          ]
-        },
-        {
-          "name": "Eyelash Perm & Tint",
-          "variants": [
-            {
-              "minutes": 50,
-              "price": {
-                "gbp": 45
               },
               "treatwell_sku": null
             }

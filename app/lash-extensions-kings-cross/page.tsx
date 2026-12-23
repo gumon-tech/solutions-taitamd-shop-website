@@ -128,9 +128,9 @@ export default function LashExtensionsKingsCrossPage() {
       </section>
 
       <section aria-label="Lash and brow treatments" className="mt-14">
-        <h2 className="text-2xl font-semibold md:text-3xl">Tinting, perming and brows</h2>
+        <h2 className="text-2xl font-semibold md:text-3xl">Tinting and brows</h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/70">
-          If extensions are more than you want, a lash perm and tint lifts and darkens what you have.
+          If extensions are more than you want, a lash tint darkens what you have.
         </p>
         <ServicePriceGrid services={lashExtras} source={SOURCE_LASH_LANDING} />
         <p className="mt-8 text-xs leading-relaxed text-ink/60">

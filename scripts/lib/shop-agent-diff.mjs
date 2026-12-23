@@ -89,7 +89,7 @@ const HEALTH_ALL = new RegExp(HEALTH.source, "gi");
 // Medical and aesthetic treatments are sold on the site (owner's order 2026-12-24, Q-KWS-212), from lib/catalog.ts, where the
 // 18+ and consultation notice stands above them. The categories of data/services.json never show that notice, so none is added here.
 const MEDICAL =
-  /\b(botox|botulinum|dysport|azzalure|bocouture|xeomin|anti[- ]?wrinkle|wrinkle[- ]relax\w*|b-?12|inject\w*|filler\w*|hifu|micro-?needl\w*|tattoo removal|laser|prp|mesotherap\w*|skin ?boosters?|spmu|micropigment\w*|semi-?permanent|permanent make-?up|dermal|chemical peel\w*|lipo\w*|fat dissolv\w*|iv drip\w*|vitamin injections?)\b/i;
+  /\b(botox|botulinum|dysport|azzalure|bocouture|xeomin|anti[- ]?wrinkle|wrinkle[- ]relax\w*|b-?12|inject\w*|filler\w*|hifu|micro-?needl\w*|tattoo removal|laser|prp|mesotherap\w*|skin ?boosters?|spmu|micropigment\w*|semi-?permanent|permanent make-?up|dermal|chemical peel\w*|lipo\w*|fat dissolv\w*|iv drip\w*|vitamin (?:injections?|shots?|drips?)|microblad\w*|enhancement)\b/i;
 // The shop's own name is not a claim.
 const SHOP_NAMES = [/Taitam-D Massage & Beauty/gi, /Taitam-D/gi];
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
