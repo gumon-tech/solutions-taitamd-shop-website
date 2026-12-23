@@ -22,7 +22,15 @@ QR ใหม่สร้างจาก `qrencode`-เทียบเท่า: 
 ```
 เวลาทุกค่าที่เขียนลงไฟล์มาจาก `date -u` เท่านั้น (`stat -f '%Sm'` พิมพ์เวลาเครื่อง +07 ได้วันคนละวัน)
 
-## ล่าสุด 2026-11-25T20:25Z · Q-KMKT-012 เอาช่อง opt-out ออกจาก /book/ (คำสั่งเจ้าของ · KWEB@air)
+## ล่าสุด 2026-12-23 · Q-KADS-014 เก็บรหัสคลิกหลัง Accept + กล่องเลือกคุกกี้ (KWEB@air)
+
+- หลัง Accept เบราว์เซอร์เก็บ `ttd-ad-click` (ชนิด · รหัส · เวลามาถึง) ไม่เกิน `googleAds.clickRef.keepDays` = 30 วัน (`lib/clickstore.ts`) · Reject ถอน หรือยังไม่เลือก = ไม่เก็บไม่ส่ง · key ความยินยอมเป็น `ttd-consent:v3` ทุกคนถูกถามใหม่
+- แบนเนอร์เป็นกล่องที่ต้องเลือกก่อน (คำสั่งเจ้าของ 2026-12-23) · สลับด้วย `googleAds.consentLayout` `"modal"`/`"bar"` ใน `lib/site.ts` · /cookies /privacy /terms เป็นแถบเสมอ · Accept สีหลัก Reject เทามีขอบ เป็นคำสั่งเจ้าของ คำเคาะ L-12
+- event ของ key คลิกอ่านอย่างเดียว ห้ามให้เขียนหรือลบกลับ ⇒ แท็บถ้อยคำคนละรุ่นเคยเขียนทับกันวนไม่หยุด
+- วัดคุกกี้ใช้รหัสทดสอบยาว 20 ตัวขึ้นไป (`?gclid=TESTONLY_0123456789abcdef`) สั้นกว่านั้นโค้ดไม่ใช้
+- ผล production และ sha อยู่ท้ายใบ Q-KADS-014
+
+## ก่อนหน้า 2026-11-25T20:25Z · Q-KMKT-012 เอาช่อง opt-out ออกจาก /book/ (คำสั่งเจ้าของ · KWEB@air)
 
 - main `226b021` live (run 45686882144 success) · /book/ ไม่มี checkbox (วัด production 0) · ประโยคแจ้งเหลือ "By booking, you agree ... by email and WhatsApp." + ลิงก์ Terms · `BookChatButtons` กลับเป็น server component
 - โค้ดเติมประโยค opt-out ใน `lib/whatsapp.ts` และตัวตัดใน `Analytics.tsx` ถอดหมด ⇒ **ข้อความ WhatsApp จาก /book/ ไม่มีประโยค opt-out อีก** (KBOT ยังอ่านได้ ไม่เสียหาย)
@@ -44,11 +52,11 @@ QR ใหม่สร้างจาก `qrencode`-เทียบเท่า: 
 ## ก่อนหน้า 2026-11-25T16:57Z · มาตรฐานวัดผลโฆษณา §1 (KWEB@air ห้องใหม่ แทน local_a4d70ff2 ที่ปิดแล้ว)
 
 - main `24b5e1e` live (deploy run 45658933885 success) · มาตรฐาน `~/dev/gumon-marketing-hub/playbooks/ads-and-web-standard.md` §1 · ต้นแบบ solution-sst-website PR #31 #33 #38
-- **Consent Mode v2 basic** (`components/Analytics.tsx` · `lib/consent.ts`): ก่อน Accept / Reject = ไม่มี request ถึง Google Ads/Analytics/บอท · Accept = ad_storage + ad_user_data เท่านั้น · key `ttd-consent:v2` 182 วัน (ค่าเก่า `ttd-consent` ถูกลบ) · Cookie settings ที่ footer, /privacy, /cookies เปิดแบนเนอร์ซ้ำ ⇒ Reject ลบ `_gcl_*` `_ga*`
+- **Consent Mode v2 basic** (`components/Analytics.tsx` · `lib/consent.ts`): ก่อน Accept / Reject = ไม่มี request ถึง Google Ads/Analytics/บอท · Accept = ad_storage + ad_user_data เท่านั้น · key `ttd-consent:<consentVersion>` 182 วัน (ค่ารุ่นเก่าถูกลบ) · Cookie settings ที่ footer, /privacy, /cookies เปิดแบนเนอร์ซ้ำ ⇒ Reject ลบ `_gcl_*` `_ga*`
 - **Google Ads tag** `AW-18372517071` หลัง Accept (cookie_domain none) · conversion `AW-18372517071/XVeLCLK1uL8dEM-52bhE` "WhatsApp chat start (web)" £1 ทุกครั้งที่กดลิงก์แชต · ไม่ยิงกับ share / tel / `[web-CR]` · GA4 คงไว้เพื่อวิเคราะห์ (analytics_storage denied ⇒ cookieless) · KMKT ถอด GA4 conversion ออกจากบัญชีแล้ว
 - **[web-AD]** (`components/AdSource.tsx`): landing มี gclid/gbraid/wbraid หรือ utm google/cpc ⇒ ทุกปุ่มแชตยกเว้น `[web-CR]` · เก็บในหน่วยความจำหน้าเท่านั้น
 - **รหัสคลิกเปิดแล้ว 2026-11-25 `cacbd2e`** (KBOT rel7 · probe ของห้องนี้ 204): หลัง Accept บนการเข้าจากโฆษณา ปุ่มเป็น `[web-AD-XXXXXXXX]` · กดแล้ว POST `https://shop-agent.taitam-d.com/m/click` ครั้งเดียวต่อการโหลดหน้า (วัดบน production: 204, กดซ้ำไม่ส่งซ้ำ) · conversion มี transaction_id = รหัส · Reject แล้วกลับเป็น `[web-AD]` ไม่มี request · SHOP_ID `taitamd-kx` · ปิดฉุกเฉิน = ตั้ง `googleAds.clickRef.endpoint = ""` ใน `lib/site.ts` (ย่อหน้า privacy ตามเอง) · GA4 event ใส่ `send_to` แล้ว ไม่ไหลเข้า Ads tag
-- ทะเบียนคุกกี้วัดใหม่บน production 2026-11-25: `_gcl_au` 90d · `_gcl_aw` 90d (เฉพาะมาจากโฆษณา) · `_gcl_ls` localStorage · ถอด `_ga` · คำเคาะ L-8 L-9 ใน workspace `queue/GLOBAL/legal-register/KWEB.md` (`f48be8e94`)
+- ทะเบียนคุกกี้วัดใหม่บน production 2026-11-25: `_gcl_au` 90d · `_gcl_aw`/`_gcl_ag`/`_gcl_gb` 90d (เฉพาะมาจากโฆษณา ตามชนิดลิงก์) · `_gcl_ls` localStorage · ถอด `_ga` · คำเคาะ L-8 L-9 ใน workspace `queue/GLOBAL/legal-register/KWEB.md` (`f48be8e94`)
 - ด่านใหม่ `npm run check:ads` (อยู่ใน CI แล้ว) ⇒ verify ท้องถิ่นเติมต่อท้าย `check:css`
 - ค้าง: ทดสอบข้อความ WhatsApp จริง 3 แบบกับบอท (§5 ข้อ 4) ต้องให้ KBOT ยืนยันการ parse · ข้อ 7 (บอทร้านอื่นปฏิเสธ) วัดจากฝั่งเว็บไม่ได้เพราะ endpoint ตอบ 204 เสมอ ⇒ ของ KBOT · Maps ยังโหลดก่อน consent (บอกในหน้า privacy แล้ว · ถ้าอยากได้ "Reject = nothing from Google" ต้องทำแผนที่แบบคลิกก่อนโหลด)
 

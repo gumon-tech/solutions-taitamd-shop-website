@@ -22,6 +22,7 @@ import { buildWhatsAppLink, SOURCE_STICKY_BAR } from "@/lib/whatsapp";
 export default function StickyBookBar() {
   return (
     <div
+      id="book-bar" // measured by the cookie banner, which sits above it (components/Analytics.tsx)
       className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-[#d6c198] bg-[#f5efe3] shadow-[0_-8px_24px_rgba(12,51,30,0.18)]"
       // Keeps the buttons clear of the home indicator on phones that have one.
       style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}

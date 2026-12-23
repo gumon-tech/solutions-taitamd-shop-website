@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import ManageConsent from "@/components/ManageConsent";
+import { CLICK_STORAGE_KEY } from "@/lib/clickstore";
 import { CONSENT_MAX_AGE_DAYS, CONSENT_STORAGE_KEY } from "@/lib/consent";
 import { SITE } from "@/lib/site";
 
@@ -12,6 +13,11 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+// The ad click reference is kept and shared only while the endpoint is set (lib/clickref.ts), so
+// everything about it here renders only then.
+const CLICK_REF = SITE.googleAds.clickRef;
+const LINKING = CLICK_REF.endpoint !== "";
+
 export default function CookiesPage() {
   return (
     <main className="mx-auto max-w-3xl px-5 md:px-8 pb-24 pt-10 md:pt-16">
@@ -19,9 +25,11 @@ export default function CookiesPage() {
       {/*
         25 November 2026: basic Consent Mode (nothing from Google before Accept), Accept and
         Reject, the choice key ttd-consent:v2. This room's own ruling (the legal room closed,
-        Q-KWS-118). Set the date to the London day it actually goes live if that is not 25 November.
+        Q-KWS-118).
+        23 December 2026: the ad click reference kept after Accept (Q-KADS-014), key ttd-consent:v3.
+        Set the date to the London day it actually goes live if that is not 23 December.
       */}
-      <p className="mt-2 text-sm text-mist">Effective 25 November 2026 · taitam-d.com</p>
+      <p className="mt-2 text-sm text-mist">Effective 23 December 2026 · taitam-d.com</p>
 
       <div className="mt-8 space-y-8 text-sm leading-relaxed text-ink/90">
         <section>
@@ -45,9 +53,13 @@ export default function CookiesPage() {
             it described something that no longer happens.
           */}
           <p className="mt-2 text-mist">
-            If you reject, or have not chosen yet, this website does not load Google&apos;s tag
+            {SITE.googleAds.consentLayout === "modal"
+              ? "We ask for your choice in a box when you first visit, before you go on. On this page, our Privacy Notice and our Terms, and in browsers that cannot show the box or block this website from reading its storage, it is a banner that you can leave unanswered. "
+              : null}
+            You can use the website and book the same way after either answer. If you reject, or have
+            not chosen yet, this website does not load Google&apos;s tag
             at all. Nothing is requested from Google Ads or Google Analytics, nothing is stored
-            on your device apart from your choice, and the website works exactly the same.
+            on your device apart from your choice.
           </p>
           <p className="mt-3 text-mist">
             If you accept, the website loads Google&apos;s tag for Google Ads and Google
@@ -57,18 +69,22 @@ export default function CookiesPage() {
             <span className="text-ink">
               Google does not use it to personalise the adverts you see
             </span>
-            . Our{" "}
+            .
+            {LINKING
+              ? ` If you arrived from one of our Google ads, the website also keeps Google’s reference for that ad click in your browser for up to ${CLICK_REF.keepDays} days, so that an enquiry on a later page or visit can still be counted against that ad.`
+              : null}{" "}
+            Our{" "}
             <Link href="/privacy" className="underline text-gold hover:text-gold2">
               Privacy Notice
             </Link>{" "}
-            explains what Google receives when you accept.
+            explains what Google{LINKING ? " and our booking assistant receive" : " receives"} when you accept.
           </p>
         </section>
 
         <section>
           <h2 className="text-lg font-medium text-ink">What we store and when</h2>
           <p className="mt-2 text-mist">
-            This is the complete list, checked against what the site actually
+            This is the complete list for this website, checked against what the site actually
             writes — not a typical example.
           </p>
           <div className="mt-3 overflow-x-auto">
@@ -110,6 +126,11 @@ export default function CookiesPage() {
                   Q-KWS-013 set for adding it; its reserve wording ended "Does not identify you",
                   changed here (KWEB legal call, 2026-11-25) because an ad-click reference is an
                   online identifier under UK GDPR: we say what it does not contain instead.
+                  Re-measured 2026-12-23 (hits blocked): _gcl_au and _gcl_ls on every Accept; from an
+                  ad also one cookie by the kind of link: _gcl_aw (gclid), _gcl_ag (gbraid) or
+                  _gcl_gb (wbraid), 90 days each. From an ad the tag also calls
+                  googleadservices.com/pagead/set_partitioned_cookie, hence the sentence under the
+                  table about Google's own domains.
                 */}
                 <tr className="border-b border-ink/10">
                   <td className="py-2 pr-4"><code>_gcl_au</code></td>
@@ -122,18 +143,20 @@ export default function CookiesPage() {
                   <td className="py-2">90 days</td>
                 </tr>
                 <tr className="border-b border-ink/10">
-                  <td className="py-2 pr-4"><code>_gcl_aw</code></td>
+                  <td className="py-2 pr-4">
+                    <code>_gcl_aw</code>, <code>_gcl_ag</code> or <code>_gcl_gb</code>
+                  </td>
                   <td className="py-2 pr-4">
                     Only if you accept — and only when you arrived from a Google ad
                   </td>
                   <td className="py-2 pr-4">
                     Google Ads — records which ad click brought you here, so that an enquiry
-                    can be counted against that ad. It does not contain your name or contact
-                    details.
+                    can be counted against that ad. Which of the three is set depends on the link
+                    Google used. It does not contain your name or contact details.
                   </td>
                   <td className="py-2">90 days</td>
                 </tr>
-                <tr>
+                <tr className={LINKING ? "border-b border-ink/10" : undefined}>
                   <td className="py-2 pr-4"><code>_gcl_ls</code></td>
                   <td className="py-2 pr-4">Only if you accept</td>
                   <td className="py-2 pr-4">
@@ -143,6 +166,28 @@ export default function CookiesPage() {
                   </td>
                   <td className="py-2">90 days</td>
                 </tr>
+                {/* Ours, not Google's: name from lib/clickstore.ts, days from lib/site.ts. */}
+                {LINKING && (
+                  <tr>
+                    <td className="py-2 pr-4"><code>{CLICK_STORAGE_KEY}</code></td>
+                    <td className="py-2 pr-4">
+                      Only if you accept — and only when you arrived from a Google ad
+                    </td>
+                    <td className="py-2 pr-4">
+                      Google&apos;s reference for that ad click and when you arrived, so that a
+                      WhatsApp enquiry on a later page or visit can still be counted against that
+                      ad. Stored in local storage, not a cookie. Shared with our booking assistant
+                      when you press a WhatsApp button. It does not contain your name or contact
+                      details. A newer ad click replaces it.
+                    </td>
+                    <td className="py-2">
+                      {CLICK_REF.keepDays} days after you arrived from the ad (or reloaded that page, if
+                      you did so before accepting); then we no longer
+                      use it and delete it the next time you open this website. Opening the
+                      same ad link again after that counts as arriving from the ad again
+                    </td>
+                  </tr>
+                )}
               </tbody>
             </table>
           </div>
@@ -183,7 +228,8 @@ export default function CookiesPage() {
             >
               its own cookie policy
             </a>
-            . If we ever add anything to this list, we will update this table
+            . If you accept, Google may also set cookies on its own domains, which this website
+            cannot read or delete. If we ever add anything to this list, we will update this table
             before it goes live.
           </p>
         </section>
@@ -193,15 +239,16 @@ export default function CookiesPage() {
           <p className="mt-2 text-mist">
             If you accept, measurement data is shared with Google LLC (Google Ads, and
             Google Analytics without cookies).
-            {SITE.googleAds.clickRef.endpoint ? (
+            {LINKING ? (
               <>
-                {" "}If you came from one of our Google ads and accepted, pressing a WhatsApp button
-                also sends a short code and Google&apos;s reference for your ad click to our booking
+                {" "}If you came from one of our Google ads and accepted, pressing a WhatsApp button,
+                on that visit or a later one within {CLICK_REF.keepDays} days, also sends a short code,
+                Google&apos;s reference for your ad click and details of that press to our booking
                 assistant, which Gumon Technology runs for us; our{" "}
                 <Link href="/privacy" className="underline text-gold hover:text-gold2">
                   Privacy Notice
                 </Link>{" "}
-                explains how long it is kept.
+                lists them and explains how long they are kept.
               </>
             ) : null}{" "}
             We do not sell your data. We do not use analytics to identify you personally.
@@ -218,8 +265,8 @@ export default function CookiesPage() {
           <p className="mt-2 text-mist">
             You can change your choice at any time with the button below or the Cookie
             settings link at the bottom of every page. If you change to Reject, this website
-            stops Google&apos;s tag and deletes the Google cookies listed above from this
-            website. You can also clear this site&apos;s data in your browser settings.
+            stops Google&apos;s tag and deletes the Google cookies listed above
+            {LINKING ? " and the ad click reference" : ""} from this website. You can also clear this site&apos;s data in your browser settings.
           </p>
           <ManageConsent />
         </section>

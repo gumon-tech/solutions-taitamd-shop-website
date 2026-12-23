@@ -11,6 +11,7 @@
 // - Every access to web storage is wrapped: if storage fails there is no stored choice, and a
 //   choice that cannot be saved loads nothing.
 
+import { forgetClick } from "@/lib/clickstore";
 import { SITE } from "@/lib/site";
 
 export type Choice = "granted" | "denied";
@@ -40,8 +41,8 @@ const DENIED = {
   ad_personalization: "denied",
   analytics_storage: "denied",
 } as const;
-// Measurement only (the banner, /cookies and /privacy say so). For remarketing, ad_personalization
-// would be "granted" here, and all three would have to say that Google uses it for ads.
+// Measurement only (/cookies and /privacy say so). For remarketing, ad_personalization
+// would be "granted" here, and the banner and both pages would have to say that Google uses it for ads.
 const GRANTED = {
   ad_storage: "granted",
   ad_user_data: "granted",
@@ -57,15 +58,56 @@ declare global {
 
 // ---- stored choice ------------------------------------------------------------------
 
-export function readChoice(now: number = Date.now()): Choice | null {
+/** False if the browser blocks localStorage: then no choice can be remembered (components/Analytics.tsx). */
+export function storageReadable(): boolean {
   try {
-    const raw = window.localStorage.getItem(CONSENT_STORAGE_KEY);
+    window.localStorage.getItem(CONSENT_STORAGE_KEY);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function readChoice(now: number = Date.now()): Choice | null {
+  return readStored(now)?.choice ?? null;
+}
+
+/** Epoch ms of the stored choice, or null if there is none that counts. */
+export function readChoiceTime(now: number = Date.now()): number | null {
+  return readStored(now)?.at ?? null;
+}
+
+/**
+ * The choice stored under another version's key, because another open tab runs newer (or older) banner
+ * wording: "granted" if any of them is an Accept. It never counts as this version's choice. It tells a
+ * tab that is out of date that what an Accept left is not its to delete, and not to ask again.
+ */
+export function otherVersionChoice(now: number = Date.now()): Choice | null {
+  let found: Choice | null = null;
+  try {
+    const store = window.localStorage;
+    for (let i = 0; i < store.length; i++) {
+      const k = store.key(i);
+      if (!k?.startsWith(`${KEY_PREFIX}:`) || k === CONSENT_STORAGE_KEY) continue;
+      const c = readStored(now, k)?.choice;
+      if (c === "granted") return c;
+      found = c ?? found;
+    }
+  } catch {
+    // storage blocked: nothing is stored
+  }
+  return found;
+}
+
+function readStored(now: number, key: string = CONSENT_STORAGE_KEY): { choice: Choice; at: number } | null {
+  try {
+    const raw = window.localStorage.getItem(key);
     if (!raw) return null;
     const s = JSON.parse(raw) as { choice?: unknown; at?: unknown };
     if (s.choice !== "granted" && s.choice !== "denied") return null;
     if (typeof s.at !== "number" || !Number.isFinite(s.at)) return null;
     if (now - s.at > CONSENT_MAX_AGE_DAYS * DAY_MS || s.at - now > DAY_MS) return null;
-    return s.choice;
+    return { choice: s.choice, at: s.at };
   } catch {
     return null;
   }
@@ -79,6 +121,15 @@ export function writeChoice(choice: Choice): boolean {
     saved = readChoice() === choice;
   } catch {
     saved = false;
+  }
+  // A choice that could not be saved must not leave the earlier one standing. Only then: removing it
+  // first would let another open tab see a moment with no choice at all.
+  if (!saved) {
+    try {
+      window.localStorage.removeItem(CONSENT_STORAGE_KEY);
+    } catch {
+      // storage blocked: there is nothing stored to remove
+    }
   }
   try {
     window.dispatchEvent(new Event(CONSENT_CHANGE_EVENT));
@@ -124,17 +175,22 @@ export function grantConsent(): void {
   gtag("consent", "update", GRANTED);
 }
 
-/** Reject or withdrawal: back to denied if the tag ever started in this page, and delete Google's storage. */
-export function denyConsent(): void {
+/**
+ * Reject or withdrawal: back to denied if the tag ever started in this page, and delete Google's storage
+ * and the ad click, unless keepStorage: they belong to another version's Accept (otherVersionChoice).
+ */
+export function denyConsent(keepStorage = false): void {
   if (started) gtag("consent", "update", DENIED);
-  clearGoogleStorage();
+  if (!keepStorage) clearGoogleStorage();
 }
 
 /**
  * Deletes Google's cookies (_gcl_*, _gac_*, _ga*) on this host and every parent domain, and _gcl_*
- * keys in local and session storage. Only deletes, never requests anything.
+ * keys in local and session storage, and the ad click reference this site keeps itself
+ * (lib/clickstore.ts): all of it depends on the same Accept. Only deletes, never requests anything.
  */
 export function clearGoogleStorage(): void {
+  forgetClick();
   try {
     const names = document.cookie
       .split(";")
