@@ -131,6 +131,9 @@ export function writeChoice(choice: Choice): boolean {
       // storage blocked: there is nothing stored to remove
     }
   }
+  // One answer at a time: the latest replaces any given in a tab with other banner words, so a Reject
+  // here also ends an Accept given there. After the write, so no tab sees a moment without an answer.
+  dropOldChoices();
   try {
     window.dispatchEvent(new Event(CONSENT_CHANGE_EVENT));
   } catch {
@@ -139,7 +142,7 @@ export function writeChoice(choice: Choice): boolean {
   return saved;
 }
 
-/** Deletes choices stored under older keys, so an Accept given to older wording does not count. */
+/** Deletes choices stored under any other version's key: at page load (an Accept given to older wording does not count) and on every new choice. */
 export function dropOldChoices(): void {
   try {
     const store = window.localStorage;

@@ -296,7 +296,7 @@ export default function Analytics() {
       const other = otherVersionChoice();
       setCurrent(c);
       if (c === "granted") loadTags();
-      else stopTags(other === "granted");
+      else stopTags(c === null && other === "granted");
       if (c !== null) close();
       else if (!answered.current && other === null) setOpen(true);
     };

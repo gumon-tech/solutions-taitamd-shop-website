@@ -143,7 +143,7 @@ function update(): void {
   if (!cfg) return;
   const held = consented();
   // Not if another version's Accept stands: this tab is out of date, and the click is that tab's.
-  if (!held && otherVersionChoice() !== "granted") forgetClick();
+  if (!held && (readChoice() !== null || otherVersionChoice() !== "granted")) forgetClick();
   setClick(held ? resolveClick(cfg) : null);
 }
 
