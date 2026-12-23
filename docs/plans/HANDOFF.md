@@ -24,13 +24,14 @@ QR ใหม่สร้างจาก `qrencode`-เทียบเท่า: 
 
 ## ทำต่อจากตรงนี้ · 2026-12-24 (KWEB@air ถือทั้งเว็บ TTD และ SST)
 
-**สถานะเว็บจริง:** TTD main `03d6aad` (PR 17, 18, 19) ขึ้นและตรวจแล้ว (17/17 หน้า · กล่องคุกกี้ 27/27 · คุกกี้ตรงตาราง) · SST main `117c2b3` (gumon-tech/solution-sst-website PR 52, 53) ขึ้นและตรวจแล้ว
+**สถานะเว็บจริง:** TTD main `1525967` และ SST main `743ee61` ขึ้นและตรวจแล้ว (17/17 และ 16/16 หน้า) · ไม่มี PR ค้างของห้องนี้
 **งานเปิด**
 1. ตัวรวมงานของบอทซ่อมแล้ว (PR 19 · ใช้ `pull_request` เพราะ GitHub กัน `pull_request_target` ในรีโป public) · เหลือดู PR จริงของบอทใบแรกว่ารวมและ deploy เองได้
 2. กลุ่มฉีดขึ้นครบ 13 รายการแล้ว (PR 18) รวม Anti-Wrinkle Injections £120 และ Vitamin B & C £60 · คุณคมเพชรยืนยันเอง 24 ธ.ค. 2026 ⛔ อย่าถามซ้ำ ห้ามซ่อนกลับ ห้ามใส่ชื่อยา
 3. ส่งผลให้ KWS แล้ว (ท้ายใบ Q-KWEB-025)
    · privacy (TTD รุ่น 1.5 และ SST): log ความปลอดภัยของระบบจองเก็บไม่เกิน 13 เดือนรวมสำเนาสำรอง (หลัก 365 วัน · สำเนาลบรายสัปดาห์เมื่อเกิน 380 วัน จาก `gumon-cluster-watchdog/deploy/logs`) · `ad_personalization` เป็น denied ทั้งสองเว็บและบอกไว้แล้ว
-4. Q-KWS-208: ด่านห้ามรหัสห้อง `scripts/no-room-in-runtime` อยู่ใน CI ทั้งสองเว็บ (TTD `visual-gate.yml` · SST `npm run validate`) · คิวถัดไป Q-KADS-016 (ตอบอย่างเดียว ลง `machines/tongo/queue/TBIL/ack/Q-KADS-016/KWEB@komphet-air.md`) → Q-GTM-008
+4. Q-KWS-208 จบแล้ว (`scripts/no-room-in-runtime` ใน CI ทั้งสองเว็บ) · Q-KADS-016 ตอบแล้ว รับเป็นเจ้าของรูปไฟล์ `data/connection.json` ยังไม่ต้องสร้างจนกว่า TBIL สั่ง
+   · **ขั้นแรกของห้องใหม่:** แก้ `gumon-tech/shop-website-template` `.github/workflows/auto-merge-shop-agent.yml:42` จาก `pull_request_target` เป็น `pull_request` แบบ PR 19 (GitHub กันในรีโป public) · จากนั้น Q-GTM-008 (ปิดเป็นค่าเริ่มต้น ต้องรีวิวแยกและตรวจกับ ICO)
 5. 30 ธ.ค. 18:30 (+07) มีงานตั้งเวลา `kweb-web-chat-check-after-cookie-box` ตรวจแชตจากเว็บหลังมีกล่องคุกกี้ · ผ่านแล้วค่อยลบกิ่ง `claude/rollback-ad-click` ทั้งสองรีโป
 6. Eyelash Perm & Tint £45 ใส่กลับเมื่อ Treatwell เปิดขาย
 
