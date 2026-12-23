@@ -27,7 +27,7 @@ QR ใหม่สร้างจาก `qrencode`-เทียบเท่า: 
 **สถานะเว็บจริง:** TTD main `2eb5063` ขึ้นและตรวจแล้ว (17/17 หน้า · กล่องคุกกี้ 27/27 · คุกกี้ตรงตาราง) · SST main `117c2b3` (gumon-tech/solution-sst-website PR 52, 53) ขึ้นและตรวจแล้ว
 **งานเปิด**
 1. PR 19 `claude/fix-shop-automerge`: ตัวรวมงานของบอทเริ่มไม่ได้เพราะ GitHub กัน `pull_request_target` ในรีโป public ⇒ ใช้ `pull_request` เหมือน SST · รีวิวอิสระผ่าน · merge เมื่อ `visual-gate` เขียว แล้วดู PR จริงของบอทใบแรกว่ารวมเองได้
-2. PR 18 `claude/vitamin-bc` (draft): แถว Vitamin B & C £60 และ Anti-Wrinkle Injections £120 · KWS แจ้งว่าเจ้าของสั่งครอบคลุมแล้ว แต่ห้องนี้รอคำยืนยันจากคุณคมเพชรโดยตรง เพราะเป็นการโฆษณายาตามใบสั่งต่อสาธารณะ ⛔ ห้าม merge ก่อนได้คำตอบ · ได้แล้ว: `gh pr ready 18` รวม main เข้ากิ่ง รอ CI merge ตรวจเว็บจริง
+2. PR 18 `claude/vitamin-bc`: แถว Vitamin B & C £60 และ Anti-Wrinkle Injections £120 ตาม Treatwell · คุณคมเพชรยืนยันเองในห้องนี้ 24 ธ.ค. 2026 ("มติผมก็สั่งไปแล้ว อย่าถามซ้ำ") ⛔ อย่าถามซ้ำ ห้ามซ่อนกลับ · merge เมื่อ CI ผ่าน แล้วตรวจเว็บจริง
 3. ส่งผลให้ KWS ครั้งเดียวเมื่อ 1 และ 2 จบ (ผลก่อนหน้าอยู่ท้ายใบ Q-KWEB-025)
 4. คิวถัดไป: Q-KWS-208 (`machines/komphet-air/queue/ALL` · แก้ SST `scripts/check-site.mjs` และเปิดด่านห้ามรหัสห้องใน CI) → Q-KADS-016 (ตอบอย่างเดียว ลง `machines/tongo/queue/TBIL/ack/Q-KADS-016/KWEB@komphet-air.md`) → Q-GTM-008
 5. 30 ธ.ค. 18:30 (+07) มีงานตั้งเวลา `kweb-web-chat-check-after-cookie-box` ตรวจแชตจากเว็บหลังมีกล่องคุกกี้ · ผ่านแล้วค่อยลบกิ่ง `claude/rollback-ad-click` ทั้งสองรีโป
@@ -36,7 +36,7 @@ QR ใหม่สร้างจาก `qrencode`-เทียบเท่า: 
 ## ล่าสุด 2026-12-24 · เมนูตรง Treatwell ทุกหมวด + GA4 มีคุกกี้หลัง Accept (Q-KWS-212 · Q-KWEB-025 · KWEB@air)
 
 - เจ้าของสั่งคืนหมวดฉีด: /services/ มี Cosmetic Injectables พร้อมราคา เวลา และปุ่ม Book ⛔ ห้ามซ่อนกลับ · HIFU · SPMU · ลบรอยสัก เป็นปุ่ม Book ทั้งหมด · `MEDICAL_NOTICE` คงไว้
-- ข้อยกเว้นเดียว: Anti-Wrinkle Injections (โบทูลินัม · ยาที่ต้องมีใบสั่งแพทย์) ขึ้นเป็นแถวปรึกษา "Lines and Wrinkles" ไม่มีชื่อยาและราคา **รอคำตอบเจ้าของ** · Vitamin B&C injection (15 นาที £60) ยังไม่ขึ้นจนกว่าร้านจะตอบว่ามี B12 ไหม ระหว่างนี้จองผ่าน Vitamin Injections £60
+- Anti-Wrinkle Injections £120 และ Vitamin B & C £60 ใช้ชื่อ ราคา เวลาตาม Treatwell เท่านั้น ห้ามเพิ่มชื่อยา ยี่ห้อ หรือคำอ้างผล
 - เทียบกับวิดเจ็ต Treatwell สด 24 ธ.ค. แล้วแก้ 11 รายการ + เพิ่ม Patch Test £5 · ยังไม่พบบน Treatwell: Eyebrow Waxing & Tint £18 (คงไว้) · Eyelash Perm & Tint £45 (50 นาที หมวด brows และประโยคใน /lash-extensions-kings-cross/) เอาออกชั่วคราวเพราะร้านปิดรับ กาวหมดตั้งแต่ 3 ก.ย. ⇒ ใส่กลับเมื่อ Treatwell เปิด
 - หมวดฉีดเทียบกับ Treatwell สดแล้วหลังเปิดขายครบ 24 ธ.ค. ราคาและเวลาตรง
 - Accept ให้ `analytics_storage` เพิ่ม (`ad_personalization` ยัง denied) · key เป็น `ttd-consent:v4` ทุกคนถูกถามใหม่ · /privacy/ 1.4

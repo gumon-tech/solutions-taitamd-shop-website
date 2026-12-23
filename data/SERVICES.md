@@ -40,7 +40,7 @@
 ## ที่ยังอยู่ในโค้ด (`lib/catalog.ts`)
 
 `MEDICAL_NOTICE` · `CATALOG_MEDICAL` (injectables · HIFU · SPMU · tattoo removal) · `PRODUCTS` · `SITE.signaturePrice`
-เจ้าของสั่ง 24 ธ.ค. 2026 (Q-KWS-212): หมวดความงามเชิงหัตถการมีราคาและปุ่มจองตรงกับ Treatwell ห้ามซ่อนกลับ · ยกเว้นโบทูลินัมท็อกซิน (ยาที่ต้องมีใบสั่งแพทย์) ใช้แถวปรึกษา "Lines and Wrinkles" แทน รอคำตอบเจ้าของ
+เจ้าของสั่ง 24 ธ.ค. 2026 (Q-KWS-212): หมวดความงามเชิงหัตถการมีราคาและปุ่มจองตรงกับ Treatwell ห้ามซ่อนกลับ รวม Anti-Wrinkle Injections £120 และ Vitamin B & C £60 ใช้ชื่อบริการตาม Treatwell เท่านั้น ไม่ใส่ชื่อยา ยี่ห้อ หรือคำอ้างผล
 
 ## การเปลี่ยนจากระบบร้าน (shop system)
 
