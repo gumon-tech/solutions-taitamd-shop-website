@@ -1,3 +1,6 @@
 {
-  "closures": []
+  "closures": [
+    { "code": "C-XMAS26", "from": "2026-12-24", "to": "2026-12-26", "label": "Christmas", "status": "live" },
+    { "code": "C-NY27", "from": "2027-01-01", "to": "2027-01-01", "label": "New Year's Day", "status": "live" }
+  ]
 }
