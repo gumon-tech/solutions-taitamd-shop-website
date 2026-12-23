@@ -6,7 +6,7 @@ import {
 
 // The service menu — categories, treatments, durations and prices — lives in data/services.json
 // (fields: data/SERVICES.md). lib/catalog.ts reads it and keeps what must stay in code: the
-// medical notice and consultation-only listing, the group 3 medical catalogue, the retail
+// medical notice and aesthetics section, the group 3 medical catalogue, the retail
 // products and the Signature price (the legal wording and rulings around them are in that
 // file). A malformed file throws, which stops `next build`. Pictures named here are checked
 // against public/ on the server (lib/content-assets.ts); this file stays free of node:fs

@@ -206,7 +206,7 @@ export default function ServiceMenu() {
                         target="_blank"
                         rel="noreferrer"
                         className="group -mx-2 mt-3 flex items-center justify-between gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-gold/[0.07]"
-                        aria-label={`Book a consultation: ${cat.consultation.name}, on WhatsApp`}
+                        aria-label={`Book a ${cat.consultation.name}, on WhatsApp`}
                       >
                         <span className="text-sm text-ink/75">{cat.consultation.desc}</span>
                         <span className="flex items-center gap-2">

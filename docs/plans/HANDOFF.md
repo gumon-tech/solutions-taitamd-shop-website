@@ -25,7 +25,7 @@ QR ใหม่สร้างจาก `qrencode`-เทียบเท่า: 
 ## ล่าสุด 2026-12-24 · เมนูตรง Treatwell ทุกหมวด + GA4 มีคุกกี้หลัง Accept (Q-KWS-212 · Q-KWEB-025 · KWEB@air)
 
 - เจ้าของสั่งคืนหมวดฉีด: /services/ มี Cosmetic Injectables พร้อมราคา เวลา และปุ่ม Book ⛔ ห้ามซ่อนกลับ · HIFU · SPMU · ลบรอยสัก เป็นปุ่ม Book ทั้งหมด · `MEDICAL_NOTICE` คงไว้
-- ข้อยกเว้นเดียว: Anti-Wrinkle Injections (โบทูลินัม · ยาที่ต้องมีใบสั่งแพทย์) ขึ้นเป็นแถวปรึกษา "Lines and Wrinkles" ไม่มีชื่อยาและราคา **รอคำตอบเจ้าของ**
+- ข้อยกเว้นเดียว: Anti-Wrinkle Injections (โบทูลินัม · ยาที่ต้องมีใบสั่งแพทย์) ขึ้นเป็นแถวปรึกษา "Lines and Wrinkles" ไม่มีชื่อยาและราคา **รอคำตอบเจ้าของ** · Vitamin B&C injection (15 นาที £60) ยังไม่ขึ้นจนกว่าร้านจะตอบว่ามี B12 ไหม ระหว่างนี้จองผ่าน Vitamin Injections £60
 - เทียบกับวิดเจ็ต Treatwell สด 24 ธ.ค. แล้วแก้ 11 รายการ + เพิ่ม Patch Test £5 · ยังไม่พบบน Treatwell: Eyebrow Waxing & Tint £18 · Eyelash Perm & Tint £45 (คงไว้)
 - ราคาและเวลาหมวดฉีดมาจากแคตตาล็อก 18 ส.ค. ⇒ เทียบซ้ำเมื่อ TBOT เปิดขายครบ
 - Accept ให้ `analytics_storage` เพิ่ม (`ad_personalization` ยัง denied) · key เป็น `ttd-consent:v4` ทุกคนถูกถามใหม่ · /privacy/ 1.4
@@ -218,7 +218,7 @@ token fine-grained ในซีเครต `shop-agent-env` (ต้องมี
 ครูนก        ใบปลิวซาวน่าเขียน "worth £35" แต่เมนูไม่มี £35 (30 นาที 1 คน £30 เดิม £40) · เว็บใช้ตามใบปลิว (Campaigns.tsx:56)
 เจ้าของ      W-18 · treatwell/ 14 ใบ เราถ่ายเองหรือของ Treatwell · founder-860x1260.jpg ลบได้ไหม (ดู QUEUE-WEB.md)
 OFFICE       FAQ 2 ข้อที่ยังไม่มี: จ่ายบัตร · บัตรของขวัญ ⇒ ได้คำตอบแล้วเติม components/ShopFaq.tsx ไฟล์เดียว
-OFFICE+เจ้าของ  วิดเจ็ต Treatwell บน /book/ แสดง Botox · ทางปิดคือ OFFICE ซ่อนรายการใน Treatwell Connect (ไม่แก้โค้ด)
+OFFICE+เจ้าของ  วิดเจ็ต Treatwell บน /book/ แสดง Botox · ปิดแล้ว: เจ้าของสั่งเปิดกลับ 2026-12-24 (Q-KWS-212)
 MKT          geo / Search Console (MKT รอสิทธิ์)
 ```
 **ภาพ AI เหลือ 1 ใบ** `public/images/contact/contact-ritual-gemini.jpg` ใน `components/Contact.tsx` — เปลี่ยนเมื่อมีรูปจริง ไม่มีนาฬิกา (WS เคาะใน Q-SHOP-020)
