@@ -96,13 +96,7 @@ export const SITE = {
     currency: "GBP",
     // Version of the cookie banner wording. Part of the stored key (lib/consent.ts), so an
     // Accept counts only for the words it was given to: change the banner's meaning, bump this.
-    // v3 (2026-12-23): the banner now says the ad click reference is kept in the browser and that
-    // we tell Google about a booking or visit and what was paid. Everyone is asked again, and nothing is stored until they accept the new words.
-    consentVersion: "v3",
-    // How the choice is asked for (components/Analytics.tsx): "modal" = a box to answer before going
-    // on (owner's order, 2026-12-23), "bar" = a banner the visitor can leave unanswered. Same words,
-    // so switching needs no new consentVersion; /privacy and /cookies follow it by themselves.
-    consentLayout: "modal" as "modal" | "bar",
+    consentVersion: "v2",
     clickRef: {
       // Equals the bot's SHOP_ID: mixed into the 8-character code and sent as "site".
       site: "taitamd-kx",
@@ -111,13 +105,9 @@ export const SITE = {
       // Switched on 2026-11-25 after KBOT turned it on for Taitam-D (rel7) and KWEB's own
       // probe from Origin https://taitam-d.com returned 204. Never another shop's address.
       endpoint: "https://shop-agent.taitam-d.com/m/click",
-      // Days after the arrival from the ad that the browser keeps the click reference, after Accept
-      // only (lib/clickstore.ts). The code, the banner, /cookies and /privacy all read it here. A
-      // longer time is a new meaning for the banner: bump consentVersion with it.
-      keepDays: 30,
       // For the privacy notice; these are the bot's numbers (KBOT), not the website's.
       unclaimedDays: 8, // a code nobody messages with is deleted after this
-      maxDays: 90, // any other click reference is cleared within this long after the WhatsApp press, reported or not
+      maxDays: 90, // a click reference is deleted once reported, and at most this long after the landing
       serverLogMonths: 12, // the bot's security logs (IP address, browser details)
     },
   },

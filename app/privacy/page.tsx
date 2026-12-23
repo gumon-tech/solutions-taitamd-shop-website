@@ -2,7 +2,6 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 import CookieSettingsButton from "@/components/CookieSettingsButton";
-import { CLICK_STORAGE_KEY } from "@/lib/clickstore";
 
 export const metadata: Metadata = {
   title: "Privacy Notice",
@@ -18,7 +17,7 @@ export const metadata: Metadata = {
 // (72-74) next to the company name; site.ts records — with a comment explaining why
 // — that the registered office is 72 only. The controller line is a legal
 // identifier, so it uses the registered office, and Legal was told.
-// The ad click code, the click reference kept in the browser, the POST to the booking assistant and the upload to Google exist only while
+// The ad click code, the POST to the booking assistant and the upload to Google exist only while
 // lib/site.ts googleAds.clickRef.endpoint is set (lib/clickref.ts), so the paragraphs that describe
 // them render only then: this notice is never ahead of the code.
 const CLICK_REF = SITE.googleAds.clickRef;
@@ -37,16 +36,11 @@ export default function PrivacyPage() {
         1.1: Google Ads measurement in basic consent mode, the [web-AD] tag, and the section on
         linking a booking to an ad; the website lead-form section removed (the form went with
         Q-MKT-078). This room's own legal ruling, 2026-11-25 (the legal room closed, Q-KWS-118).
+        Set the date to the London day it actually goes live if that is not 25 November.
       */}
       {/* 1.2: adds "News and offers by email and WhatsApp" (Q-KMKT-010), same London day as 1.1. */}
-      {/*
-        1.3: after Accept the browser keeps the ad click reference, so a later visit carries the same
-        code (Q-KADS-014); the last-resort deletion is counted from the WhatsApp press, which is how
-        the booking assistant counts it. This room's own ruling, 2026-12-23. Set the date to the
-        London day it actually goes live if that is not 23 December.
-      */}
       <p className="mt-2 text-sm text-mist">
-        Version 1.3 · Effective 23 December 2026 · taitam-d.com
+        Version 1.2 · Effective 25 November 2026 · taitam-d.com
       </p>
 
       <div className="mt-8 space-y-8 text-sm leading-relaxed text-ink/90">
@@ -128,19 +122,14 @@ export default function PrivacyPage() {
 
           Written to the code, 2026-11-25: components/Analytics.tsx (basic Consent Mode: nothing
           from Google before Accept; Accept grants ad_storage and ad_user_data only), AdSource.tsx
-          ([web-AD], module memory only), lib/clickref.ts (the code and the POST) and, since
-          2026-12-23, lib/clickstore.ts (the click reference kept after Accept). Change the code
-          and this section in the same commit.
+          ([web-AD], module memory only), lib/clickref.ts (the code and the POST). Change the
+          code and this section in the same commit.
         */}
         <section>
           <h2 className="text-lg font-medium text-ink">This website and Google Ads</h2>
           <p className="mt-2 text-mist">
-            When you first visit this website, we ask whether you accept Google measurement
-            {SITE.googleAds.consentLayout === "modal"
-              ? ", in a box that waits for your answer before you go on. On this page, our Cookie Policy and our Terms, and in browsers that cannot show the box or block this website from reading its storage, we ask in a banner that you can leave unanswered"
-              : ""}
-            . Accept and Reject are equally easy, and you can use the website and book the same
-            way after either.{" "}
+            When you first visit this website, we ask whether you accept Google measurement.
+            Accept and Reject are equally easy, and the website works the same either way.{" "}
             <span className="text-ink">
               If you reject, or do not choose, this website loads nothing from Google Ads or
               Google Analytics
@@ -161,8 +150,7 @@ export default function PrivacyPage() {
             you view, your browser and device, and each press of one of our WhatsApp, phone or
             share buttons, with the message the button types for you but not anything you add. We use this to count visits and to
             learn which of our Google ads lead to WhatsApp enquiries. The tag is set up so that
-            Google does not use it to personalise the adverts you see. Google may also set cookies
-            on its own domains, which this website cannot read or delete. Google handles this under
+            Google does not use it to personalise the adverts you see. Google handles this under
             its own privacy policy and may process it outside the UK, including in the United
             States.
           </p>
@@ -173,17 +161,15 @@ export default function PrivacyPage() {
             instead, wherever you press, except for job applications. The website works this
             out from the web address you arrived on and keeps it only while the page is open in
             your browser: it is not stored on your device or sent to us or anyone else, so it
-            does not depend on your cookie choice. Your message does not reach us until you
-            press send in WhatsApp.
-            {LINKING &&
-              ` If you accepted, the code can be slightly longer, also on a later visit within ${CLICK_REF.keepDays} days of the ad. That longer code relies on a reference kept in your browser, as described below.`}
+            does not depend on your cookie choice. Nothing reaches us until you press send in
+            WhatsApp.
+            {LINKING && " If you accepted, the code can be slightly longer, as described below."}
           </p>
           <p className="mt-2 text-mist">
             We use Google&rsquo;s tag only with your consent, which you give by pressing Accept.
             You can change your mind at any time with Cookie settings, here or at the bottom of
             every page. If you change to Reject, this website stops Google&rsquo;s tag and
-            deletes the Google cookies it set on this website
-            {LINKING ? ", and the ad click reference described below" : ""}. Google&rsquo;s own controls for
+            deletes the Google cookies it set on this website. Google&rsquo;s own controls for
             your account are at myadcenter.google.com.
           </p>
           <CookieSettingsButton className="mt-3 rounded-full border border-gold/40 text-gold text-sm px-5 py-2 hover:border-gold hover:text-gold2 transition">
@@ -200,35 +186,22 @@ export default function PrivacyPage() {
               If you came to this website from one of our Google ads and pressed Accept, the
               code at the end of your WhatsApp message is slightly longer, such as
               [web-AD-K7M2Q9XP]. The website works it out from Google&rsquo;s reference for
-              your ad click, which was in the web address when you arrived from the ad. When you press a
+              your ad click, which is in the web address you arrived on. When you press a
               WhatsApp button, the same code goes to Google with the measurement of that press,
               as its reference.
             </p>
             <p className="mt-2 text-mist">
-              At the same time, the website sends these to our booking assistant, which Gumon
-              Technology runs for us: that code, Google&rsquo;s reference for your ad click and its
-              type, which button you pressed, when you arrived from the ad, which shop website you
-              were on, which version of the cookie banner you accepted, and that you consented to
-              Google&rsquo;s measurement but not to personalised adverts.{" "}
+              At the same time, the website sends that code and Google&rsquo;s reference for
+              your ad click to our booking assistant, which Gumon Technology runs for us. With
+              them it sends which button you pressed, when your visit started and which version
+              of the cookie banner you accepted.{" "}
               <span className="text-ink">
                 It does not send your name, your phone number or your message.
               </span>{" "}
               As with any request over the internet, our booking assistant also receives your
               IP address and details of your browser. These are kept in its security logs for{" "}
               {CLICK_REF.serverLogMonths} months and are not stored with the click reference.
-            </p>
-            <p className="mt-2 text-mist">
-              So that this still works if you open another page or come back later, the website
-              keeps Google&rsquo;s reference for your ad click, its type and the time you arrived
-              from the ad in your browser&rsquo;s local storage, under the name{" "}
-              <code>{CLICK_STORAGE_KEY}</code>. It is used for up to {CLICK_REF.keepDays} days
-              after you arrived from the ad, and deleted the next time you open this website after
-              that. The days count from when you opened the page from the ad or, if you reloaded it before
-              accepting, from that reload. Opening the same ad link again once it is deleted counts as
-              arriving from the ad again. If you return within that time, by any route, your messages carry the same
-              code and pressing a WhatsApp button sends the same details. If you arrive from a
-              newer ad click, it replaces the older one. If you change to Reject, it is deleted at
-              once.
+              This website does not store the click reference on your device.
             </p>
             <p className="mt-2 text-mist">
               When your message reaches us, the code links that ad click to your conversation
@@ -241,18 +214,15 @@ export default function PrivacyPage() {
               </span>
             </p>
             <p className="mt-2 text-mist">
-              If nobody messages us with the code, our booking assistant deletes the click
-              reference after{" "}
-              {CLICK_REF.unclaimedDays} days. Otherwise it is deleted within {CLICK_REF.maxDays}{" "}
-              days after you press the WhatsApp button. The short code, which button you pressed and
-              the date stay with your conversation with us. We do all of this only with your consent, which
+              If nobody messages us with the code, we delete the click reference after{" "}
+              {CLICK_REF.unclaimedDays} days. Otherwise we delete it once the booking or visit
+              has been reported to Google, and in any case no later than {CLICK_REF.maxDays}{" "}
+              days after you arrived from the ad. We do all of this only with your consent, which
               you give by pressing Accept.
             </p>
             <p className="mt-2 text-mist">
-              If you change to Reject with Cookie settings, the website deletes the click
-              reference from your browser and drops the code at once, your messages end with their
-              usual code again ([web-AD] if this visit came from an ad), and nothing more is sent.
-              To have a click
+              If you change to Reject with Cookie settings, the website drops the code at once,
+              your messages end with [web-AD] again, and nothing more is sent. To have a click
               reference we already hold deleted, or to stop a booking being reported to Google,
               message us on WhatsApp or email {SITE.email}. You can also delete the code from the
               WhatsApp message before you send it; your booking is not affected.

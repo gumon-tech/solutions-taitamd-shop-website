@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { forgetClick, hasStoredClick } from "@/lib/clickstore";
 import { landedFromAd } from "@/lib/landing";
 import { SITE } from "@/lib/site";
 import { SOURCE_AD, adTagApplies, chatLinkWithTag, readChatLinkTag } from "@/lib/whatsapp";
@@ -15,9 +14,8 @@ import { SOURCE_AD, adTagApplies, chatLinkWithTag, readChatLinkTag } from "@/lib
  * ends [web-AD] instead of its own letter, on every page and on links that appear later.
  *
  * The answer is decided once, from the address the visit opened on, and lives only in module
- * memory: [web-AD] itself stores nothing and sends nothing anywhere. That is why it runs whatever
- * the cookie choice is, as on Sri Siam. (The click reference kept after Accept is
- * lib/clickref.ts's, and only for the longer code.) Without JavaScript the links keep their
+ * memory: no cookie, no localStorage or sessionStorage, nothing sent anywhere. That is why it
+ * runs whatever the cookie choice is, as on Sri Siam. Without JavaScript the links keep their
  * own letters.
  *
  * Never touched: bare share links (wa.me/?text=, they open the visitor's own contacts), links on
@@ -25,9 +23,8 @@ import { SOURCE_AD, adTagApplies, chatLinkWithTag, readChatLinkTag } from "@/lib
  * blank lines after the tag (lib/whatsapp.ts chatLinkWithTag).
  *
  * Each link's own letter is kept in data-wa-tag, sent by lib/clickref.ts as "surface".
- * lib/clickref.ts adds the code after Accept; it is loaded only on an ad visit, or when an earlier
- * one left a stored click, and only while lib/site.ts googleAds.clickRef.endpoint is set. This file
- * does not read the cookie choice: lib/clickref.ts does, before it uses a stored click.
+ * lib/clickref.ts adds the code after Accept; it is loaded only on an ad visit, and only while
+ * lib/site.ts googleAds.clickRef.endpoint is set.
  */
 let fromAd: boolean | null = null;
 
@@ -72,28 +69,13 @@ export default function AdSource() {
 
   // Every page the visit reaches: rewrite the links on it.
   useEffect(() => {
-    const adVisit = visitFromAd();
-    if (adVisit) retagAll();
+    if (!visitFromAd()) return;
+    retagAll();
     const { clickRef, consentVersion } = SITE.googleAds;
-    if (!clickRef.endpoint) {
-      forgetClick(); // switched off: a click kept while it was on has no use left
-      return;
-    }
-    // A later visit without an ad address: only a stored click can give it a code. Its links are not
-    // changed to [web-AD] here.
-    if (!adVisit && !hasStoredClick()) return;
-    // On an ad visit, after the [web-AD] rewrite above, so the code is added to it.
+    if (!clickRef.endpoint) return;
+    // After the [web-AD] rewrite above, so the code is added to it (and only on an ad visit).
     import("@/lib/clickref")
-      .then((m) =>
-        m.startClickRef({
-          endpoint: clickRef.endpoint,
-          site: clickRef.site,
-          cv: consentVersion,
-          adTag: SOURCE_AD,
-          keepDays: clickRef.keepDays,
-          adVisit,
-        }),
-      )
+      .then((m) => m.startClickRef({ endpoint: clickRef.endpoint, site: clickRef.site, cv: consentVersion, adTag: SOURCE_AD }))
       .catch(() => {});
   }, [pathname]);
 

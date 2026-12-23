@@ -29,9 +29,8 @@
   }
 }
 
-/* html only. With height: 100% on body too, body stayed one screen tall while the page ran past it, so
-   the padding-bottom below never reached the end of the page and the booking bar hid the last lines. */
-html {
+html,
+body {
   height: 100%;
 }
 
@@ -58,55 +57,6 @@ body {
 @media (max-width: 767px) {
   body {
     padding-bottom: 84px;
-  }
-}
-
-/* The cookie choice as a box (components/Analytics.tsx, consentLayout "modal"): near the bottom on
-   phones, within reach of a thumb, and centred from md. It scrolls inside if the page is zoomed. */
-.cookie-dialog {
-  position: fixed;
-  inset: 0;
-  width: calc(100% - 1.5rem);
-  max-width: 28rem;
-  height: fit-content;
-  max-height: calc(100vh - 1.5rem);
-  max-height: calc(100dvh - 1.5rem);
-  margin: auto auto max(0.75rem, env(safe-area-inset-bottom));
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-.cookie-dialog::backdrop {
-  background: rgba(4, 22, 15, 0.6);
-}
-
-@media (min-width: 768px) {
-  .cookie-dialog {
-    margin: auto;
-  }
-}
-
-/* The cookie choice as a bar (consentLayout "bar", and always on /cookies, /privacy and /terms). On phones it sits 6px above the sticky booking bar;
-   --book-bar is that bar's height (StickyBookBar.tsx: border, padding, one line of text, safe area)
-   for the first paint; Analytics.tsx then sets it to the measured one. It never reaches up under the top bar: it scrolls instead. */
-.cookie-banner {
-  --book-bar: calc(3.25rem + 3px + max(0.5rem, env(safe-area-inset-bottom)));
-  --banner-bottom: calc(var(--book-bar) + 6px);
-  position: fixed;
-  left: 0.5rem;
-  right: 0.5rem;
-  bottom: var(--banner-bottom);
-  max-height: calc(100vh - var(--nav-height) - var(--banner-bottom));
-  max-height: calc(100dvh - var(--nav-height) - var(--banner-bottom));
-  overflow-y: auto;
-}
-
-@media (min-width: 768px) {
-  .cookie-banner {
-    --banner-bottom: 1rem;
-    left: auto;
-    right: 1rem;
-    max-width: 24rem;
   }
 }
 

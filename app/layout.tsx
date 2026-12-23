@@ -110,12 +110,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="bg-wrap min-h-screen">
         <StructuredData />
         <div className="gridlines" aria-hidden />
-        {/* Early in the page, so keyboard and screen-reader users meet the cookie banner before the menu. */}
-        <Analytics />
         <Navbar />
         {children}
         <Footer />
         <StickyBookBar />
+        <Analytics />
         {/* [web-AD] on visits from a Google ad: module memory only, so it runs whatever the cookie choice. */}
         <AdSource />
       </body>
