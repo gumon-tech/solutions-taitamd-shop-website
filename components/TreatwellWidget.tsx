@@ -33,7 +33,7 @@ import { SITE } from "@/lib/site";
  *
  *    Those rows were hidden in Treatwell Connect on 2026-11-09 and the owner ordered them back on
  *    2026-12-24 (Q-KWS-212). That order also ended the consultation-only rule of Q-LAW-046 on our own
- *    pages; what still stands there is that botulinum toxin is not named or priced (lib/catalog.ts).
+ *    pages, where the row carries the Treatwell service name and price but no medicine name (lib/catalog.ts).
  */
 export default function TreatwellWidget() {
   const [loaded, setLoaded] = useState(false);
