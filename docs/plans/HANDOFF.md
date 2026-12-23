@@ -22,11 +22,14 @@ QR ใหม่สร้างจาก `qrencode`-เทียบเท่า: 
 ```
 เวลาทุกค่าที่เขียนลงไฟล์มาจาก `date -u` เท่านั้น (`stat -f '%Sm'` พิมพ์เวลาเครื่อง +07 ได้วันคนละวัน)
 
-## ล่าสุด 2026-12-24 · A52 ปุ่มจอง HIFU/ลบรอยสัก + GA4 มีคุกกี้หลัง Accept (Q-KWEB-025 · KWEB@air)
+## ล่าสุด 2026-12-24 · เมนูตรง Treatwell ทุกหมวด + GA4 มีคุกกี้หลัง Accept (Q-KWS-212 · Q-KWEB-025 · KWEB@air)
 
-- /services/ หมวด `hifu` และ `tattoo-removal` ปุ่มเป็น "Book" ส่งข้อความจอง (บริการจองบน Treatwell ได้อยู่แล้ว · มติ A52) · `spmu` ยังเป็น "Consult" **รอคำตอบจากร้าน** · สลับด้วยฟิลด์ `action` ใน `lib/catalog.ts` · `MEDICAL_NOTICE` คงเดิม
-- Accept ให้ `analytics_storage` เพิ่ม (`ad_personalization` ยัง denied) · key ความยินยอมเป็น `ttd-consent:v4` ทุกคนถูกถามใหม่ · `_ga` `_ga_R8SGQ58R5E` กลับเข้าตาราง /cookies/ · /privacy/ 1.4
-- อายุ 400 วันในตารางยังไม่ได้วัดบน production ⇒ วัดหลัง deploy (กฎข้อ 2 · เส้นทาง gclid ด้วย ดูว่ามี `_gac_*` ไหม)
+- เจ้าของสั่งคืนหมวดฉีด: /services/ มี Cosmetic Injectables พร้อมราคา เวลา และปุ่ม Book ⛔ ห้ามซ่อนกลับ · HIFU · SPMU · ลบรอยสัก เป็นปุ่ม Book ทั้งหมด · `MEDICAL_NOTICE` คงไว้
+- ข้อยกเว้นเดียว: Anti-Wrinkle Injections (โบทูลินัม · ยาที่ต้องมีใบสั่งแพทย์) ขึ้นเป็นแถวปรึกษา "Lines and Wrinkles" ไม่มีชื่อยาและราคา **รอคำตอบเจ้าของ**
+- เทียบกับวิดเจ็ต Treatwell สด 24 ธ.ค. แล้วแก้ 11 รายการ + เพิ่ม Patch Test £5 · ยังไม่พบบน Treatwell: Eyebrow Waxing & Tint £18 · Eyelash Perm & Tint £45 (คงไว้)
+- ราคาและเวลาหมวดฉีดมาจากแคตตาล็อก 18 ส.ค. ⇒ เทียบซ้ำเมื่อ TBOT เปิดขายครบ
+- Accept ให้ `analytics_storage` เพิ่ม (`ad_personalization` ยัง denied) · key เป็น `ttd-consent:v4` ทุกคนถูกถามใหม่ · /privacy/ 1.4
+- คุกกี้วัดบน build นี้: `_ga` `_ga_R8SGQ58R5E` 400 วัน · ลิงก์โฆษณาเต็ม (`gad_source` + คลิกไอดี) มี `_gcl_gs` 90 วัน ⇒ ลิงก์ทดสอบต้องใส่ `gad_source` ด้วย · วัดซ้ำบน production หลัง deploy
 
 ## ก่อนหน้า 2026-12-23 · Q-KADS-014 เก็บรหัสคลิกหลัง Accept + กล่องเลือกคุกกี้ (KWEB@air)
 
@@ -58,6 +61,7 @@ QR ใหม่สร้างจาก `qrencode`-เทียบเท่า: 
 ## ก่อนหน้า 2026-11-25T16:57Z · มาตรฐานวัดผลโฆษณา §1 (KWEB@air ห้องใหม่ แทน local_a4d70ff2 ที่ปิดแล้ว)
 
 - main `24b5e1e` live (deploy run 45658933885 success) · มาตรฐาน `~/dev/gumon-marketing-hub/playbooks/ads-and-web-standard.md` §1 · ต้นแบบ solution-sst-website PR #31 #33 #38
+- (แทนด้วย consent v4 เมื่อ 2026-12-24: Accept เปิด analytics_storage และมี `_ga` กลับมา)
 - **Consent Mode v2 basic** (`components/Analytics.tsx` · `lib/consent.ts`): ก่อน Accept / Reject = ไม่มี request ถึง Google Ads/Analytics/บอท · Accept = ad_storage + ad_user_data เท่านั้น · key `ttd-consent:<consentVersion>` 182 วัน (ค่ารุ่นเก่าถูกลบ) · Cookie settings ที่ footer, /privacy, /cookies เปิดแบนเนอร์ซ้ำ ⇒ Reject ลบ `_gcl_*` `_ga*`
 - **Google Ads tag** `AW-18372517071` หลัง Accept (cookie_domain none) · conversion `AW-18372517071/XVeLCLK1uL8dEM-52bhE` "WhatsApp chat start (web)" £1 ทุกครั้งที่กดลิงก์แชต · ไม่ยิงกับ share / tel / `[web-CR]` · GA4 คงไว้เพื่อวิเคราะห์ (analytics_storage denied ⇒ cookieless) · KMKT ถอด GA4 conversion ออกจากบัญชีแล้ว
 - **[web-AD]** (`components/AdSource.tsx`): landing มี gclid/gbraid/wbraid หรือ utm google/cpc ⇒ ทุกปุ่มแชตยกเว้น `[web-CR]` · เก็บในหน่วยความจำหน้าเท่านั้น

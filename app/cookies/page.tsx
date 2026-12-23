@@ -161,6 +161,18 @@ export default function CookiesPage() {
                   <td className="py-2">90 days</td>
                 </tr>
                 <tr className="border-b border-ink/10">
+                  <td className="py-2 pr-4"><code>_gcl_gs</code></td>
+                  <td className="py-2 pr-4">
+                    Only if you accept — and only when you arrived from a Google ad
+                  </td>
+                  <td className="py-2 pr-4">
+                    Google Ads — records that you arrived from a Google ad and which kind of
+                    ad, used with the cookie above to count an enquiry. It does not contain
+                    your name or contact details.
+                  </td>
+                  <td className="py-2">90 days</td>
+                </tr>
+                <tr className="border-b border-ink/10">
                   <td className="py-2 pr-4"><code>_gcl_ls</code></td>
                   <td className="py-2 pr-4">Only if you accept</td>
                   <td className="py-2 pr-4">
@@ -174,14 +186,15 @@ export default function CookiesPage() {
                   2026-12-24: Accept now grants analytics_storage (lib/consent.ts), so the two Google
                   Analytics rows are back (the 2026-11-25 note above says why they had been removed).
                   Measured 2026-12-24 on this build (hits blocked), plain visit, ?gclid= and ?wbraid=: both
-                  400 days, host-only; Reject deletes both. Google Analytics holds events for about five
+                  400 days, host-only; Reject deletes both. A full ad link (gad_source, gad_campaignid and a click
+                  id) also sets _gcl_gs, 90 days: that row is new, and test links must carry gad_source. Google Analytics holds events for about five
                   seconds, so one collected just before Reject still leaves after it: "Changing your mind" says so.
                 */}
                 <tr className="border-b border-ink/10">
                   <td className="py-2 pr-4"><code>_ga</code></td>
                   <td className="py-2 pr-4">Only if you accept</td>
                   <td className="py-2 pr-4">
-                    Google Analytics — a random number for this browser, used to tell new visits
+                    Google Analytics — a random number for this browser, used to tell new visitors
                     from returning ones and to count visits. It does not contain your name or
                     contact details.
                   </td>

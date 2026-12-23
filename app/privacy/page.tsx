@@ -164,7 +164,7 @@ export default function PrivacyPage() {
               Cookie Policy
             </Link>{" "}
             on your device, and receives your IP address and details of your visit: the pages
-            you view, your browser and device, and each press of one of our WhatsApp, phone or
+            you view and whether you scroll to the end, your browser and device, and each press of one of our WhatsApp, phone or
             share buttons, with the message the button types for you but not anything you add. We use this to count visits and to
             learn which of our Google ads lead to WhatsApp enquiries. Google Analytics
             also recognises your browser on a later visit, so that we can tell new visitors from

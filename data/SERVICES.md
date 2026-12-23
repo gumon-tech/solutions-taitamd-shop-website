@@ -37,10 +37,10 @@
 | `price` | `{ "gbp": 69, "wasGbp": 79 }` · `gbp` ราคาที่เก็บจริง · `wasGbp` ราคาก่อนลด (ขีดฆ่า) ไม่บังคับ ต้องไม่ต่ำกว่า `gbp` · ห้ามเขียนเป็น "from £X" (ราคาตายตัว) |
 | `treatwell_sku` | `null` ตอนนี้ · ไว้ผูกกับรหัสบริการ Treatwell ภายหลัง (ตัวอักษร ตัวเลข `-` `_` ≤ 40) |
 
-## ที่ยังอยู่ในโค้ด (`lib/catalog.ts`) เพราะมีคำวินิจฉัยทางกฎหมายผูกอยู่
+## ที่ยังอยู่ในโค้ด (`lib/catalog.ts`)
 
-`MEDICAL_NOTICE` · `CONSULTATION_ONLY` · `CATALOG_MEDICAL` (HIFU · SPMU · tattoo removal) · `PRODUCTS` · `SITE.signaturePrice`
-ห้ามเพิ่ม Anti-Wrinkle Injections หรือคำว่า "Botox" ที่ไหนบนเว็บ (Q-LAW-046) · เพิ่มบริการการแพทย์ ⇒ ต้องผ่านคน ไม่ใช่ไฟล์นี้
+`MEDICAL_NOTICE` · `CATALOG_MEDICAL` (injectables · HIFU · SPMU · tattoo removal) · `PRODUCTS` · `SITE.signaturePrice`
+เจ้าของสั่ง 24 ธ.ค. 2026 (Q-KWS-212): หมวดความงามเชิงหัตถการมีราคาและปุ่มจองตรงกับ Treatwell ห้ามซ่อนกลับ · ยกเว้นโบทูลินัมท็อกซิน (ยาที่ต้องมีใบสั่งแพทย์) ใช้แถวปรึกษา "Lines and Wrinkles" แทน รอคำตอบเจ้าของ
 
 ## การเปลี่ยนจากระบบร้าน (shop system)
 
@@ -56,5 +56,5 @@
 `npm run test:shop-agent` · `check-orphan-assets` · `next build` (ตัวตรวจของไฟล์นี้ใน `lib/`) · lint · `check:css` ·
 `scripts/check-shop-agent-diff.mjs services` · และ `main` ต้องยังไม่ขยับตอน merge · ไม่ผ่านข้อใด PR ค้างไว้ให้คน พร้อมคอมเมนต์ `shop-agent-merge-failed`
 ข้อความที่เพิ่มหรือแก้ต้องผ่านกติกาเนื้อหาชุดเดียวกับโปรโมชัน (ไม่อ้างผลต่อสุขภาพ · ไม่มีลิงก์ โดเมน อีเมล เบอร์โทร · อักษรอังกฤษเท่านั้น ·
-ไม่มีอีโมจิหรืออักขระล่องหน · ไม่มีชื่อคนในทีม · คำเดียวไม่เกิน 24 ตัวอักษร · ห้าม `<` `>`) · เขียน `£` ได้ (ไฟล์นี้คือที่อยู่ของราคา) · **ห้ามชื่อหรือคำอธิบายที่เป็นบริการการแพทย์หรือความงามเชิงหัตถการ** (Botox · anti-wrinkle · injection · filler · HIFU · laser · micro-needling · SPMU · tattoo removal ฯลฯ ตาม Q-LAW-046) · คำว่า therapist ใช้ได้
+ไม่มีอีโมจิหรืออักขระล่องหน · ไม่มีชื่อคนในทีม · คำเดียวไม่เกิน 24 ตัวอักษร · ห้าม `<` `>`) · เขียน `£` ได้ (ไฟล์นี้คือที่อยู่ของราคา) · **ห้ามชื่อ Botox · botulinum · anti-wrinkle injections** (ยาที่ต้องมีใบสั่งแพทย์ · บริการความงามอื่นเพิ่มได้ตั้งแต่ 24 ธ.ค. 2026) · คำว่า therapist ใช้ได้
 ข้อความเดิมที่ไม่ได้แตะ ไม่ถูกตรวจซ้ำ

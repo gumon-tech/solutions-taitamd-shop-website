@@ -3,28 +3,16 @@ import { MessageCircle } from "lucide-react";
 import {
   CATALOG,
   CATALOG_MEDICAL,
-  CONSULTATION_ONLY,
   MEDICAL_NOTICE,
   PRODUCTS,
   variantLabel,
-  serviceEnquiryLabel,
-  type Variant,
 } from "@/lib/catalog";
 import {
   buildWhatsAppLink,
   sourceForSlug,
   SOURCE_PRODUCT,
-  SOURCE_BY_SLUG,
 } from "@/lib/whatsapp";
 import ServicePriceGrid, { bookMessage } from "@/components/ServicePriceGrid";
-
-// For medical / aesthetic categories whose `action` is "consult" (lib/catalog.ts): the enquiry
-// asks for a consultation (Q-LAW-046), and still names the exact option + price so the team
-// knows what the client is considering. Until 2026-12-24 every medical row did this; hifu and
-// tattoo-removal now book, being already bookable on Treatwell (ruling A52, Q-KWEB-025).
-function consultMessage(service: string, v: Variant) {
-  return `Hi Taitam-D, I’d like to book a consultation about ${serviceEnquiryLabel(service, v)}. Please share availability.`;
-}
 
 export default function ServiceMenu() {
   return (
@@ -140,9 +128,8 @@ export default function ServiceMenu() {
           </div>
         ))}
 
-        {/* Advanced aesthetics — Q-LAW-046. Group 3 with prices under the mandatory
-            notice (button = the category's `action`, book or consultation; A52, Q-KWEB-025,
-            2026-12-24); group 2 by name only, no price. */}
+        {/* Advanced aesthetics: prices and Book buttons as on Treatwell, under the notice (owner's
+            order 2026-12-24, Q-KWS-212; lib/catalog.ts). */}
         <div id="aesthetics" className="scroll-mt-28">
           <header className="border-b border-ink/10 pb-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -181,13 +168,13 @@ export default function ServiceMenu() {
                           <li key={i}>
                             <a
                               href={buildWhatsAppLink(
-                                (cat.action === "book" ? bookMessage : consultMessage)(svc.name, v),
+                                bookMessage(svc.name, v),
                                 sourceForSlug(cat.slug),
                               )}
                               target="_blank"
                               rel="noreferrer"
                               className="group -mx-2 flex items-center justify-between gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-gold/[0.07]"
-                              aria-label={`${cat.action === "book" ? "Book" : "Book a consultation about"} ${svc.name}, ${variantLabel(v)}, £${v.price.gbp}, on WhatsApp`}
+                              aria-label={`Book ${svc.name}, ${variantLabel(v)}, £${v.price.gbp}, on WhatsApp`}
                             >
                               <span className="text-sm text-ink/75">{variantLabel(v)}</span>
                               <span className="flex items-center gap-2">
@@ -198,7 +185,7 @@ export default function ServiceMenu() {
                                   <span className="font-semibold text-ink">£{v.price.gbp}</span>
                                 </span>
                                 <span className="text-[11px] font-medium uppercase tracking-wide text-mist group-hover:text-[#25563e]">
-                                  {cat.action === "book" ? "Book" : "Consult"}
+                                  Book
                                 </span>
                                 <MessageCircle
                                   aria-hidden="true"
@@ -211,37 +198,32 @@ export default function ServiceMenu() {
                       </ul>
                     </li>
                   ))}
+                  {cat.consultation && (
+                    <li className="rounded-[22px] border border-ink/10 bg-ink/[0.03] p-5">
+                      <h4 className="font-semibold leading-snug text-ink">{cat.consultation.name}</h4>
+                      <a
+                        href={buildWhatsAppLink(cat.consultation.message, sourceForSlug(cat.slug))}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group -mx-2 mt-3 flex items-center justify-between gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-gold/[0.07]"
+                        aria-label={`Book a consultation: ${cat.consultation.name}, on WhatsApp`}
+                      >
+                        <span className="text-sm text-ink/75">{cat.consultation.desc}</span>
+                        <span className="flex items-center gap-2">
+                          <span className="text-[11px] font-medium uppercase tracking-wide text-mist group-hover:text-[#25563e]">
+                            Book
+                          </span>
+                          <MessageCircle
+                            aria-hidden="true"
+                            className="h-4 w-4 text-mist transition-colors group-hover:text-[#25563e]"
+                          />
+                        </span>
+                      </a>
+                    </li>
+                  )}
                 </ul>
               </div>
             ))}
-
-            {/* Group 2 — consultation only, no prices */}
-            <div id="cat-consultation" className="scroll-mt-28">
-              <h3 className="text-xl font-semibold">{CONSULTATION_ONLY.title}</h3>
-              <p className="mt-1 max-w-2xl text-sm text-ink/70">{CONSULTATION_ONLY.blurb}</p>
-              <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-                {CONSULTATION_ONLY.items.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-lg border border-ink/10 bg-ink/[0.03] px-4 py-2.5 text-sm text-ink/80"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <a
-                href={buildWhatsAppLink(
-                  "Hi Taitam-D, I’d like to book a consultation about your advanced aesthetics treatments. Please share availability.",
-                  SOURCE_BY_SLUG.hifu,
-                )}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#183d2d] px-5 py-3 text-sm font-semibold text-[#f7f3e9] transition hover:bg-[#25563e]"
-              >
-                <MessageCircle className="h-4 w-4 text-[#d7b874]" aria-hidden="true" />
-                Request a consultation
-              </a>
-            </div>
           </div>
         </div>
 

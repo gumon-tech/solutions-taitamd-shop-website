@@ -6,26 +6,14 @@
 // Rules baked in here:
 // - `wasGbp` is the pre-discount price (struck through). `gbp` is what is charged now.
 // - Never render a variant price as "from £X" (SITE philosophy: prices are fixed).
-// - MEDICAL / aesthetic services — Legal ruled on 2026-08-18 (Q-LAW-046). The ruling
-//   is binding and lives in the workspace repo; the short form:
-//     Group 1  Anti-Wrinkle Injections (botulinum toxin)  = NEVER on the public site.
-//              Prescription-only medicine — advertising it to the public is unlawful
-//              (Human Medicines Regulations 2012 reg. 280). No price, no booking button,
-//              and the word "Botox" must not appear anywhere on the site.
-//     Group 2  Fillers · vitamin injections (IV/IM) · PRP  = consultation-only listing.
-//              May be mentioned, but with NO price and NO instant-book WhatsApp button.
-//     Group 3  HIFU · no-needle mesotherapy · microblading/SPMU · tattoo removal
-//              = may carry price + time, but MUST show the mandatory wording (18+,
-//              results vary, consultation first) and microblading / tattoo removal
-//              book a consultation + patch test, not the treatment.
-//   Clause E (registration / prescriber / local licence / insurance): the OWNER
-//   confirmed on 2026-08-18 that the licence is held and displayed in the shop, and
-//   ruled it need not be published on the site — the site says "verify in store".
-//   So: group 3 renders WITH prices + the mandatory notice; group 2 renders as
-//   consultation-only (no price, no book button); group 1 is never rendered.
-//   Changed 2026-12-24 (ruling A52, Q-KWEB-025): HIFU & skin treatments and tattoo removal
-//   now BOOK the treatment, because they are already bookable on Treatwell. The notice and
-//   blurbs stay. SPMU / microblading still asks for a consultation, waiting for the shop.
+// - MEDICAL / aesthetic services are sold here as they are on Treatwell: name, price, time and a
+//   Book button, under MEDICAL_NOTICE (18+, results vary, consultation first). Owner's order,
+//   2026-12-24 (Q-KWS-212, A52): "bring it all back, and make the website match Treatwell". It
+//   replaces the consultation-only listing of Q-LAW-046. Do not take prices or buttons off again.
+//   One exception, waiting for the owner's own answer: Anti-Wrinkle Injections (botulinum toxin)
+//   is a prescription-only medicine, and advertising one to the public is an offence (Human
+//   Medicines Regulations 2012). So the site offers a "lines and wrinkles" consultation instead
+//   of naming or pricing it. Asked on 2026-12-24 by KWEB.
 // - Internal "NOT ON TREATWELL / NOT ON WIDGET" rows are excluded on purpose
 //   (Bupa massages, internal body waxing, internal eyelash perming, free henna).
 
@@ -91,45 +79,48 @@ export const CATALOG: CatalogCategory[] = CATALOG_DATA;
 
 
 // ---------------------------------------------------------------------------
-// Group 3 per Q-LAW-046 — rendered WITH prices, under MEDICAL_NOTICE. Owner confirmed clause E
-// 2026-08-18. What the button asks for is set per category (`action`). Until 2026-12-24 every
-// category here asked for a CONSULTATION; from then hifu and tattoo-removal BOOK, because these
-// services are already bookable on Treatwell (ruling A52, Q-KWEB-025). spmu is unchanged,
-// waiting for the shop's answer.
+// Medical and aesthetic treatments, rendered with prices and Book buttons under MEDICAL_NOTICE.
+// Names, prices and times follow Treatwell (A45: where they differ, Treatwell is right).
 // ---------------------------------------------------------------------------
 export const MEDICAL_NOTICE =
   "For clients aged 18 and over. Results vary from person to person. Every treatment begins with a consultation to assess suitability; microblading and tattoo removal start with a consultation and patch test. Our practitioner licence is displayed in the shop and can be inspected on your visit.";
 
-// Group 2 per Q-LAW-046 — consultation-only. NO price, NO instant-book. Fillers,
-// injectable vitamins and PRP. Listed by name only; the single button asks for a
-// consultation. Anti-Wrinkle Injections (group 1) are deliberately ABSENT — do not add.
-export const CONSULTATION_ONLY: { title: string; blurb: string; items: string[] } = {
-  title: "Advanced Aesthetics — by consultation",
-  blurb:
-    "These treatments are only offered after a one-to-one consultation with our practitioner. We do not publish prices for them; message us and we will arrange a consultation to discuss suitability, options and cost.",
-  items: [
-    "Lip enhancement",
-    "Cheek and under-eye lifting",
-    "Nose enhancement",
-    "Smile-line lifting",
-    "Chin and jawline strengthening",
-    "Lumi eye lifting and wrinkle correction",
-    "PRP — Vampire Facial",
-    "PRP — hair growth (biotin)",
-    "PRP — hand or neck collagen reboot",
-    "Vitamin injections and IV drip (biotin, glutathione, vitamin B & C)",
-  ],
-};
-
 export type MedicalCategory = CatalogCategory & {
-  /** "book" = the row books the treatment; "consult" = it asks for a consultation. */
-  action: "book" | "consult";
+  /** A row that asks for a consultation: no price. Only for what may not be advertised by name. */
+  consultation?: { name: string; desc: string; message: string };
 };
 
 export const CATALOG_MEDICAL: MedicalCategory[] = [
   {
+    slug: "injectables",
+    title: "Cosmetic Injectables & Treatments",
+    blurb: "Lip, cheek, nose and jawline treatments, PRP and vitamins. Consultation first.",
+    services: [
+      { name: "Lip Enhancement", variants: [{ minutes: 30, price: { gbp: 129 } }]},
+      { name: "Lumi Eye Lifting and Wrinkle Correction", variants: [{ minutes: 30, price: { gbp: 129 } }]},
+      { name: "Cheek and Under-Eye Shape Lifting", variants: [{ minutes: 60, price: { gbp: 299 } }]},
+      { name: "Nose Enhancement", variants: [{ minutes: 30, price: { gbp: 129 } }]},
+      { name: "Smile Line Lifting", variants: [{ minutes: 60, price: { gbp: 299 } }]},
+      { name: "Chin and Jawline Strengthening", variants: [{ minutes: 30, price: { gbp: 129 } }]},
+      { name: "PRP — Vampire Facial", variants: [{ minutes: 60, price: { gbp: 280 } }]},
+      { name: "PRP — Hair Growth (Biotin)", variants: [{ minutes: 60, price: { gbp: 250 } }]},
+      { name: "PRP — Hand or Neck Collagen Reboot", variants: [{ minutes: 60, price: { gbp: 250 } }]},
+      { name: "Vitamin Injections", variants: [{ minutes: 10, price: { gbp: 60 } }]},
+      { name: "IV Drip", variants: [{ minutes: 15, price: { gbp: 60 } }]},
+      { name: "Intramuscular Injection (IM)", variants: [
+        { option: "Biotin, skin and hair", minutes: 15, price: { gbp: 60 } },
+        { option: "Glutathione, antioxidant", minutes: 15, price: { gbp: 60 } },
+        { option: "Vitamin B & C", minutes: 15, price: { gbp: 60 } },
+      ]},
+    ],
+    consultation: {
+      name: "Lines and Wrinkles",
+      desc: "Talk through the options for lines and wrinkles with our practitioner.",
+      message: "Hi Taitam-D, I’d like to book a consultation about lines and wrinkles. Please share availability.",
+    },
+  },
+  {
     slug: "hifu",
-    action: "book",
     title: "HIFU & Skin Treatments",
     blurb: "Non-surgical skin tightening and rejuvenation. Consultation first.",
     services: [
@@ -145,7 +136,6 @@ export const CATALOG_MEDICAL: MedicalCategory[] = [
   },
   {
     slug: "spmu",
-    action: "consult",
     title: "Semi-Permanent Make-up",
     blurb: "Microblading and cosmetic tattooing for brows, eyeliner and lips. Consultation and patch test first.",
     services: [
@@ -158,11 +148,11 @@ export const CATALOG_MEDICAL: MedicalCategory[] = [
       { name: "Semi-Permanent Make-up — Eyebrows", variants: [{ minutes: 90, price: { gbp: 199, wasGbp: 299 } }]},
       { name: "Semi-Permanent Make-up — Eyeliner", variants: [{ minutes: 90, price: { gbp: 199, wasGbp: 299 } }]},
       { name: "Semi-Permanent Make-up — Lip Colour", variants: [{ minutes: 90, price: { gbp: 199, wasGbp: 399 } }]},
+      { name: "Patch Test", variants: [{ minutes: 5, price: { gbp: 5 } }]},
     ],
   },
   {
     slug: "tattoo-removal",
-    action: "book",
     title: "Tattoo Removal",
     blurb: "Laser tattoo removal. Consultation and patch test before any session.",
     services: [
