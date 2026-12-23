@@ -24,11 +24,11 @@ QR ใหม่สร้างจาก `qrencode`-เทียบเท่า: 
 
 ## ทำต่อจากตรงนี้ · 2026-12-24 (KWEB@air ถือทั้งเว็บ TTD และ SST)
 
-**สถานะเว็บจริง:** TTD main `2eb5063` ขึ้นและตรวจแล้ว (17/17 หน้า · กล่องคุกกี้ 27/27 · คุกกี้ตรงตาราง) · SST main `117c2b3` (gumon-tech/solution-sst-website PR 52, 53) ขึ้นและตรวจแล้ว
+**สถานะเว็บจริง:** TTD main `03d6aad` (PR 17, 18, 19) ขึ้นและตรวจแล้ว (17/17 หน้า · กล่องคุกกี้ 27/27 · คุกกี้ตรงตาราง) · SST main `117c2b3` (gumon-tech/solution-sst-website PR 52, 53) ขึ้นและตรวจแล้ว
 **งานเปิด**
-1. PR 19 `claude/fix-shop-automerge`: ตัวรวมงานของบอทเริ่มไม่ได้เพราะ GitHub กัน `pull_request_target` ในรีโป public ⇒ ใช้ `pull_request` เหมือน SST · รีวิวอิสระผ่าน · merge เมื่อ `visual-gate` เขียว แล้วดู PR จริงของบอทใบแรกว่ารวมเองได้
-2. PR 18 `claude/vitamin-bc`: แถว Vitamin B & C £60 และ Anti-Wrinkle Injections £120 ตาม Treatwell · คุณคมเพชรยืนยันเองในห้องนี้ 24 ธ.ค. 2026 ("มติผมก็สั่งไปแล้ว อย่าถามซ้ำ") ⛔ อย่าถามซ้ำ ห้ามซ่อนกลับ · merge เมื่อ CI ผ่าน แล้วตรวจเว็บจริง
-3. ส่งผลให้ KWS ครั้งเดียวเมื่อ 1 และ 2 จบ (ผลก่อนหน้าอยู่ท้ายใบ Q-KWEB-025)
+1. ตัวรวมงานของบอทซ่อมแล้ว (PR 19 · ใช้ `pull_request` เพราะ GitHub กัน `pull_request_target` ในรีโป public) · เหลือดู PR จริงของบอทใบแรกว่ารวมและ deploy เองได้
+2. กลุ่มฉีดขึ้นครบ 13 รายการแล้ว (PR 18) รวม Anti-Wrinkle Injections £120 และ Vitamin B & C £60 · คุณคมเพชรยืนยันเอง 24 ธ.ค. 2026 ⛔ อย่าถามซ้ำ ห้ามซ่อนกลับ ห้ามใส่ชื่อยา
+3. ส่งผลให้ KWS แล้ว (ท้ายใบ Q-KWEB-025)
 4. คิวถัดไป: Q-KWS-208 (`machines/komphet-air/queue/ALL` · แก้ SST `scripts/check-site.mjs` และเปิดด่านห้ามรหัสห้องใน CI) → Q-KADS-016 (ตอบอย่างเดียว ลง `machines/tongo/queue/TBIL/ack/Q-KADS-016/KWEB@komphet-air.md`) → Q-GTM-008
 5. 30 ธ.ค. 18:30 (+07) มีงานตั้งเวลา `kweb-web-chat-check-after-cookie-box` ตรวจแชตจากเว็บหลังมีกล่องคุกกี้ · ผ่านแล้วค่อยลบกิ่ง `claude/rollback-ad-click` ทั้งสองรีโป
 6. Eyelash Perm & Tint £45 ใส่กลับเมื่อ Treatwell เปิดขาย
