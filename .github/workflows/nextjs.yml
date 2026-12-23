@@ -31,6 +31,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+      - name: No room code in the site (Q-KWS-208)
+        run: python3 scripts/no-room-in-runtime
       - name: Detect package manager
         id: detect-package-manager
         run: |
