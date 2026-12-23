@@ -10,10 +10,8 @@
 //   Book button, under MEDICAL_NOTICE (18+, results vary, consultation first). Owner's order,
 //   2026-12-24 (Q-KWS-212, A52): "bring it all back, and make the website match Treatwell". It
 //   replaces the consultation-only listing of Q-LAW-046. Do not take prices or buttons off again.
-//   One exception, waiting for the owner's own answer: Anti-Wrinkle Injections (botulinum toxin)
-//   is a prescription-only medicine, and advertising one to the public is an offence (Human
-//   Medicines Regulations 2012). So the site offers a "lines and wrinkles" consultation instead
-//   of naming or pricing it. Asked on 2026-12-24 by KWEB.
+//   Anti-Wrinkle Injections and Vitamin B & C carry the Treatwell service name, price and time only:
+//   never add a medicine or brand name, a claim or an effect (prescription-only medicines).
 // - Internal "NOT ON TREATWELL / NOT ON WIDGET" rows are excluded on purpose
 //   (Bupa massages, internal body waxing, internal eyelash perming, free henna).
 
@@ -107,17 +105,13 @@ export const CATALOG_MEDICAL: MedicalCategory[] = [
       { name: "PRP — Hand or Neck Collagen Reboot", variants: [{ minutes: 60, price: { gbp: 250 } }]},
       { name: "Vitamin Injections", variants: [{ minutes: 10, price: { gbp: 60 } }]},
       { name: "IV Drip", variants: [{ minutes: 15, price: { gbp: 60 } }]},
+      { name: "Anti-Wrinkle Injections", variants: [{ minutes: 30, price: { gbp: 120 } }]},
       { name: "Intramuscular Injection (IM)", variants: [
         { option: "Biotin, skin and hair", minutes: 15, price: { gbp: 60 } },
         { option: "Glutathione, antioxidant", minutes: 15, price: { gbp: 60 } },
         { option: "Vitamin B & C", minutes: 15, price: { gbp: 60 } },
       ]},
     ],
-    consultation: {
-      name: "Lines and Wrinkles Consultation",
-      desc: "Talk through the options for lines and wrinkles with our practitioner.",
-      message: "Hi Taitam-D, I’d like to book a consultation about lines and wrinkles. Please share availability.",
-    },
   },
   {
     slug: "hifu",
