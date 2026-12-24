@@ -143,6 +143,7 @@ export default function Gallery() {
         <div className="mt-10 md:mt-12 grid md:grid-cols-12 gap-3">
           {TILES.map((t, i) => (
             <motion.div
+              data-reveal=""
               key={t.variant}
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}

@@ -571,3 +571,11 @@ html[data-capture="true"] .btn-shine::after {
     background: rgba(139, 170, 107, 0.14);
   }
 }
+
+/* Entrances (framer-motion): seen until the app runs, and what was seen by then stays (components/RevealStart.tsx). */
+html:not(.js) [data-reveal],
+[data-reveal].in {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}

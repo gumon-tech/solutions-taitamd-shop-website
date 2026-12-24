@@ -12,6 +12,7 @@ type Props = MotionProps & {
 export default function Reveal({ className, children, delay = 0, ...rest }: Props) {
   return (
     <motion.div
+      data-reveal=""
       className={cn(className)}
       initial={{ opacity: 0, y: 18, filter: "blur(10px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
