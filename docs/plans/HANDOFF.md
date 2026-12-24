@@ -25,26 +25,28 @@ QR ใหม่สร้างจาก `qrencode`-เทียบเท่า: 
 ## ทำต่อจากตรงนี้ · 2026-12-24 (KWEB@air ถือทั้งเว็บ TTD และ SST)
 
 **สถานะเว็บจริง:** TTD main `1525967` และ SST main `743ee61` ขึ้นและตรวจแล้ว (17/17 และ 16/16 หน้า) · ไม่มี PR ค้างของห้องนี้
-**งานเปิด**
-1. ตัวรวมงานของบอทซ่อมแล้ว (PR 19 · ใช้ `pull_request` เพราะ GitHub กัน `pull_request_target` ในรีโป public) · เหลือดู PR จริงของบอทใบแรกว่ารวมและ deploy เองได้
-2. กลุ่มฉีดขึ้นครบ 13 รายการแล้ว (PR 18) รวม Anti-Wrinkle Injections £120 และ Vitamin B & C £60 · คุณคมเพชรยืนยันเอง 24 ธ.ค. 2026 ⛔ อย่าถามซ้ำ ห้ามซ่อนกลับ ห้ามใส่ชื่อยา
-3. ส่งผลให้ KWS แล้ว (ท้ายใบ Q-KWEB-025)
-   · privacy (TTD รุ่น 1.5 และ SST): log ความปลอดภัยของระบบจองเก็บไม่เกิน 13 เดือนรวมสำเนาสำรอง (หลัก 365 วัน · สำเนาลบรายสัปดาห์เมื่อเกิน 380 วัน จาก `gumon-cluster-watchdog/deploy/logs`) · `ad_personalization` เป็น denied ทั้งสองเว็บและบอกไว้แล้ว
-4. Q-KWS-208 จบแล้ว (`scripts/no-room-in-runtime` ใน CI ทั้งสองเว็บ) · Q-KADS-016 ตอบแล้ว รับเป็นเจ้าของรูปไฟล์ `data/connection.json` ยังไม่ต้องสร้างจนกว่า TBIL สั่ง
-   · **ขั้นแรกของห้องใหม่:** แก้ `gumon-tech/shop-website-template` `.github/workflows/auto-merge-shop-agent.yml:42` จาก `pull_request_target` เป็น `pull_request` แบบ PR 19 (GitHub กันในรีโป public) · จากนั้น Q-GTM-008 (ปิดเป็นค่าเริ่มต้น ต้องรีวิวแยกและตรวจกับ ICO)
-5. 30 ธ.ค. 18:30 (+07) มีงานตั้งเวลา `kweb-web-chat-check-after-cookie-box` ตรวจแชตจากเว็บหลังมีกล่องคุกกี้ · ผ่านแล้วค่อยลบกิ่ง `claude/rollback-ad-click` ทั้งสองรีโป
-6. Eyelash Perm & Tint £45 ใส่กลับเมื่อ Treatwell เปิดขาย
+**งานเปิด (อัปเดต 24 ธ.ค. 2026 ค่ำ · ห้องใหม่หลังเปลี่ยนบัญชี)**
+1. **Q-GTM-008 ยอดนับรวมก่อนกด Accept:** โค้ดเสร็จทั้งสองเว็บ เป็น draft รอตัวรับ · TTD PR 22 · SST gumon-tech/solution-sst-website PR 56 · กิ่ง `claude/visitor-counts` worktree `.claude/worktrees/visitor-counts` ทั้งสองรีโป
+   · ตัวรับ `POST /m/count` เป็นของ TBOT ใบ `machines/tongo/queue/TBOT/Q-KWEB-026-visitor-count-receiver.md` (รับแล้ว คาดรุ่นถัดจาก rel92 ยังไม่มีวันขึ้น)
+   · **merge ได้เมื่อครบ:** (ก) ยิงจาก Origin ของเว็บจริงแล้วได้ 204 พร้อม Access-Control-Allow-Origin (ข) TBOT ยืนยันเก็บ 24 เดือน และ log ของทางนี้เป็นแบบไหน ไม่ตรงให้แก้ privacy (ค) แก้วันที่มีผลเป็นวันลอนดอนที่ขึ้นจริง: `privacyNotice.effective` (TTD) `privacyUpdated` (SST) ใน `lib/site.ts` (ง) CI เขียว
+   · หลังขึ้น: ตรวจ `build.json` ทุกหน้า กล่องคุกกี้ กดปิดสถิติแล้วไม่มีคำขอไปตัวรับ และเห็นยอดในที่ดูยอดของบอท แล้วเขียนผลท้ายใบ Q-GTM-008
+   · มติ: กด Reject แล้วไม่ส่งแม้ยอด Reject · ไม่มีกลุ่มที่มา "โฆษณา" · คนที่เคย Reject ถ้อยคำเก่าถูกถามใหม่แต่ไม่นับจนกว่าจะ Accept หรือเปิดเอง · คำเคาะ L-13 ใน legal-register
+2. **งานตั้งเวลา `kweb-web-chat-check-after-cookie-box` 30 ธ.ค. 2026 18:30 น. ไทย ยังไม่ได้ตั้ง** ระบบ auto mode กันการสร้าง ต้องให้คุณคมเพชรอนุญาต · คำสั่งเต็มยังอยู่ที่ `~/.claude/scheduled-tasks/kweb-web-chat-check-after-cookie-box/SKILL.md` · ผ่านแล้วค่อยลบกิ่ง `claude/rollback-ad-click` ทั้งสองรีโป
+3. **PR ของบอทใบแรกหลังซ่อมตัวรวมงาน:** ดู 24 ธ.ค. ยังไม่มีใน TTD และ SST (ใบล่าสุดของ SST คือ PR 47 เปิด 22 ธ.ค. ก่อนซ่อม ปิดโดยไม่รวม) · มีใบใหม่เมื่อไรให้ดูว่ารวมและ deploy เองได้ ไม่ต้องเฝ้า
+4. แม่แบบ `gumon-tech/shop-website-template` แก้แล้ว PR 1 merge `86b0d49`: ใช้ `pull_request` · รัน `new-shop.mjs` ซ้ำไม่ทับ hours services faq-extra promotions ที่ร้านแก้ ใช้ `--replace-shop-data` เมื่อตั้งใจทับ
+5. ⛔ ห้ามห้องแก้ราคาหรือนาทีใน `services.json` ของ SST จนกว่า KWS แจ้งว่าตัวแก้ของระบบโฆษณาขึ้นแล้ว (KWS 24 ธ.ค.) · ร้านแก้เองผ่านบอทได้ตามปกติ
+6. SST: ถ้าไฟล์โค้ดของกล่องคุกกี้โหลดไม่สำเร็จ ทั้งหน้าขึ้น "Application error" ปุ่ม WhatsApp หายด้วย (ผู้รีวิวพบบน main 24 ธ.ค.) · แก้โดยใส่ error boundary เป็น PR แยก
+7. กลุ่มฉีดขึ้นครบ 13 รายการ (PR 18) คุณคมเพชรยืนยันเอง 24 ธ.ค. 2026 ⛔ อย่าถามซ้ำ ห้ามซ่อนกลับ ห้ามใส่ชื่อยา · Q-KWS-208 จบแล้ว · Q-KADS-016 ตอบแล้ว `data/connection.json` ยังไม่ต้องสร้างจนกว่า TBIL สั่ง
+8. Eyelash Perm & Tint £45 ใส่กลับเมื่อ Treatwell เปิดขาย
 
 **บริบทที่ต้องรู้ (Standby ตามคำสั่ง KWS เพราะเปลี่ยนบัญชี 24 ธ.ค. 2026)**
 - ที่ทำงาน: TTD = `~/dev/solutions-taitamd-shop-website` · SST = `~/dev/solution-sst-website` (ห้ามแตะ checkout หลักของ SST ใช้ worktree · repo สาธารณะ ห้ามใส่บันทึกภายใน ชื่อหมอนวด หรือเบอร์ส่วนตัว) · เปิดกิ่งใหม่จาก `origin/main` เสมอ
 - ขึ้นเว็บ: รีวิวอิสระผ่าน + CI ผ่าน (`visual-gate` ของ TTD ราว 6 นาที · `site-check` ของ SST ราว 1.5 นาที) → `gh pr merge N --merge --match-head-commit <sha>` → ตรวจ `build.json` ทุกหน้า และกล่องคุกกี้บนเว็บจริง · วันที่มีผลใน privacy = วันลอนดอนที่ขึ้นจริง
-- แม่แบบเว็บ: แก้ `new-shop.mjs` ไม่ให้เขียนทับ `hours.json` และ `services.json` เมื่อรันซ้ำด้วย (Q-KADS-016 ข้อ 8)
 - Q-GTM-008: `machines/komphet-air/queue/KWEB/Q-GTM-008-visitor-counts-without-consent.md` · ก่อนกด Accept ห้ามเก็บรหัสคลิก รหัสผู้ชมหรือเครื่อง ลำดับการกดรายคน IP หรือ user agent คู่กับยอดนับ ห้ามใช้ Google Analytics/Ads และห้ามส่งยอดให้ KADS ทำโฆษณา
-- ความต่างจาก Treatwell ที่คงไว้มี 2 ข้อ: Eyebrow Waxing & Tint £18 มีบนเว็บแต่ไม่พบใน Treatwell · Eyelash Perm & Tint £45 อยู่ข้อ 6
+- ความต่างจาก Treatwell ที่คงไว้มี 2 ข้อ: Eyebrow Waxing & Tint £18 มีบนเว็บแต่ไม่พบใน Treatwell · Eyelash Perm & Tint £45 อยู่ข้อ 8
 - รีวิว Google บนหน้าแรก SST (`content/home.md`): 5.0 จาก 16 รีวิว ณ 23 ธ.ค. 2026 · อัปเดตด้วยมือ คัดคำจริงเท่านั้น ห้ามใช้รีวิวที่เอ่ยชื่อหมอนวด
 - คุณคมเพชรชี้ขาดแล้ว ไม่ต้องถามซ้ำ: ปุ่ม Accept สีหลัก Reject พื้นเทามีขอบ · สักคิ้วและปากจองและจ่ายได้โดยไม่มีขั้นกั้น · เจ้าของร้าน SST เป็นคนที่จบจาก Wat Pho และร้านมีคนเดียว · ไม่ทำหน้าทีม SST
 - รอคุณคมเพชรอนุญาต: CLAUDE.md กฎข้อ 2 ยังเขียนลิงก์ทดสอบ `?gclid=TEST` ซึ่งสั้นไป ต้องยาว 20 ตัวขึ้นไปและมี `gad_source`
-- งานตั้งเวลา 30 ธ.ค. อยู่ในแอปของบัญชีเดิม ห้องใหม่ต้องเช็กว่ายังอยู่ ถ้าไม่อยู่ให้ตั้งใหม่
 
 ## ล่าสุด 2026-12-24 · เมนูตรง Treatwell ทุกหมวด + GA4 มีคุกกี้หลัง Accept (Q-KWS-212 · Q-KWEB-025 · KWEB@air)
 
