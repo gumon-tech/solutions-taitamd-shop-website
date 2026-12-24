@@ -46,6 +46,33 @@ for (const f of files(OUT)) {
   }
 }
 
+// ---- visitor counts (lib/counts.ts, lib/site.ts visitorCounts) ----
+// The statistics exception they rely on allows one purpose, improving this website. So the module must
+// not read anything about an ad, the full address, an ID or the browser's name, and may only ever send
+// to this shop's own address under this shop's own id (pinned here: a copied file must not pass).
+const counts = readFileSync("lib/counts.ts", "utf8");
+const AD = /\b(?:gclid|gbraid|wbraid|dclid|msclkid|fbclid)\b|\butm_|\bgad_|clickref|clickstore|lib\/landing|landingUrl|searchParams|location\.(?:href|search|hash)|location\)|document\.(?:URL|documentURI|cookie)|\.href\b|userAgent|sessionStorage|crypto\b/;
+const bad = AD.exec(counts);
+if (bad) report(`"${bad[0]}" in lib/counts.ts (visitor counts must not read an ad parameter, the full address, the browser's name or an ID)`, join(OUT, "../lib/counts.ts"));
+const block = /visitorCounts:\s*\{([\s\S]*?)\n  \}/.exec(site)?.[1] ?? "";
+const countsOn = /\bon:\s*(true|false)\b/.exec(block)?.[1];
+const countsEndpoint = /\bendpoint:\s*"([^"]*)"/.exec(block)?.[1];
+const countsSite = /\bsite:\s*"([^"]*)"/.exec(block)?.[1];
+const SITE_TS = join(OUT, "../lib/site.ts");
+if (!countsOn || countsEndpoint === undefined || !countsSite) report("visitorCounts { on, endpoint, site } not found", SITE_TS);
+else {
+  if (countsSite !== "taitamd-kx") report(`visitorCounts.site "${countsSite}"`, SITE_TS);
+  if (countsEndpoint && countsEndpoint !== "https://shop-agent.taitam-d.com/m/count") report(`visitorCounts.endpoint "${countsEndpoint}"`, SITE_TS);
+  const shown = countsOn === "true" && countsEndpoint !== "";
+  for (const f of files(OUT)) {
+    if (!f.endsWith(".html") || /google[0-9a-f]+\.html$/.test(f)) continue;
+    const has = readFileSync(f, "utf8").includes("data-counts-switch");
+    if (has !== shown) report(shown ? "page without the visitor counts switch" : "visitor counts switch while they are off", f);
+  }
+  // lib/counts.ts knows the not-found page by this class of Next's own; without it the typed address would be counted.
+  if (shown && !readFileSync(join(OUT, "404.html"), "utf8").includes("next-error-h1")) report("404.html without next-error-h1 (lib/counts.ts NOT_FOUND)", join(OUT, "404.html"));
+}
+
 if (scanned === 0) {
   console.error("check-ads-ids: nothing to scan in out/ (run `next build` first)");
   process.exit(1);

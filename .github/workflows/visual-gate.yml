@@ -67,6 +67,12 @@ jobs:
           npm ci
           for i in 1 2 3; do npx --no-install next build && exit 0; echo "::warning::next build failed (try $i of 3; next/font downloads Google Fonts at build time, a network blip fails it)"; sleep 20; done; exit 1
 
+      # Same check as the deploy, so a wrong shop's id or address, or an ad parameter in the visitor
+      # counts, is seen before the merge.
+      - name: Check only this shop's ids and addresses are in the build
+        working-directory: pr
+        run: node scripts/check-ads-ids.mjs
+
       - name: Build the base branch
         working-directory: base
         run: |

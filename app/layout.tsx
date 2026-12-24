@@ -38,6 +38,7 @@ import StickyBookBar from "@/components/StickyBookBar";
 import StructuredData from "@/components/StructuredData";
 import Analytics from "@/components/Analytics";
 import AdSource from "@/components/AdSource";
+import VisitorCounts from "@/components/VisitorCounts";
 import "@/lib/content-assets";
 
 export const metadata: Metadata = {
@@ -118,6 +119,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <StickyBookBar />
         {/* [web-AD] on visits from a Google ad: module memory only, so it runs whatever the cookie choice. */}
         <AdSource />
+        <VisitorCounts />
       </body>
     </html>
   );
