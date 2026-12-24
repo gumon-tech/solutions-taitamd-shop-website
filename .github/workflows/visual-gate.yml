@@ -73,6 +73,12 @@ jobs:
         working-directory: pr
         run: node scripts/check-ads-ids.mjs
 
+      # In a real browser, against a local receiver: what visitor counts send, and that nothing goes out before
+      # the notice, after Reject, with the switch off or under Global Privacy Control.
+      - name: Visitor counts send only what the site says
+        working-directory: pr
+        run: node scripts/test-counts.mjs
+
       - name: Build the base branch
         working-directory: base
         run: |

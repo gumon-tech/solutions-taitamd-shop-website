@@ -121,7 +121,8 @@ export default function CookiesPage() {
                   Key and lifetime read from lib/consent.ts, so this row cannot drift from the
                   code. The entry stays in local storage until replaced or cleared, but a choice
                   older than the limit is ignored and the banner asks again, so the limit is the
-                  honest lifetime. The older key, ttd-consent, is deleted on the next visit.
+                  honest lifetime. The older key, ttd-consent, is deleted on the next visit; older
+                  versioned keys too, except a Reject within its days (next row).
                 */}
                 <tr className="border-b border-ink/10">
                   <td className="py-2 pr-4"><code>{CONSENT_STORAGE_KEY}</code></td>
@@ -135,6 +136,26 @@ export default function CookiesPage() {
                     {CONSENT_MAX_AGE_DAYS} days, then we ask again
                   </td>
                 </tr>
+                {/* A Reject under an older version's key (ttd-consent:v2 to v4) stays for visitor counts: lib/consent.ts earlierReject. */}
+                {COUNTS_ON && (
+                  <tr className="border-b border-ink/10">
+                    <td className="py-2 pr-4">
+                      <code>{CONSENT_STORAGE_KEY.replace(/\d+$/, "")}</code> with a lower number
+                    </td>
+                    <td className="py-2 pr-4">
+                      Only if you chose Reject under an earlier version of our cookie notice
+                    </td>
+                    <td className="py-2 pr-4">
+                      Your earlier choice and when you made it. We ask you again, but we keep it so that
+                      visitor counts stay off until you answer. Stored in local storage, not a
+                      cookie, and never sent to us or anyone else.
+                    </td>
+                    <td className="py-2">
+                      {CONSENT_MAX_AGE_DAYS} days after you made that choice. Deleted at once when you
+                      answer the new notice or turn visitor counts on
+                    </td>
+                  </tr>
+                )}
                 {/*
                   Re-measured 2026-11-25 for the basic-mode tag (Accept then granted ad_storage and
                   ad_user_data only; see the 2026-12-24 note above the _ga rows). Both routes, CLAUDE.md rule 2:
@@ -314,7 +335,7 @@ export default function CookiesPage() {
             {/* First, so it is in view above the cookie bar when the notice's link leads here on a phone. */}
             <CountsSwitch
               className="mt-1 text-sm text-ink"
-              buttonClassName="mt-1 inline-flex min-h-[44px] items-center rounded-full border border-gold/40 text-gold text-sm px-5 py-2 hover:border-gold hover:text-gold2 transition"
+              buttonClassName="mt-1 inline-flex min-h-[44px] items-center rounded-full border border-gold/40 bg-bg0 text-ink text-sm px-5 py-2 hover:border-gold transition"
             />
             <p className="mt-3 text-mist">
               This website counts how it is used, so that we can see what works and fix what does
@@ -328,7 +349,7 @@ export default function CookiesPage() {
             <p className="mt-3 text-mist">
               We keep only daily totals for the shop, with no ID and no record of each visitor, and use
               them only to improve this website, not for advertising. Counting stores nothing on your
-              device. It stops if you choose Reject, if your browser sends the Global Privacy Control
+              device. It stops if you choose Reject (an earlier Reject counts too, until you answer the new notice or turn counts on), if your browser sends the Global Privacy Control
               signal, or if you turn it off here. Our{" "}
               <Link href="/privacy#visitor-counts" className="underline text-gold hover:text-gold2">
                 Privacy Notice

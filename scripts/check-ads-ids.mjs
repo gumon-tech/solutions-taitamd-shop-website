@@ -69,6 +69,16 @@ else {
     const has = readFileSync(f, "utf8").includes("data-counts-switch");
     if (has !== shown) report(shown ? "page without the visitor counts switch" : "visitor counts switch while they are off", f);
   }
+  // The words follow the switch: all of them while visits are counted, none otherwise. The notice's own words
+  // are written by the browser: scripts/test-counts.mjs reads those.
+  for (const [page, words] of [
+    ["cookies/index.html", ["Visitor counts", "on by default", "with no ID", "not for advertising", "Global Privacy Control"]],
+    ["privacy/index.html", ["Visitor counts", "on by default", "no ID and no record of each visitor", "not for advertising", "Global Privacy Control", "You can object at any time"]],
+  ]) {
+    const f = join(OUT, page);
+    const text = readFileSync(f, "utf8").replace(/<script[\s\S]*?<\/script>/g, "").replace(/<!--[\s\S]*?-->|<[^>]+>/g, "").replace(/\s+/g, " ");
+    for (const w of words) if (text.includes(w) !== shown) report(`"${w}" ${shown ? "missing from the words about visitor counts" : "still on the page while they are off"}`, f);
+  }
   // lib/counts.ts knows the not-found page by this class of Next's own; without it the typed address would be counted.
   if (shown && !readFileSync(join(OUT, "404.html"), "utf8").includes("next-error-h1")) report("404.html without next-error-h1 (lib/counts.ts NOT_FOUND)", join(OUT, "404.html"));
 }

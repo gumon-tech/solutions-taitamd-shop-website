@@ -339,9 +339,15 @@ export default function PrivacyPage() {
               for {COUNTS_OFF_DAYS} days, even if you press Accept later; after that, counting is on
               again unless you turn it off again. The switch works for this browser only.
             </p>
+            <p className="mt-2 text-mist">
+              If you chose Reject under an earlier version of our cookie notice, we ask you again, but we
+              count nothing until you press Accept or turn visitor counts on yourself. For that, your
+              earlier choice stays in your browser&rsquo;s local storage until you answer, for up to{" "}
+              {COUNTS_OFF_DAYS} days after you made it.
+            </p>
             <CountsSwitch
               className="mt-4 rounded-2xl border border-ink/10 p-5 text-sm text-ink"
-              buttonClassName="mt-3 inline-flex min-h-[44px] items-center rounded-full border border-gold/40 text-gold text-sm px-5 py-2 hover:border-gold hover:text-gold2 transition"
+              buttonClassName="mt-3 inline-flex min-h-[44px] items-center rounded-full border border-gold/40 bg-bg0 text-ink text-sm px-5 py-2 hover:border-gold transition"
             />
           </section>
         )}

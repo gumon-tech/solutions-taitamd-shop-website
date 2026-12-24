@@ -14,6 +14,7 @@ export default function VisitorCounts() {
 const OFF_TEXT: Record<NonNullable<CountsOff>, string> = {
   switch: "off. You turned them off in this browser.",
   unsaved: "off until you reload or close this page. Your browser did not save this choice.",
+  earlier: "off, because you chose Reject under another version of our cookie notice.",
   reject: "off, because you chose Reject in Cookie settings.",
   signal: "off, because your browser sends the Global Privacy Control signal.",
   storage: "off, because your browser blocks this website\u2019s storage.",
@@ -34,7 +35,7 @@ export function CountsSwitch({ className, buttonClassName }: { className?: strin
   }, []);
 
   if (!COUNTS_ON) return null;
-  const mine = off === "switch" || off === "unsaved";
+  const mine = off === "switch" || off === "unsaved" || off === "earlier";
   return (
     <div className={className} data-counts-switch="">
       <p id={id} aria-live="polite">

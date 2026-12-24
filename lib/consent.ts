@@ -20,7 +20,8 @@ export type Choice = "granted" | "denied";
 /**
  * Versioned with the banner wording (lib/site.ts googleAds.consentVersion), so an Accept given to
  * older words does not count. Older keys ("ttd-consent", which held a bare "granted"/"denied"
- * from the advanced-mode banner, and any other "ttd-consent:*") are deleted on load.
+ * from the advanced-mode banner, and any other "ttd-consent:*") are deleted on load, except a Reject
+ * still within its days: visitor counts honour it until there is a new answer (earlierReject).
  */
 const KEY_PREFIX = "ttd-consent";
 export const CONSENT_VERSION = SITE.googleAds.consentVersion;
@@ -100,6 +101,30 @@ export function otherVersionChoice(now: number = Date.now()): Choice | null {
   return found;
 }
 
+/**
+ * A Reject given to another version of the words, within its days. It is not this version's choice, so the
+ * notice asks again, but nothing is counted (lib/counts.ts) until there is a new answer.
+ */
+export function earlierReject(now: number = Date.now()): boolean {
+  return otherKeys().some((k) => readStored(now, k)?.choice === "denied");
+}
+
+/** The visitor turned counts back on without answering the notice: that Reject is over. */
+export function dropEarlierReject(): void {
+  otherKeys()
+    .filter((k) => readStored(Date.now(), k)?.choice === "denied")
+    .forEach((k) => window.localStorage.removeItem(k));
+}
+
+/** Every key that holds, or once held, a choice under another version. Empty if storage is blocked. */
+function otherKeys(): string[] {
+  try {
+    return Object.keys(window.localStorage).filter((k) => (k === KEY_PREFIX || k.startsWith(`${KEY_PREFIX}:`)) && k !== CONSENT_STORAGE_KEY);
+  } catch {
+    return [];
+  }
+}
+
 function readStored(now: number, key: string = CONSENT_STORAGE_KEY): { choice: Choice; at: number } | null {
   try {
     const raw = window.localStorage.getItem(key);
@@ -134,7 +159,8 @@ export function writeChoice(choice: Choice): boolean {
   }
   // One answer at a time: the latest replaces any given in a tab with other banner words, so a Reject
   // here also ends an Accept given there. After the write, so no tab sees a moment without an answer.
-  dropOldChoices();
+  // A Reject that could not be saved leaves an earlier Reject in place.
+  dropOldChoices(choice === "denied" && !saved);
   try {
     window.dispatchEvent(new Event(CONSENT_CHANGE_EVENT));
   } catch {
@@ -143,18 +169,13 @@ export function writeChoice(choice: Choice): boolean {
   return saved;
 }
 
-/** Deletes choices stored under any other version's key: at page load (an Accept given to older wording does not count) and on every new choice. */
-export function dropOldChoices(): void {
-  try {
-    const store = window.localStorage;
-    const old: string[] = [];
-    for (let i = 0; i < store.length; i++) {
-      const k = store.key(i);
-      if (k && (k === KEY_PREFIX || k.startsWith(`${KEY_PREFIX}:`)) && k !== CONSENT_STORAGE_KEY) old.push(k);
-    }
-    old.forEach((k) => store.removeItem(k));
-  } catch {
-    // storage blocked: nothing to delete
+/**
+ * Deletes choices stored under any other version's key: on every new choice, and at page load (an Accept given to
+ * older wording does not count). keepReject, at page load: a Reject within its days stays (earlierReject).
+ */
+export function dropOldChoices(keepReject = false): void {
+  for (const k of otherKeys()) {
+    if (!keepReject || readStored(Date.now(), k)?.choice !== "denied") window.localStorage.removeItem(k);
   }
 }
 
