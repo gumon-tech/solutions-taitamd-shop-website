@@ -13,6 +13,12 @@ const nextConfig = {
   basePath: isProd && repo ? `/${repo}` : "",
   assetPrefix: isProd && repo ? `/${repo}/` : "",
   images: { unoptimized: true },
+  // webpack gives a script file two minutes, then reports it as failed and React replaces the page with an error. A page
+  // that is missing a startup file stays as it is instead (lib/keep-page.ts), so: no limit (the longest a timer takes).
+  webpack(config, { isServer }) {
+    if (!isServer) config.output.chunkLoadTimeout = 2 ** 31 - 1;
+    return config;
+  },
 };
 
 export default nextConfig;
