@@ -78,6 +78,7 @@ export default function Hero({ promotions }: { promotions: { windows: PromotionW
               { icon: PhoneCall, label: "Phone", value: SITE.phone }
             ].map((i, idx) => (
               <motion.div
+                data-reveal=""
                 key={i.label}
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -96,6 +97,7 @@ export default function Hero({ promotions }: { promotions: { windows: PromotionW
 
         <div className="lg:col-span-5">
           <motion.div
+            data-reveal=""
             initial={{ opacity: 0, y: 18, rotateX: 12 }}
             animate={{ opacity: 1, y: 0, rotateX: 0 }}
             transition={{ duration: 0.9, ease: [0.2, 0.7, 0.2, 1] }}

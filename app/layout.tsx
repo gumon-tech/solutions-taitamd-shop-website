@@ -38,6 +38,9 @@ import StickyBookBar from "@/components/StickyBookBar";
 import StructuredData from "@/components/StructuredData";
 import Analytics from "@/components/Analytics";
 import AdSource from "@/components/AdSource";
+import RevealStart from "@/components/RevealStart";
+import BannerBoundary from "@/components/BannerBoundary";
+import { KEEP_PAGE } from "@/lib/keep-page";
 import "@/lib/content-assets";
 
 export const metadata: Metadata = {
@@ -107,17 +110,24 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`}>
+      <head>
+        {/* Keeps the page when one of its script files does not load. */}
+        <script dangerouslySetInnerHTML={{ __html: KEEP_PAGE }} />
+      </head>
       <body className="bg-wrap min-h-screen">
         <StructuredData />
         <div className="gridlines" aria-hidden />
         {/* Early in the page, so keyboard and screen-reader users meet the cookie banner before the menu. */}
-        <Analytics />
+        <BannerBoundary>
+          <Analytics />
+        </BannerBoundary>
         <Navbar />
         {children}
         <Footer />
         <StickyBookBar />
         {/* [web-AD] on visits from a Google ad: module memory only, so it runs whatever the cookie choice. */}
         <AdSource />
+        <RevealStart />
       </body>
     </html>
   );
