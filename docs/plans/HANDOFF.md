@@ -26,7 +26,7 @@ QR ใหม่สร้างจาก `qrencode`-เทียบเท่า: 
 
 **สถานะเว็บจริง:** TTD main `1525967` และ SST main `743ee61` ขึ้นและตรวจแล้ว (17/17 และ 16/16 หน้า) · ไม่มี PR ค้างของห้องนี้
 **งานเปิด (อัปเดต 24 ธ.ค. 2026 ค่ำ · ห้องใหม่หลังเปลี่ยนบัญชี)**
-1. **Q-GTM-008 ยอดนับรวมก่อนกด Accept:** โค้ดเสร็จทั้งสองเว็บ เป็น draft รอตัวรับ · TTD PR 22 · SST gumon-tech/solution-sst-website PR 56 · กิ่ง `claude/visitor-counts` worktree `.claude/worktrees/visitor-counts` ทั้งสองรีโป
+1. **Q-GTM-008 ยอดนับรวมก่อนกด Accept:** โค้ดเสร็จ CI เขียว และรีวิวอิสระผ่านแล้วทั้งสองเว็บ (TTD `3a10947` · SST `0626f4d`) เป็น draft รอตัวรับอย่างเดียว · ยังไม่ได้ลอง Safari Firefox มือถือจริง และตัวรับจริง · TTD PR 22 · SST gumon-tech/solution-sst-website PR 56 · กิ่ง `claude/visitor-counts` worktree `.claude/worktrees/visitor-counts` ทั้งสองรีโป
    · ตัวรับ `POST /m/count` เป็นของ TBOT ใบ `machines/tongo/queue/TBOT/Q-KWEB-026-visitor-count-receiver.md` (รับแล้ว คาดรุ่นถัดจาก rel92 ยังไม่มีวันขึ้น)
    · **merge ได้เมื่อครบ:** (ก) ยิงจาก Origin ของเว็บจริงแล้วได้ 204 พร้อม Access-Control-Allow-Origin (ข) TBOT ยืนยันเก็บ 24 เดือน และ log ของทางนี้เป็นแบบไหน ไม่ตรงให้แก้ privacy (ค) แก้วันที่มีผลเป็นวันลอนดอนที่ขึ้นจริง: `privacyNotice.effective` (TTD) `privacyUpdated` (SST) ใน `lib/site.ts` (ง) CI เขียว
    · หลังขึ้น: ตรวจ `build.json` ทุกหน้า กล่องคุกกี้ กดปิดสถิติแล้วไม่มีคำขอไปตัวรับ และเห็นยอดในที่ดูยอดของบอท แล้วเขียนผลท้ายใบ Q-GTM-008
