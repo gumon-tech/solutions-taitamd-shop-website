@@ -91,11 +91,12 @@ const ws = new WebSocket(
 await new Promise((ok) => ws.addEventListener("open", ok));
 const calls = new Map();
 let lastId = 0;
-let sent = []; // requests of the page to any other host
+let sent = []; // requests of the page to any other host, apart from
+let counted = []; // visitor counts (lib/counts.ts): none may go out from a page that does not run
 let opened = []; // links to other places that the browser really followed
 ws.addEventListener("message", ({ data }) => {
   const m = JSON.parse(data);
-  if (m.method === "Network.requestWillBeSent" && /^https?:/.test(m.params.request.url) && !m.params.request.url.startsWith(BASE)) sent.push(`${m.params.request.method} ${m.params.request.url}`);
+  if (m.method === "Network.requestWillBeSent" && /^https?:/.test(m.params.request.url) && !m.params.request.url.startsWith(BASE)) (m.params.request.url.endsWith("/m/count") ? counted : sent).push(`${m.params.request.method} ${m.params.request.url}`);
   if (m.method === "Page.windowOpen" || (m.method === "Page.frameRequestedNavigation" && !m.params.url.startsWith(BASE))) opened.push(m.params.url);
   const c = calls.get(m.id);
   if (!c) return;
@@ -115,6 +116,7 @@ const WORKS = `Object.keys(document.querySelector("footer") ?? {}).some((k) => k
 /** A new visitor. script: runs before every page. */
 async function visitor(url, { script = "", size = [1280, 900], phoneNet = false } = {}) {
   sent = [];
+  counted = [];
   asked = [];
   queries = [];
   opened = [];
@@ -196,7 +198,7 @@ async function fallback(v, name, { layout }) {
   const links = await v.run(`[...document.querySelectorAll('${FALLBACK} a')].map((a) => decodeURIComponent(a.href))`);
   check(`${name}: WhatsApp and phone as the shop has set them`, links.length === normal.kinds.length && links.every((l, i) => (normal.kinds[i] === "wa" ? l.endsWith(` [web-${FALLBACK_TAG}]`) && l.split("?")[0] === normal.number : /^tel:\+?\d+$/.test(l))) && !/null|undefined/.test(await v.run(`document.querySelector('${FALLBACK}').innerText`)), links);
   if (normal.kinds.includes("wa")) check(`${name}: WhatsApp can be pressed`, (await v.press(`${FALLBACK} a[href^="https://wa.me/"]`)) && opened.some((u) => u.startsWith("https://wa.me/")));
-  check(`${name}: nothing sent or stored`, !sent.length && !p.stored.length, [sent, p.stored]);
+  check(`${name}: nothing sent or stored`, !counted.length && !sent.length && !p.stored.length, [sent, p.stored]);
 }
 
 // ---- everything works ------------------------------------------------------------------------------------
@@ -228,7 +230,7 @@ for (const file of startup("")) {
   if (normal.whatsApp && !(await v.run(`!!document.querySelector("dialog[open]")`))) check(`${name}: WhatsApp can be pressed`, (await v.press('a[href^="https://wa.me/"]')) && opened.some((u) => u.startsWith("https://wa.me/")));
   // Safari answers the same address from its memory, a "not found" too.
   check(`${name}: the second try has another address`, new Set(queries.filter((_, i) => asked[i] === file)).size === 2);
-  check(`${name}: asked for twice, no more; nothing sent or stored`, asked.filter((u) => u === file).length === 2 && !sent.length && !p.stored.length, [asked.filter((u) => u === file).length, sent, p.stored]);
+  check(`${name}: asked for twice, no more; nothing sent or stored`, asked.filter((u) => u === file).length === 2 && !counted.length && !sent.length && !p.stored.length, [asked.filter((u) => u === file).length, sent, p.stored]);
   await v.end();
   broken = { file, how: "not found", times: 1 };
   v = await visitor("/");
@@ -242,7 +244,7 @@ async function usable(name) {
   const p = await v.page();
   check(`${name}: page or fallback, all in view`, !p.error && !!p.heading && !p.hidden && (p.fallback || (p.heading === normal.heading && p.whatsApp.length === normal.whatsApp)), p);
   if (normal.whatsApp && !(await v.run(`!!document.querySelector("dialog[open]")`))) check(`${name}: WhatsApp can be pressed`, (await v.press('a[href^="https://wa.me/"]')) && opened.some((u) => u.startsWith("https://wa.me/")));
-  check(`${name}: nothing sent or stored`, !sent.filter((r) => !r.includes("//wa.me/")).length && !p.stored.length, [sent, p.stored]);
+  check(`${name}: nothing sent or stored`, !counted.length && !sent.filter((r) => !r.includes("//wa.me/")).length && !p.stored.length, [sent, p.stored]);
 }
 for (const file of startup("")) {
   for (const how of ["wrong content", "a web page"]) {
@@ -391,7 +393,7 @@ for (const size of [[1280, 900], [375, 667]]) {
 }
 
 // ---- the cookie banner throws (components/BannerBoundary.tsx): it leaves, the page stays, and that is never a yes ------------------
-const KEY = "ttd-consent:v4";
+const KEY = "ttd-consent:v5";
 const AD_LANDING = "/?gclid=TESTONLY_0123456789abcdef";
 const BANNER_CRASH = `window.__crash = true; { const p = HTMLDialogElement.prototype, show = p.showModal; Object.defineProperty(p, "showModal", { configurable: true, get() { if (window.__crash) { window.__crashed = true; throw new Error("test"); } return show; } }); }`;
 const SETTINGS = "footer button[data-cookie-settings]";
@@ -413,7 +415,7 @@ await sleep(500);
 p = await v.page();
 check("banner crashed: page as always", p.works && !p.error && !p.fallback && p.heading === normal.heading && p.whatsApp.length === normal.whatsApp && p.whatsApp.some((h) => decodeURIComponent(h).includes("[web-AD]")), p);
 check("banner crashed: WhatsApp can be pressed", (await v.press('a[href^="https://wa.me/4"]')) && opened.some((u) => u.startsWith("https://wa.me/4")));
-check("banner crashed: nothing sent or stored", !sent.filter((r) => !r.includes("//wa.me/")).length && !p.stored.length, [sent, p.stored]);
+check("banner crashed: nothing sent or stored", !counted.length && !sent.filter((r) => !r.includes("//wa.me/")).length && !p.stored.length, [sent, p.stored]);
 await v.run("window.__crash = false");
 await v.press(SETTINGS);
 check("banner crashed: Cookie settings starts it again", await v.until(`!!document.querySelector("dialog[open]")`));
@@ -423,10 +425,11 @@ v = await visitor(AD_LANDING, { script: `${BANNER_CRASH} localStorage.setItem("$
 check("banner crashed after Accept: the tag and the code were on", (await v.until(tag)) && (await v.until(CODED)), sent);
 await v.press(SETTINGS);
 await v.until("window.__crashed");
+counted = [];
 await v.press('a[href^="https://wa.me/4"]');
 p = await v.page();
 check("banner crashed after Accept: page as always, the pressed link has no code", !p.error && !p.fallback && p.heading === normal.heading && opened.length > 0 && opened.every((u) => !/web-AD-/.test(decodeURIComponent(u))), [p, opened]);
-check("banner crashed after Accept: no ad click sent, Google told no", clicks() === 0 && (await v.run(`[...(window.dataLayer ?? [])].filter((d) => d[0] === "consent").at(-1)?.[2].ad_storage`)) === "denied", sent);
+check("banner crashed after Accept: no ad click or count sent, Google told no", clicks() === 0 && !counted.length && (await v.run(`[...(window.dataLayer ?? [])].filter((d) => d[0] === "consent").at(-1)?.[2].ad_storage`)) === "denied", sent);
 await v.end();
 
 // Its first effect throws after it has granted consent, or while it adds the Google tag: consent goes back to denied.
@@ -440,7 +443,7 @@ for (const [name, script] of [
   await v.press('a[href^="https://wa.me/4"]');
   p = await v.page();
   check(`banner crashed ${name}: page as always`, p.works && !p.error && !p.fallback && p.heading === normal.heading && opened.length > 0, [p, opened]);
-  check(`banner crashed ${name}: Google told no, no conversion waiting, no ad click sent`, clicks() === 0 && (await v.run(`(() => { const d = [...(window.dataLayer ?? [])]; return window.__crashed && d.filter((x) => x[0] === "consent").at(-1)[2].ad_storage === "denied" && !d.some((x) => x[0] === "event"); })()`)), [sent, await v.run("[...(window.dataLayer ?? [])].map((d) => [...d])")]);
+  check(`banner crashed ${name}: Google told no, no conversion waiting, no ad click or count sent`, clicks() === 0 && !counted.length && (await v.run(`(() => { const d = [...(window.dataLayer ?? [])]; return window.__crashed && d.filter((x) => x[0] === "consent").at(-1)[2].ad_storage === "denied" && !d.some((x) => x[0] === "event"); })()`)), [sent, await v.run("[...(window.dataLayer ?? [])].map((d) => [...d])")]);
   await v.end();
 }
 

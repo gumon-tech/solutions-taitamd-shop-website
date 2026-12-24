@@ -3,6 +3,7 @@ import { SITE } from "@/lib/site";
 import FollowUs from "@/components/FollowUs";
 import SocialShareBar from "@/components/SocialShareBar";
 import CookieSettingsButton from "@/components/CookieSettingsButton";
+import { CountsSwitch } from "@/components/VisitorCounts";
 
 export default function Footer() {
   return (
@@ -112,6 +113,11 @@ export default function Footer() {
           <br />
           Registered office: {SITE.registeredOffice}.
         </p>
+
+        <CountsSwitch
+          className="mt-4 flex flex-col items-start text-xs leading-relaxed text-mist sm:flex-row sm:items-center sm:gap-x-3"
+          buttonClassName="inline-flex min-h-[44px] items-center text-ink underline underline-offset-4"
+        />
 
         <div className="mt-6 flex flex-col md:flex-row gap-3 md:items-center md:justify-between text-xs text-mist">
           <span>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</span>

@@ -38,6 +38,8 @@ import StickyBookBar from "@/components/StickyBookBar";
 import StructuredData from "@/components/StructuredData";
 import Analytics from "@/components/Analytics";
 import AdSource from "@/components/AdSource";
+import CountsBoundary from "@/components/CountsBoundary";
+import VisitorCounts from "@/components/VisitorCounts";
 import RevealStart from "@/components/RevealStart";
 import BannerBoundary from "@/components/BannerBoundary";
 import { KEEP_PAGE } from "@/lib/keep-page";
@@ -127,6 +129,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <StickyBookBar />
         {/* [web-AD] on visits from a Google ad: module memory only, so it runs whatever the cookie choice. */}
         <AdSource />
+        <CountsBoundary>
+          <VisitorCounts />
+        </CountsBoundary>
         <RevealStart />
       </body>
     </html>

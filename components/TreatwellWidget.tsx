@@ -49,6 +49,7 @@ export default function TreatwellWidget() {
         <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
           <button
             type="button"
+            data-count="treatwell" // counted like the Treatwell links (lib/counts.ts)
             onClick={() => setLoaded(true)}
             className="inline-flex items-center justify-center gap-2 rounded-full border border-[#cdb887] px-5 py-2.5 text-sm font-semibold text-[#345a45] transition hover:bg-white/70"
           >

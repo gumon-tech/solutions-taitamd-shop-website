@@ -100,7 +100,9 @@ export const SITE = {
     // we tell Google about a booking or visit and what was paid. Everyone is asked again, and nothing is stored until they accept the new words.
     // v4 (2026-12-24): the banner now says that it recognises returning visitors (Google Analytics
     // gets its cookies after Accept), so everyone is asked again.
-    consentVersion: "v4",
+    // v5 (2026-12-24): the banner now also says that visits are counted by default, and how to turn
+    // that off (visitorCounts below). Everyone sees the new words before anything is counted.
+    consentVersion: "v5",
     // How the choice is asked for (components/Analytics.tsx): "modal" = a box to answer before going
     // on (owner's order, 2026-12-23), "bar" = a banner the visitor can leave unanswered. Same words,
     // so switching needs no new consentVersion; /privacy and /cookies follow it by themselves.
@@ -122,6 +124,26 @@ export const SITE = {
       maxDays: 90, // any other click reference is cleared within this long after the WhatsApp press, reported or not
       serverLogMonths: 13, // the bot's security logs (IP address, browser details): 365 days, backup copies up to about 387
     },
+  },
+
+  // Visitor counts (lib/counts.ts): daily totals, no ID, only to improve this website, never for ads,
+  // so it is kept apart from googleAds above. on: false (or endpoint "") stops it for this shop:
+  // nothing runs, nothing is requested, and the words about it leave the banner, footer, /cookies
+  // and /privacy. scripts/check-ads-ids.mjs fails if the site or endpoint is not this shop's own.
+  visitorCounts: {
+    on: true,
+    // The shop's own receiving system. Always answers 204.
+    endpoint: "https://shop-agent.taitam-d.com/m/count",
+    site: "taitamd-kx",
+    // For the privacy notice; the receiving system deletes the totals after this.
+    keepMonths: 24,
+  },
+
+  // THE ONE PLACE for the version and date shown on /privacy and /cookies. Before merging, set the
+  // date to the London day the change actually goes live.
+  privacyNotice: {
+    version: "1.6",
+    effective: "25 December 2026",
   },
 
   social: {

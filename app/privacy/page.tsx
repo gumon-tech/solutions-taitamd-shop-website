@@ -2,12 +2,14 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 import CookieSettingsButton from "@/components/CookieSettingsButton";
+import { CountsSwitch } from "@/components/VisitorCounts";
 import { CLICK_STORAGE_KEY } from "@/lib/clickstore";
+import { COUNTS_OFF_DAYS, COUNTS_OFF_KEY, COUNTS_ON } from "@/lib/counts";
 
 export const metadata: Metadata = {
   title: "Privacy Notice",
   description:
-    "How Taitam-D Beauty & Spa handles your personal data — what we hold, news and offers by email and WhatsApp, how we use contact details for advertising, the Google Ads measurement this website uses only if you accept, and how to opt out.",
+    `How Taitam-D Beauty & Spa handles your personal data — what we hold, news and offers by email and WhatsApp, how we use contact details for advertising, the Google Ads measurement this website uses only if you accept, ${COUNTS_ON ? "the visitor counts that are on by default, " : ""}and how to opt out.`,
   alternates: { canonical: "/privacy" },
   robots: { index: true, follow: true },
 };
@@ -50,9 +52,12 @@ export default function PrivacyPage() {
         (analytics_storage granted, banner v4). This room's own ruling, 2026-12-24. Set the date to
         the London day it actually goes live if that is not 23 December.
         1.5: the booking system's security logs are kept for up to 13 months, backup copies included.
+        1.6: visitor counts, on by default under the statistics exception (PECR Schedule A1, para. 5;
+        lib/counts.ts), with their off switch. The facts about the receiving system (24 months, the IP
+        address in memory only) are that system's own. Version and date: lib/site.ts privacyNotice.
       */}
       <p className="mt-2 text-sm text-mist">
-        Version 1.5 · Effective 23 December 2026 · taitam-d.com
+        Version {SITE.privacyNotice.version} · Effective {SITE.privacyNotice.effective} · taitam-d.com
       </p>
 
       <div className="mt-8 space-y-8 text-sm leading-relaxed text-ink/90">
@@ -152,8 +157,10 @@ export default function PrivacyPage() {
               If you reject, or do not choose, this website loads nothing from Google Ads or
               Google Analytics
             </span>{" "}
-            and sets no Google Ads or Analytics cookies. It keeps only a record of your choice in
-            your browser, so that we do not ask again on every page. The map on our home and
+            and sets no Google Ads or Analytics cookies. It keeps a record of your choice in
+            your browser, so that we do not ask again on every page.
+            {COUNTS_ON ? " Visitor counts are separate from Google and are described below. " : " "}
+            The map on our home and
             contact pages is shown by Google Maps whatever you choose: when it loads, Google
             receives your IP address and browser details, and may read or set its own cookies,
             under its own privacy policy. We do not use the map for measurement.
@@ -192,7 +199,8 @@ export default function PrivacyPage() {
             You can change your mind at any time with Cookie settings, here or at the bottom of
             every page. If you change to Reject, this website stops Google&rsquo;s tag and
             deletes the Google cookies it set on this website
-            {LINKING ? ", and the ad click reference described below" : ""}. Something you did on the page just before
+            {LINKING ? ", and the ad click reference described below" : ""}
+            {COUNTS_ON ? ". It also stops the visitor counts described below" : ""}. Something you did on the page just before
             that, such as scrolling, may still reach Google a few seconds later. Google&rsquo;s own controls for
             your account are at myadcenter.google.com.
           </p>
@@ -270,6 +278,82 @@ export default function PrivacyPage() {
           </section>
         )}
 
+        {/*
+          Written to the code: lib/counts.ts (what is read and sent, and when it stops) and
+          components/VisitorCounts.tsx (the switch). Change them and this section, /cookies and the
+          banner together. Do not add a reader or a use here without checking that the statistics
+          exception still covers it.
+        */}
+        {COUNTS_ON && (
+          <section id="visitor-counts" className="scroll-mt-28">
+            <h2 className="text-lg font-medium text-ink">Visitor counts</h2>
+            <p className="mt-2 text-mist">
+              This website counts how it is used, so that we can see what works and fix what does
+              not. This is <span className="text-ink">on by default</span>, once our cookie notice has
+              told you about it. A script on the page reads the following from your browser and sends
+              it to us:
+            </p>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-mist">
+              <li>the page you opened, without anything that follows it in the web address;</li>
+              <li>whether your screen is phone-sized or larger;</li>
+              <li>
+                when you arrive, whether you came from a search engine, a social network or another
+                website. The script looks at the name of the website you came from, but sends us only
+                which of the three it was;
+              </li>
+              <li>
+                when you press a WhatsApp, phone, Treatwell or map button, which of the four it was and
+                on which page;
+              </li>
+              <li>whether a page was slow to appear (over 4 seconds), was not found or had an error;</li>
+              <li>that our cookie notice was shown, and that it was accepted. We do not count rejections.</li>
+            </ul>
+            <p className="mt-2 text-mist">
+              We keep these as daily totals for this shop, such as how many times a page was opened on
+              a day. <span className="text-ink">There is no ID and no record of each visitor</span>, so
+              the totals do not tell us who visited or whether two page views came from the same
+              person. We use them only to improve this website, not for advertising, and they do not
+              include anything about an ad you may have come from. We keep the totals for{" "}
+              {SITE.visitorCounts.keepMonths} months.
+            </p>
+            <p className="mt-2 text-mist">
+              Gumon Technology runs the receiving system for us. As with any request over the internet,
+              it also receives your IP address and details of your browser. It uses your IP address
+              briefly, in its memory, to stop abuse, and does not store it with the counts. Separately,
+              the server&rsquo;s security logs keep IP addresses and browser details, including backup
+              copies, for up to {CLICK_REF.serverLogMonths} months; they do not hold the page you
+              opened or the button you pressed.
+            </p>
+            <p className="mt-2 text-mist">
+              UK law allows a website to collect statistics like these without asking first, if they
+              are only used to improve it and you are told and can object. For your IP address, we rely
+              on our legitimate interest in running a website that works and is protected from abuse.{" "}
+              <span className="text-ink">You can object at any time</span>: turn visitor counts off
+              here or at the bottom of every page, or choose Reject in Cookie settings. If your browser
+              sends the Global Privacy Control signal, we treat that as an objection too and count
+              nothing.
+            </p>
+            <p className="mt-2 text-mist">
+              Counting stores nothing on your device. If you turn it off, your browser keeps one entry
+              in its local storage, <code>{COUNTS_OFF_KEY}</code>, with the time you did so. We honour it
+              for {COUNTS_OFF_DAYS} days, even if you press Accept later; after that, counting is on
+              again unless you turn it off again. The switch works for this browser only.
+            </p>
+            <p className="mt-2 text-mist">
+              If you chose Reject under an earlier version of our cookie notice, we ask you again, but we
+              count nothing until you press Accept or turn visitor counts on yourself. For that, your
+              earlier choice stays in your browser&rsquo;s local storage until you answer. We use it for up
+              to {COUNTS_OFF_DAYS} days after you made it, or until 26 May 2027 if our notice did not yet
+              store when you chose (before 26 November 2026), and then delete it the next time you open
+              this website.
+            </p>
+            <CountsSwitch
+              className="mt-4 rounded-2xl border border-ink/10 p-5 text-sm text-ink"
+              buttonClassName="mt-3 inline-flex min-h-[44px] items-center rounded-full border border-gold/40 bg-bg0 text-ink text-sm px-5 py-2 hover:border-gold transition"
+            />
+          </section>
+        )}
+
         <section>
           <h2 className="text-lg font-medium text-ink">Your choices</h2>
           <p className="mt-2 text-mist">
@@ -288,7 +372,8 @@ export default function PrivacyPage() {
             Google LLC processes the hashed data on our behalf, outside the UK
             including in the United States, under the UK Extension to the EU–US
             Data Privacy Framework. Our booking and messaging tools process your
-            contact details to run your appointment.{" "}
+            contact details to run your appointment.
+            {COUNTS_ON ? " Gumon Technology runs the system that receives our visitor counts." : null}{" "}
             <span className="text-ink">We do not sell your data.</span>
           </p>
         </section>
@@ -332,6 +417,7 @@ export default function PrivacyPage() {
             Advertising audiences: built from our customer list; you are removed
             when you ask — usually within a few days, and in any case within one
             month.
+            {COUNTS_ON ? ` Visitor counts: daily totals, kept for ${SITE.visitorCounts.keepMonths} months.` : null}
           </p>
         </section>
 

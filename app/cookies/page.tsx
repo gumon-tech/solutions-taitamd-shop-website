@@ -1,14 +1,16 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import ManageConsent from "@/components/ManageConsent";
+import { CountsSwitch } from "@/components/VisitorCounts";
 import { CLICK_STORAGE_KEY } from "@/lib/clickstore";
 import { CONSENT_MAX_AGE_DAYS, CONSENT_STORAGE_KEY } from "@/lib/consent";
+import { COUNTS_OFF_DAYS, COUNTS_OFF_KEY, COUNTS_ON } from "@/lib/counts";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Cookie Policy",
   description:
-    "How Taitam-D Beauty & Spa uses cookies on taitam-d.com — no Google Ads or Analytics unless you accept, what is set if you do, and how to change your choice.",
+    `How Taitam-D Beauty & Spa uses cookies on taitam-d.com — no Google Ads or Analytics unless you accept, what is set if you do, ${COUNTS_ON ? "the visitor counts that are on by default, " : ""}and how to change your choice.`,
   alternates: { canonical: "/cookies" },
   robots: { index: true, follow: true },
 };
@@ -31,8 +33,10 @@ export default function CookiesPage() {
         24 December 2026: analytics_storage granted on Accept, so _ga and _ga_R8SGQ58R5E are set
         and listed again, key ttd-consent:v4. Set the date to the London day it actually goes
         live if that is not 23 December.
+        25 December 2026: visitor counts (lib/counts.ts) and their off switch, key ttd-consent:v5.
+        The date now comes from lib/site.ts privacyNotice, shared with /privacy.
       */}
-      <p className="mt-2 text-sm text-mist">Effective 23 December 2026 · taitam-d.com</p>
+      <p className="mt-2 text-sm text-mist">Effective {SITE.privacyNotice.effective} · taitam-d.com</p>
 
       <div className="mt-8 space-y-8 text-sm leading-relaxed text-ink/90">
         <section>
@@ -40,10 +44,20 @@ export default function CookiesPage() {
           <p className="mt-2">
             We set <span className="text-gold">no cookies on your device</span> and load no
             Google Ads or Google Analytics unless you accept. If you reject, or do not choose,
-            neither of them loads: no tag, no cookie, no signal that you visited. (The map on
+            neither of them loads: no tag, no cookie, and nothing sent to them about your visit. (The map on
             our home and contact pages comes from Google Maps whatever you choose, and Google may read or set its own cookies there; our Privacy
             Notice explains what that means.)
           </p>
+          {COUNTS_ON && (
+            <p className="mt-3">
+              Separately, this website sends us simple visitor counts, which are{" "}
+              <span className="text-gold">on by default</span> and which{" "}
+              <Link href="#visitor-counts" className="underline text-gold hover:text-gold2">
+                you can turn off
+              </Link>
+              . They are not a cookie, carry no ID and never go to Google.
+            </p>
+          )}
         </section>
 
         <section>
@@ -61,8 +75,9 @@ export default function CookiesPage() {
               : null}
             You can use the website and book the same way after either answer. If you reject, or have
             not chosen yet, this website does not load Google&apos;s tag
-            at all. Nothing is requested from Google Ads or Google Analytics, nothing is stored
-            on your device apart from your choice.
+            at all. Nothing is requested from Google Ads or Google Analytics, and nothing is stored
+            on your device apart from your choice
+            {COUNTS_ON ? " and, if you turn visitor counts off, a note that you did. Reject also turns visitor counts off" : ""}.
           </p>
           <p className="mt-3 text-mist">
             If you accept, the website loads Google&apos;s tag for Google Ads and Google
@@ -106,19 +121,60 @@ export default function CookiesPage() {
                   Key and lifetime read from lib/consent.ts, so this row cannot drift from the
                   code. The entry stays in local storage until replaced or cleared, but a choice
                   older than the limit is ignored and the banner asks again, so the limit is the
-                  honest lifetime. The older key, ttd-consent, is deleted on the next visit.
+                  honest lifetime. Older keys are deleted on the next visit, except a Reject within
+                  its days (next two rows).
                 */}
                 <tr className="border-b border-ink/10">
                   <td className="py-2 pr-4"><code>{CONSENT_STORAGE_KEY}</code></td>
                   <td className="py-2 pr-4">Accept or Reject</td>
                   <td className="py-2 pr-4">
                     Remembers your choice and when you made it, so we stop asking. Stored in
-                    local storage, not a cookie, and never sent to us or anyone else.
+                    local storage, not a cookie, and this entry is never sent to us or anyone
+                    else.
                   </td>
                   <td className="py-2">
                     {CONSENT_MAX_AGE_DAYS} days, then we ask again
                   </td>
                 </tr>
+                {/* A Reject under an older version's key (ttd-consent:v2 to v4) stays for visitor counts: lib/consent.ts earlierReject. */}
+                {COUNTS_ON && (
+                  <tr className="border-b border-ink/10">
+                    <td className="py-2 pr-4">
+                      <code>{CONSENT_STORAGE_KEY.replace(/\d+$/, "")}</code> with a lower number
+                    </td>
+                    <td className="py-2 pr-4">
+                      Only if you chose Reject under an earlier version of our cookie notice
+                    </td>
+                    <td className="py-2 pr-4">
+                      Your earlier choice and when you made it. We ask you again, but we keep it so that
+                      visitor counts stay off until you answer. Stored in local storage, not a
+                      cookie, and never sent to us or anyone else.
+                    </td>
+                    <td className="py-2">
+                      {CONSENT_MAX_AGE_DAYS} days after you made that choice; then we no longer use it
+                      and delete it the next time you open this website. Deleted at once when you
+                      answer the new notice or turn visitor counts on
+                    </td>
+                  </tr>
+                )}
+                {/* No date in it, so an end date for all: lib/consent.ts UNDATED_UNTIL. Remove this row after it. */}
+                {COUNTS_ON && (
+                  <tr className="border-b border-ink/10">
+                    <td className="py-2 pr-4"><code>ttd-consent</code></td>
+                    <td className="py-2 pr-4">
+                      Only if you chose Reject on our cookie notice before 26 November 2026
+                    </td>
+                    <td className="py-2 pr-4">
+                      The same as the row above, but without the time: that notice did not store it.
+                      Stored in local storage, not a cookie, and never sent to us or anyone else.
+                    </td>
+                    <td className="py-2">
+                      Until 26 May 2027; then we no longer use it and delete it the next time you open
+                      this website. Deleted at once when you answer the new notice or turn visitor
+                      counts on
+                    </td>
+                  </tr>
+                )}
                 {/*
                   Re-measured 2026-11-25 for the basic-mode tag (Accept then granted ad_storage and
                   ad_user_data only; see the 2026-12-24 note above the _ga rows). Both routes, CLAUDE.md rule 2:
@@ -200,7 +256,7 @@ export default function CookiesPage() {
                   </td>
                   <td className="py-2">400 days</td>
                 </tr>
-                <tr className={LINKING ? "border-b border-ink/10" : undefined}>
+                <tr className={LINKING || COUNTS_ON ? "border-b border-ink/10" : undefined}>
                   <td className="py-2 pr-4"><code>_ga_R8SGQ58R5E</code></td>
                   <td className="py-2 pr-4">Only if you accept</td>
                   <td className="py-2 pr-4">
@@ -211,7 +267,7 @@ export default function CookiesPage() {
                 </tr>
                 {/* Ours, not Google's: name from lib/clickstore.ts, days from lib/site.ts. */}
                 {LINKING && (
-                  <tr>
+                  <tr className={COUNTS_ON ? "border-b border-ink/10" : undefined}>
                     <td className="py-2 pr-4"><code>{CLICK_STORAGE_KEY}</code></td>
                     <td className="py-2 pr-4">
                       Only if you accept — and only when you arrived from a Google ad
@@ -228,6 +284,21 @@ export default function CookiesPage() {
                       you did so before accepting); then we no longer
                       use it and delete it the next time you open this website. Opening the
                       same ad link again after that counts as arriving from the ad again
+                    </td>
+                  </tr>
+                )}
+                {/* The visitor's own off switch: name and days from lib/counts.ts. Counting itself stores nothing. */}
+                {COUNTS_ON && (
+                  <tr>
+                    <td className="py-2 pr-4"><code>{COUNTS_OFF_KEY}</code></td>
+                    <td className="py-2 pr-4">Only if you turn off visitor counts</td>
+                    <td className="py-2 pr-4">
+                      Remembers that you turned them off, and when. Stored in local storage, not a
+                      cookie, and never sent to us or anyone else.
+                    </td>
+                    <td className="py-2">
+                      {COUNTS_OFF_DAYS} days, then counting is on again unless you turn it off again.
+                      Deleted at once if you turn visitor counts back on
                     </td>
                   </tr>
                 )}
@@ -277,6 +348,36 @@ export default function CookiesPage() {
           </p>
         </section>
 
+        {COUNTS_ON && (
+          <section id="visitor-counts" className="scroll-mt-28">
+            <h2 className="text-lg font-medium text-ink">Visitor counts</h2>
+            {/* First, so it is in view above the cookie bar when the notice's link leads here on a phone. */}
+            <CountsSwitch
+              className="mt-1 text-sm text-ink"
+              buttonClassName="mt-1 inline-flex min-h-[44px] items-center rounded-full border border-gold/40 bg-bg0 text-ink text-sm px-5 py-2 hover:border-gold transition"
+            />
+            <p className="mt-3 text-mist">
+              This website counts how it is used, so that we can see what works and fix what does
+              not. This is <span className="text-ink">on by default</span>. A script on the page reads
+              a few things from your browser and sends them to us: which page you opened, whether your
+              screen is phone-sized or larger, whether you came from a search engine, a social network
+              or another website, which kind of button you pressed (WhatsApp, phone, Treatwell or map),
+              whether the page was slow or failed, and whether our cookie notice was shown and
+              accepted.
+            </p>
+            <p className="mt-3 text-mist">
+              We keep only daily totals for the shop, with no ID and no record of each visitor, and use
+              them only to improve this website, not for advertising. Counting stores nothing on your
+              device. It stops if you choose Reject (an earlier Reject counts too, until you answer the new notice or turn counts on), if your browser sends the Global Privacy Control
+              signal, or if you turn it off here. Our{" "}
+              <Link href="/privacy#visitor-counts" className="underline text-gold hover:text-gold2">
+                Privacy Notice
+              </Link>{" "}
+              has the full details.
+            </p>
+          </section>
+        )}
+
         <section>
           <h2 className="text-lg font-medium text-ink">Who else sees this data</h2>
           <p className="mt-2 text-mist">
@@ -293,7 +394,10 @@ export default function CookiesPage() {
                 </Link>{" "}
                 lists them and explains how long they are kept.
               </>
-            ) : null}{" "}
+            ) : null}
+            {COUNTS_ON
+              ? " Visitor counts go to a receiving system that Gumon Technology runs for us, not to Google."
+              : null}{" "}
             We do not sell your data. We do not use analytics to identify you personally.
           </p>
           <p className="mt-3 text-mist">
@@ -310,7 +414,8 @@ export default function CookiesPage() {
             settings link at the bottom of every page. If you change to Reject, this website
             stops Google&apos;s tag and deletes the Google cookies listed above
             {LINKING ? " and the ad click reference" : ""} from this website. Something you did on the page just
-            before that, such as scrolling, may still reach Google a few seconds later. You can also clear this site&apos;s data in your browser settings.
+            before that, such as scrolling, may still reach Google a few seconds later.
+            {COUNTS_ON ? " Reject also turns off visitor counts, which have their own switch above." : null} You can also clear this site&apos;s data in your browser settings.
           </p>
           <ManageConsent />
         </section>

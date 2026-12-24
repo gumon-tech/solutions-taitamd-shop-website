@@ -17,7 +17,9 @@ import {
   type Choice,
 } from "@/lib/consent";
 import { onOpenCookieSettings } from "@/lib/consent-open";
+import { COUNTS_ON, noticeAnswered, noticeOpened } from "@/lib/counts";
 import { hasClickId, landingUrl } from "@/lib/landing";
+import { watchScroll } from "@/lib/scroll-more";
 import { SITE } from "@/lib/site";
 import { SOURCE_CAREERS, chatLinkWithTag, isWhatsAppBookingLink, readChatLinkTag } from "@/lib/whatsapp";
 
@@ -36,6 +38,8 @@ import { SOURCE_CAREERS, chatLinkWithTag, isWhatsAppBookingLink, readChatLinkTag
 // v3 since 2026-12-23: the banner says the ad click reference is kept after Accept (lib/clickref.ts).
 // v4 since 2026-12-24: analytics_storage is granted on Accept, so GA4 sets _ga and _ga_<id>, and the
 // banner says that visits are measured including whether the visitor has been here before.
+// v5 since 2026-12-24: the banner also says that visits are counted by default (lib/counts.ts). That is
+// separate from this file: nothing here reads the counts, and nothing there reaches Google.
 export const GA_ID = "G-R8SGQ58R5E";
 const { tagId: ADS_ID, whatsappConversion, conversionValue, currency, clickRef, consentLayout } = SITE.googleAds;
 
@@ -240,6 +244,8 @@ export default function Analytics() {
   const [reopened, setReopened] = useState(false);
   const opener = useRef<HTMLElement | null>(null);
   const region = useRef<HTMLElement | null>(null);
+  const words = useRef<HTMLDivElement | null>(null);
+  const countsWords = useRef<HTMLParagraphElement | null>(null);
   const [modalFailed, setModalFailed] = useState(false);
   const answered = useRef(false); // a choice was made in this page, saved or not
   const closing = useRef(false); // the box is being closed by us, not by the browser
@@ -264,7 +270,8 @@ export default function Analytics() {
     };
     try {
       dropWideCookies();
-      dropOldChoices();
+      // Keeps a Reject given to older words: visitor counts still honour it (lib/counts.ts).
+      dropOldChoices(COUNTS_ON);
       const c = readChoice();
       setCurrent(c);
       if (c === "granted") loadTags();
@@ -339,6 +346,7 @@ export default function Analytics() {
   const decide = useCallback(
     (c: Choice) => {
       const saved = writeChoice(c);
+      noticeAnswered(c);
       answered.current = true;
       // Reject, or an Accept that could not be saved: nothing loads, nothing is sent. The banner closes
       // for this page either way.
@@ -409,6 +417,17 @@ export default function Analytics() {
     };
   }, [modal, close]);
 
+  // Where the words do not fit, they scroll and the two answers stay in view below them.
+  useEffect(() => {
+    if (open && words.current) return watchScroll(words.current);
+  }, [open, modal, reopened]);
+
+  // Visitor counts may start only once the words about them have been seen (lib/counts.ts checks that they
+  // were). After the effects above, so the box is already showing.
+  useEffect(() => {
+    if (open) return noticeOpened(countsWords.current, !reopened);
+  }, [open, modal, reopened]);
+
   // While the bar is open, keep focused elements clear of it and the booking bar under it (WCAG 2.4.11):
   // scroll-padding makes the page scroll a focused element above them, and the same space at the end
   // of the page lets the last links get there. Nothing above moves. As on Sri Siam.
@@ -447,30 +466,46 @@ export default function Analytics() {
   // Accept is green and Reject light grey; same size, same layer, one press each.
   // "None of this happens unless you accept" is about this measurement: the map on the home and contact
   // pages is a Google Maps frame that loads whatever the choice (see /privacy).
+  // The second paragraph is the visitor counts: on by default, so it comes after that sentence and says so.
   // Words: this room's own ruling (Q-KWS-118). A change of meaning bumps consentVersion (lib/site.ts).
   const content = (
     <>
-      <div className="flex items-baseline justify-between gap-3">
-        <p id="cookie-banner-title" className="text-base font-semibold leading-tight">
-          Your cookie choice
-        </p>
-        <Link href="/cookies" className="shrink-0 text-sm leading-tight underline text-[#6d5223] hover:text-[#183d2d]">
-          Cookie Policy
-        </Link>
+      <div ref={words} role="group" aria-labelledby="cookie-banner-title" className="cookie-words">
+        <div className="flex items-baseline justify-between gap-3">
+          <p id="cookie-banner-title" className="text-base font-semibold leading-tight">
+            Your cookie choice
+          </p>
+          <Link href="/cookies" className="shrink-0 text-sm leading-tight underline text-[#6d5223] hover:text-[#183d2d]">
+            Cookie Policy
+          </Link>
+        </div>
+        <div id="cookie-banner-text" className={modal ? "mt-2 text-[15px] leading-normal" : "mt-0.5 text-sm leading-snug"}>
+          <p>
+            With your permission, we and Google use cookies to measure visits, including whether you have been here before, and our ads.{" "}
+            {clickRef.endpoint
+              ? `If you came from an ad, we also keep its click reference in your browser for up to ${clickRef.keepDays} days, share it with our booking assistant, and tell Google if you book or visit and what you paid. `
+              : null}
+            None of this happens unless you accept, and you can book either way.
+          </p>
+          {COUNTS_ON && (
+            <p ref={countsWords} className={modal ? "mt-2" : "mt-1"}>
+              Separately, and on by default, we count page views, button presses, phone or computer, the kind of
+              site people come from, and slow or broken pages. We keep daily totals only, with no ID, to improve this
+              website. Reject turns this off too, or you can{" "}
+              <Link href="/cookies#visitor-counts" className="underline text-[#6d5223] hover:text-[#183d2d]">
+                turn off just the counts
+              </Link>
+              .
+            </p>
+          )}
+        </div>
+        {dismissible && (
+          <p className="mt-1 text-sm">
+            Your current choice: {current === "granted" ? "Accepted. Reject stops this from now on." : "Rejected."}
+          </p>
+        )}
       </div>
-      <p id="cookie-banner-text" className={modal ? "mt-2 text-[15px] leading-normal" : "mt-0.5 text-sm leading-snug"}>
-        With your permission, we and Google use cookies to measure visits, including whether you have been here before, and our ads.{" "}
-        {clickRef.endpoint
-          ? `If you came from an ad, we also keep its click reference in your browser for up to ${clickRef.keepDays} days, share it with our booking assistant, and tell Google if you book or visit and what you paid. `
-          : null}
-        None of this happens unless you accept, and you can book either way.
-      </p>
-      {dismissible && (
-        <p className="mt-1 text-sm">
-          Your current choice: {current === "granted" ? "Accepted. Reject stops this from now on." : "Rejected."}
-        </p>
-      )}
-      <div className={modal ? "mt-4 flex gap-3" : "mt-2 flex gap-2 md:mt-3"}>
+      <div className={`cookie-answers ${modal ? "mt-4 flex gap-3" : "mt-2 flex gap-2 md:mt-3"}`}>
         <button type="button" onClick={() => decide("granted")} className={ACCEPT_BUTTON}>
           Accept
         </button>

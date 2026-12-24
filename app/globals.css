@@ -86,9 +86,62 @@ body {
   }
 }
 
+/* Both layouts: where the words do not fit, they scroll and the two answers stay in view below them. A line, a
+   shadow under the last words and an arrow say that more follows (lib/scroll-more.ts sets the two marks). The
+   words never get less than about three lines: below that (strong zoom) the whole notice scrolls. */
+.cookie-dialog[open],
+.cookie-banner {
+  display: flex;
+  flex-direction: column;
+}
+
+.cookie-words {
+  flex: 1 1 auto;
+  min-height: 4rem;
+  margin-inline: -4px;
+  padding-inline: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cookie-words:focus-visible {
+  outline: 2px solid #183d2d;
+  outline-offset: -2px;
+}
+
+.cookie-answers {
+  position: relative;
+  flex: none;
+}
+
+[data-scrolls] > .cookie-words {
+  border-bottom: 1px solid rgba(24, 61, 45, 0.35);
+}
+
+[data-scrolls] > .cookie-answers {
+  margin-top: 1.125rem;
+}
+
+[data-more] > .cookie-words {
+  box-shadow: inset 0 -12px 10px -10px rgba(24, 61, 45, 0.45);
+}
+
+[data-more] > .cookie-answers::before {
+  content: "";
+  position: absolute;
+  top: -0.875rem;
+  left: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid #183d2d;
+  border-bottom: 2px solid #183d2d;
+  transform: translateX(-50%) rotate(45deg);
+}
+
 /* The cookie choice as a bar (consentLayout "bar", and always on /cookies, /privacy and /terms). On phones it sits 6px above the sticky booking bar;
    --book-bar is that bar's height (StickyBookBar.tsx: border, padding, one line of text, safe area)
-   for the first paint; Analytics.tsx then sets it to the measured one. It never reaches up under the top bar: it scrolls instead. */
+   for the first paint; Analytics.tsx then sets it to the measured one. It never reaches up under the top bar, and leaves room above it for the visitor counts switch its
+   own link leads to (8.5rem; less only where that would leave no room for its words): the words scroll instead. */
 .cookie-banner {
   --book-bar: calc(3.25rem + 3px + max(0.5rem, env(safe-area-inset-bottom)));
   --banner-bottom: calc(var(--book-bar) + 6px);
@@ -96,9 +149,15 @@ body {
   left: 0.5rem;
   right: 0.5rem;
   bottom: var(--banner-bottom);
-  max-height: calc(100vh - var(--nav-height) - var(--banner-bottom));
-  max-height: calc(100dvh - var(--nav-height) - var(--banner-bottom));
+  --banner-room: calc(100vh - var(--nav-height) - var(--banner-bottom));
+  max-height: min(var(--banner-room), max(9.5rem, var(--banner-room) - 8.5rem));
   overflow-y: auto;
+}
+
+@supports (height: 100dvh) {
+  .cookie-banner {
+    --banner-room: calc(100dvh - var(--nav-height) - var(--banner-bottom));
+  }
 }
 
 @media (min-width: 768px) {

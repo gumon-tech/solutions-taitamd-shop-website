@@ -11,6 +11,7 @@
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "check:assets": "node scripts/check-orphan-assets.mjs",
+    "test:counts": "node scripts/test-counts.mjs",
     "test:shop-agent": "node scripts/test-shop-agent-diff.mjs",
     "build:json": "node scripts/write-build-json.mjs"
   },
