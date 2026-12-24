@@ -35,6 +35,17 @@ QR ใหม่สร้างจาก `qrencode`-เทียบเท่า: 
 5. 30 ธ.ค. 18:30 (+07) มีงานตั้งเวลา `kweb-web-chat-check-after-cookie-box` ตรวจแชตจากเว็บหลังมีกล่องคุกกี้ · ผ่านแล้วค่อยลบกิ่ง `claude/rollback-ad-click` ทั้งสองรีโป
 6. Eyelash Perm & Tint £45 ใส่กลับเมื่อ Treatwell เปิดขาย
 
+**บริบทที่ต้องรู้ (Standby ตามคำสั่ง KWS เพราะเปลี่ยนบัญชี 24 ธ.ค. 2026)**
+- ที่ทำงาน: TTD = `~/dev/solutions-taitamd-shop-website` · SST = `~/dev/solution-sst-website` (ห้ามแตะ checkout หลักของ SST ใช้ worktree · repo สาธารณะ ห้ามใส่บันทึกภายใน ชื่อหมอนวด หรือเบอร์ส่วนตัว) · เปิดกิ่งใหม่จาก `origin/main` เสมอ
+- ขึ้นเว็บ: รีวิวอิสระผ่าน + CI ผ่าน (`visual-gate` ของ TTD ราว 6 นาที · `site-check` ของ SST ราว 1.5 นาที) → `gh pr merge N --merge --match-head-commit <sha>` → ตรวจ `build.json` ทุกหน้า และกล่องคุกกี้บนเว็บจริง · วันที่มีผลใน privacy = วันลอนดอนที่ขึ้นจริง
+- แม่แบบเว็บ: แก้ `new-shop.mjs` ไม่ให้เขียนทับ `hours.json` และ `services.json` เมื่อรันซ้ำด้วย (Q-KADS-016 ข้อ 8)
+- Q-GTM-008: `machines/komphet-air/queue/KWEB/Q-GTM-008-visitor-counts-without-consent.md` · ก่อนกด Accept ห้ามเก็บรหัสคลิก รหัสผู้ชมหรือเครื่อง ลำดับการกดรายคน IP หรือ user agent คู่กับยอดนับ ห้ามใช้ Google Analytics/Ads และห้ามส่งยอดให้ KADS ทำโฆษณา
+- ความต่างจาก Treatwell ที่คงไว้มี 2 ข้อ: Eyebrow Waxing & Tint £18 มีบนเว็บแต่ไม่พบใน Treatwell · Eyelash Perm & Tint £45 อยู่ข้อ 6
+- รีวิว Google บนหน้าแรก SST (`content/home.md`): 5.0 จาก 16 รีวิว ณ 23 ธ.ค. 2026 · อัปเดตด้วยมือ คัดคำจริงเท่านั้น ห้ามใช้รีวิวที่เอ่ยชื่อหมอนวด
+- คุณคมเพชรชี้ขาดแล้ว ไม่ต้องถามซ้ำ: ปุ่ม Accept สีหลัก Reject พื้นเทามีขอบ · สักคิ้วและปากจองและจ่ายได้โดยไม่มีขั้นกั้น · เจ้าของร้าน SST เป็นคนที่จบจาก Wat Pho และร้านมีคนเดียว · ไม่ทำหน้าทีม SST
+- รอคุณคมเพชรอนุญาต: CLAUDE.md กฎข้อ 2 ยังเขียนลิงก์ทดสอบ `?gclid=TEST` ซึ่งสั้นไป ต้องยาว 20 ตัวขึ้นไปและมี `gad_source`
+- งานตั้งเวลา 30 ธ.ค. อยู่ในแอปของบัญชีเดิม ห้องใหม่ต้องเช็กว่ายังอยู่ ถ้าไม่อยู่ให้ตั้งใหม่
+
 ## ล่าสุด 2026-12-24 · เมนูตรง Treatwell ทุกหมวด + GA4 มีคุกกี้หลัง Accept (Q-KWS-212 · Q-KWEB-025 · KWEB@air)
 
 - เจ้าของสั่งคืนหมวดฉีด: /services/ มี Cosmetic Injectables พร้อมราคา เวลา และปุ่ม Book ⛔ ห้ามซ่อนกลับ · HIFU · SPMU · ลบรอยสัก เป็นปุ่ม Book ทั้งหมด · `MEDICAL_NOTICE` คงไว้
