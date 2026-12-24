@@ -63,8 +63,18 @@ function setTagsDisabled(off: boolean) {
   w[`ga-disable-${ADS_ID}`] = off;
 }
 
-/** Accept: consent update first, then (once per page) gtag.js with both tags. */
+/** Accept. If anything in it throws, consent goes back to denied: it never stays granted by a half-done start. */
 function loadTags() {
+  try {
+    startTags();
+  } catch (e) {
+    stopTags(true);
+    throw e;
+  }
+}
+
+/** Consent update first, then (once per page) gtag.js with both tags. */
+function startTags() {
   grantConsent();
   if (loaded) setTagsDisabled(false);
   accepted = true;
@@ -245,24 +255,31 @@ export default function Analytics() {
     // Read the landing address now, before any in-site page change drops its query: an Accept
     // given on a later page still passes it to the Ads tag (AdSource reads it too).
     landingUrl();
-    dropWideCookies();
-    dropOldChoices();
-    const c = readChoice();
-    setCurrent(c);
-    if (c === "granted") loadTags();
-    else {
-      clearGoogleStorage();
-      if (c === null) setOpen(true);
-    }
-    document.addEventListener("click", onLeadClick);
-    document.addEventListener("auxclick", onLeadClick);
-    return () => {
+    // It leaves the page only if it crashed (components/BannerBoundary.tsx): without a banner an Accept
+    // cannot be taken back, so the tags stop. What the Accept keeps stays for the next page.
+    const leave = () => {
       document.removeEventListener("click", onLeadClick);
       document.removeEventListener("auxclick", onLeadClick);
-      // It leaves the page only if it crashed (components/BannerBoundary.tsx): without a banner an Accept
-      // cannot be taken back, so the tags stop. What the Accept keeps stays for the next page.
       stopTags(true);
     };
+    try {
+      dropWideCookies();
+      dropOldChoices();
+      const c = readChoice();
+      setCurrent(c);
+      if (c === "granted") loadTags();
+      else {
+        clearGoogleStorage();
+        if (c === null) setOpen(true);
+      }
+      document.addEventListener("click", onLeadClick);
+      document.addEventListener("auxclick", onLeadClick);
+    } catch (e) {
+      // React has no clean-up to call for an effect that did not finish.
+      leave();
+      throw e;
+    }
+    return leave;
   }, []);
 
   // "Cookie settings" (footer, /privacy, /cookies) reopens the banner in place and moves focus to it.

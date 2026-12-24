@@ -38,6 +38,7 @@ import StickyBookBar from "@/components/StickyBookBar";
 import StructuredData from "@/components/StructuredData";
 import Analytics from "@/components/Analytics";
 import AdSource from "@/components/AdSource";
+import RevealStart from "@/components/RevealStart";
 import BannerBoundary from "@/components/BannerBoundary";
 import { KEEP_PAGE } from "@/lib/keep-page";
 import "@/lib/content-assets";
@@ -110,7 +111,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <head>
-        {/* First: keeps the page when one of its script files does not load. */}
+        {/* Keeps the page when one of its script files does not load. */}
         <script dangerouslySetInnerHTML={{ __html: KEEP_PAGE }} />
       </head>
       <body className="bg-wrap min-h-screen">
@@ -126,6 +127,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <StickyBookBar />
         {/* [web-AD] on visits from a Google ad: module memory only, so it runs whatever the cookie choice. */}
         <AdSource />
+        <RevealStart />
       </body>
     </html>
   );
