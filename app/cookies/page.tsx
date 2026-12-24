@@ -121,8 +121,8 @@ export default function CookiesPage() {
                   Key and lifetime read from lib/consent.ts, so this row cannot drift from the
                   code. The entry stays in local storage until replaced or cleared, but a choice
                   older than the limit is ignored and the banner asks again, so the limit is the
-                  honest lifetime. The older key, ttd-consent, is deleted on the next visit; older
-                  versioned keys too, except a Reject within its days (next row).
+                  honest lifetime. Older keys are deleted on the next visit, except a Reject within
+                  its days (next two rows).
                 */}
                 <tr className="border-b border-ink/10">
                   <td className="py-2 pr-4"><code>{CONSENT_STORAGE_KEY}</code></td>
@@ -151,8 +151,27 @@ export default function CookiesPage() {
                       cookie, and never sent to us or anyone else.
                     </td>
                     <td className="py-2">
-                      {CONSENT_MAX_AGE_DAYS} days after you made that choice. Deleted at once when you
+                      {CONSENT_MAX_AGE_DAYS} days after you made that choice; then we no longer use it
+                      and delete it the next time you open this website. Deleted at once when you
                       answer the new notice or turn visitor counts on
+                    </td>
+                  </tr>
+                )}
+                {/* No date in it, so an end date for all: lib/consent.ts UNDATED_UNTIL. Remove this row after it. */}
+                {COUNTS_ON && (
+                  <tr className="border-b border-ink/10">
+                    <td className="py-2 pr-4"><code>ttd-consent</code></td>
+                    <td className="py-2 pr-4">
+                      Only if you chose Reject on our cookie notice before 26 November 2026
+                    </td>
+                    <td className="py-2 pr-4">
+                      The same as the row above, but without the time: that notice did not store it.
+                      Stored in local storage, not a cookie, and never sent to us or anyone else.
+                    </td>
+                    <td className="py-2">
+                      Until 26 May 2027; then we no longer use it and delete it the next time you open
+                      this website. Deleted at once when you answer the new notice or turn visitor
+                      counts on
                     </td>
                   </tr>
                 )}

@@ -342,8 +342,10 @@ export default function PrivacyPage() {
             <p className="mt-2 text-mist">
               If you chose Reject under an earlier version of our cookie notice, we ask you again, but we
               count nothing until you press Accept or turn visitor counts on yourself. For that, your
-              earlier choice stays in your browser&rsquo;s local storage until you answer, for up to{" "}
-              {COUNTS_OFF_DAYS} days after you made it.
+              earlier choice stays in your browser&rsquo;s local storage until you answer. We use it for up
+              to {COUNTS_OFF_DAYS} days after you made it, or until 26 May 2027 if our notice did not yet
+              store when you chose (before 26 November 2026), and then delete it the next time you open
+              this website.
             </p>
             <CountsSwitch
               className="mt-4 rounded-2xl border border-ink/10 p-5 text-sm text-ink"

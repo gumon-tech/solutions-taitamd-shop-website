@@ -24,6 +24,12 @@ export type Choice = "granted" | "denied";
  * still within its days: visitor counts honour it until there is a new answer (earlierReject).
  */
 const KEY_PREFIX = "ttd-consent";
+/**
+ * The undated key's Reject counts until 26 May 2027: 182 days after 25 November 2026, the last day that banner
+ * was shown, so no such Reject can be younger. /cookies and /privacy state the date. After it, this and
+ * undatedReject can go.
+ */
+const UNDATED_UNTIL = Date.UTC(2027, 4, 26);
 export const CONSENT_VERSION = SITE.googleAds.consentVersion;
 export const CONSENT_STORAGE_KEY = `${KEY_PREFIX}:${CONSENT_VERSION}`;
 /** How long a choice is honoured; after this the banner asks again. /cookies states it. */
@@ -106,13 +112,25 @@ export function otherVersionChoice(now: number = Date.now()): Choice | null {
  * notice asks again, but nothing is counted (lib/counts.ts) until there is a new answer.
  */
 export function earlierReject(now: number = Date.now()): boolean {
-  return otherKeys().some((k) => readStored(now, k)?.choice === "denied");
+  return otherKeys().some((k) => isReject(k, now));
+}
+
+function isReject(key: string, now: number = Date.now()): boolean {
+  return key === KEY_PREFIX ? undatedReject(now) : readStored(now, key)?.choice === "denied";
+}
+
+function undatedReject(now: number): boolean {
+  try {
+    return now < UNDATED_UNTIL && window.localStorage.getItem(KEY_PREFIX) === "denied";
+  } catch {
+    return false;
+  }
 }
 
 /** The visitor turned counts back on without answering the notice: that Reject is over. */
 export function dropEarlierReject(): void {
   otherKeys()
-    .filter((k) => readStored(Date.now(), k)?.choice === "denied")
+    .filter((k) => isReject(k))
     .forEach((k) => window.localStorage.removeItem(k));
 }
 
@@ -175,7 +193,7 @@ export function writeChoice(choice: Choice): boolean {
  */
 export function dropOldChoices(keepReject = false): void {
   for (const k of otherKeys()) {
-    if (!keepReject || readStored(Date.now(), k)?.choice !== "denied") window.localStorage.removeItem(k);
+    if (!keepReject || !isReject(k)) window.localStorage.removeItem(k);
   }
 }
 

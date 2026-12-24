@@ -1,0 +1,28 @@
+# Visitor counts in a real browser on every push to main (scripts/test-counts.mjs). Pull requests get the same test in
+# visual-gate.yml. A workflow of its own, so the deploy (nextjs.yml) neither waits for it nor depends on it: a red run
+# here means look at once, not that the deploy stopped. Nothing here can write.
+name: Visitor counts
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: visitor-counts-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - run: npm ci
+      - name: Build
+        run: npx --no-install next build
+      - name: Visitor counts send only what the site says
+        run: node scripts/test-counts.mjs

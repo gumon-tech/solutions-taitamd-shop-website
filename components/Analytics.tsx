@@ -253,7 +253,7 @@ export default function Analytics() {
     landingUrl();
     dropWideCookies();
     // Keeps a Reject given to older words: visitor counts still honour it (lib/counts.ts).
-    dropOldChoices(true);
+    dropOldChoices(COUNTS_ON);
     const c = readChoice();
     setCurrent(c);
     if (c === "granted") loadTags();
