@@ -23,6 +23,7 @@
 
 import { CLICK_STORAGE_KEY, clickExpired, forgetClick, peekClick, recallClick, rememberClick, type AdClick } from "@/lib/clickstore";
 import { CONSENT_CHANGE_EVENT, CONSENT_STORAGE_KEY, otherVersionChoice, readChoice, readChoiceTime } from "@/lib/consent";
+import { bannerRuns } from "@/lib/consent-open";
 import { CLICK_ID, CLICK_ID_KINDS, landingUrl } from "@/lib/landing";
 import { CLICK_CODE_ALPHABET, adTagApplies, chatLinkWithTag, readChatLinkTag } from "@/lib/whatsapp";
 
@@ -62,9 +63,12 @@ export async function deriveCode(site: string, kind: string, id: string): Promis
   return code;
 }
 
-/** Consent holds while the stored choice is Accept: the same test Analytics.tsx uses to load the tag. Read fresh. */
+/**
+ * Consent holds while the stored choice is Accept: the same test Analytics.tsx uses to load the tag. Read fresh.
+ * Not while no banner runs (it crashed): then the Accept could not be taken back.
+ */
 function consented(): boolean {
-  return readChoice() === "granted";
+  return bannerRuns() && readChoice() === "granted";
 }
 
 let cfg: ClickRefConfig | null = null;
@@ -143,7 +147,9 @@ function update(): void {
   if (!cfg) return;
   const held = consented();
   // Not if another version's Accept stands: this tab is out of date, and the click is that tab's.
-  if (!held && (readChoice() !== null || otherVersionChoice() !== "granted")) forgetClick();
+  // Nor if this version's Accept stands and only the banner is missing.
+  const choice = readChoice();
+  if (!held && choice !== "granted" && (choice !== null || otherVersionChoice() !== "granted")) forgetClick();
   setClick(held ? resolveClick(cfg) : null);
 }
 

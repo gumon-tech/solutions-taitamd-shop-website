@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { forgetClick, hasStoredClick } from "@/lib/clickstore";
+import { whenBannerRuns } from "@/lib/consent-open";
 import { landedFromAd } from "@/lib/landing";
 import { SITE } from "@/lib/site";
 import { SOURCE_AD, adTagApplies, chatLinkWithTag, readChatLinkTag } from "@/lib/whatsapp";
@@ -79,22 +80,25 @@ export default function AdSource() {
       forgetClick(); // switched off: a click kept while it was on has no use left
       return;
     }
-    // A later visit without an ad address: only a stored click can give it a code. Its links are not
-    // changed to [web-AD] here.
-    if (!adVisit && !hasStoredClick()) return;
-    // On an ad visit, after the [web-AD] rewrite above, so the code is added to it.
-    import("@/lib/clickref")
-      .then((m) =>
-        m.startClickRef({
-          endpoint: clickRef.endpoint,
-          site: clickRef.site,
-          cv: consentVersion,
-          adTag: SOURCE_AD,
-          keepDays: clickRef.keepDays,
-          adVisit,
-        }),
-      )
-      .catch(() => {});
+    // Only where a banner runs: without one an Accept could not be taken back (lib/consent-open.ts).
+    return whenBannerRuns(() => {
+      // A later visit without an ad address: only a stored click can give it a code. Its links are not
+      // changed to [web-AD] here.
+      if (!adVisit && !hasStoredClick()) return;
+      // On an ad visit, after the [web-AD] rewrite above, so the code is added to it.
+      import("@/lib/clickref")
+        .then((m) =>
+          m.startClickRef({
+            endpoint: clickRef.endpoint,
+            site: clickRef.site,
+            cv: consentVersion,
+            adTag: SOURCE_AD,
+            keepDays: clickRef.keepDays,
+            adVisit,
+          }),
+        )
+        .catch(() => {});
+    });
   }, [pathname]);
 
   return null;

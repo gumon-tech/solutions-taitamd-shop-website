@@ -259,6 +259,9 @@ export default function Analytics() {
     return () => {
       document.removeEventListener("click", onLeadClick);
       document.removeEventListener("auxclick", onLeadClick);
+      // It leaves the page only if it crashed (components/BannerBoundary.tsx): without a banner an Accept
+      // cannot be taken back, so the tags stop. What the Accept keeps stays for the next page.
+      stopTags(true);
     };
   }, []);
 
