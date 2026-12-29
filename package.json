@@ -11,7 +11,8 @@
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "check:assets": "node scripts/check-orphan-assets.mjs",
-    "test:shop-agent": "node scripts/test-shop-agent-diff.mjs",
+    "check:prices": "node scripts/check-prices.mjs",
+    "test:shop-agent": "node scripts/test-shop-agent-diff.mjs && npm run check:prices",
     "build:json": "node scripts/write-build-json.mjs"
   },
   "dependencies": {

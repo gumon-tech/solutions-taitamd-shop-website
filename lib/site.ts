@@ -1,5 +1,8 @@
 import { HOURS } from "./hours";
 
+/** The Signature's price in pounds, typed here and nowhere else. It is not on the menu in data/services.json, so it does not follow Treatwell. */
+const SIGNATURE_GBP = 69;
+
 export const SITE = {
   baseUrl: "https://taitam-d.com",
   name: "Taitam-D Beauty & Spa",
@@ -145,7 +148,8 @@ export const SITE = {
   // page as the medium-hair Hair Spa tier — a bare "£69" here would sit next to an
   // unrelated £69 with nothing saying which treatment it belongs to.
   // Never render this as "from £69".
-  signaturePrice: "Taitam-D Signature — £69 / 60 minutes",
+  signaturePrice: `Taitam-D Signature — £${SIGNATURE_GBP} / 60 minutes`,
+  signatureGbp: SIGNATURE_GBP,
 
   // Salon standards notice (Q-OFFICE-002, owner-approved 2026-08-18). Verbatim — do not
   // reword, and never add sexual-service keywords anywhere on the site, even as a denial:
@@ -156,7 +160,7 @@ export const SITE = {
   // Prefilled WhatsApp messages (lead capture)
   whatsappTemplates: {
     signature:
-      "Hi Taitam-D, I’d like to book the Taitam-D Signature (£69 / 60 minutes). Please share availability.",
+      `Hi Taitam-D, I’d like to book the Taitam-D Signature (£${SIGNATURE_GBP} / 60 minutes). Please share availability.`,
     giftCard:
       "Hi Taitam-D, I’d like to order a Gift Card.\n\nRecipient name: ___\nAmount: ___\nMessage on card: ___\nPreferred date: ___\n\nThank you!",
     academyGeneral:

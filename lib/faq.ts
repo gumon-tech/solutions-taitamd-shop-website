@@ -1,5 +1,6 @@
 import data from "@/data/faq.json";
 import { HOURS } from "./hours";
+import { CATALOG_DATA } from "./services";
 import { SITE } from "./site";
 import { checkKeys, checkList, checkObject, checkText, checkUnique, failAt } from "./content-check";
 
@@ -10,7 +11,10 @@ import { checkKeys, checkList, checkObject, checkText, checkUnique, failAt } fro
 // stops `next build`.
 //
 // An answer may contain these tokens, replaced here so a fact stated in many answers is
-// edited once: {{hours}} (from data/hours.json), {{walk_minutes}} and {{address}} (lib/site.ts).
+// edited once: {{hours}} (from data/hours.json), {{walk_minutes}}, {{address}} and {{signature_price}} (lib/site.ts),
+// {{price:Treatment name|minutes}} (that treatment's price) and {{from:category|minutes}} (the category's lowest price for
+// that length), both from data/services.json. A price typed in an answer throws: the shop system follows Treatwell and
+// changes the prices in data/services.json by itself, and a typed one would stay behind.
 //
 // An entry in `shop` or `pages` may carry `status`: "live" (the same as leaving it out) or
 // "hidden". A hidden entry is still checked, keeps its id and its place, and is left out of the
@@ -23,12 +27,24 @@ const TOKENS: Record<string, string> = {
   hours: HOURS.words,
   walk_minutes: String(SITE.walkMinutes),
   address: SITE.address,
+  signature_price: `£${SITE.signatureGbp}`,
 };
 
 export type FaqItem = { id: string; q: string; a: string[] };
 
+/** One price of the menu: `a|60` names exactly one variant, or the build stops. */
+function menuPrice(where: string, kind: string, key: string): string {
+  const [name, minutes] = key.split("|");
+  const services = kind === "from" ? (CATALOG_DATA.find((c) => c.slug === name)?.services ?? []) : CATALOG_DATA.flatMap((c) => c.services).filter((s) => s.name === name);
+  const prices = services.flatMap((s) => s.variants).filter((v) => String(v.minutes) === minutes).map((v) => v.price.gbp);
+  if (!prices.length || (kind === "price" && prices.length > 1)) failAt(FILE, where, `{{${kind}:${key}}} must name ${kind === "price" ? "one price" : "prices"} in data/services.json, it names ${prices.length}`);
+  const gbp = Math.min(...prices);
+  return `£${Number.isInteger(gbp) ? gbp : gbp.toFixed(2)}`;
+}
+
 function expand(where: string, s: string) {
-  return s.replace(/\{\{([a-z_]*)\}\}/g, (_, name: string) => {
+  if (/£\s?\d/.test(s)) failAt(FILE, where, "a typed price (use {{price:Treatment name|minutes}}, see data/FAQ.md)");
+  return s.replace(/\{\{(price|from):([^{}]+)\}\}/g, (_, kind: string, key: string) => menuPrice(where, kind, key)).replace(/\{\{([a-z_]*)\}\}/g, (_, name: string) => {
     if (!(name in TOKENS)) failAt(FILE, where, `unknown token {{${name}}} (allowed: ${Object.keys(TOKENS).map((t) => `{{${t}}}`).join(", ")})`);
     return TOKENS[name];
   });

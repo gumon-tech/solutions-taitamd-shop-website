@@ -39,12 +39,14 @@
 
 ## ที่ยังอยู่ในโค้ด (`lib/catalog.ts`)
 
-`MEDICAL_NOTICE` · `CATALOG_MEDICAL` (injectables · HIFU · SPMU · tattoo removal) · `PRODUCTS` · `SITE.signaturePrice`
+`MEDICAL_NOTICE` · `CATALOG_MEDICAL` (injectables · HIFU · SPMU · tattoo removal) · `PRODUCTS` · `SITE.signatureGbp` · ราคาในไฟล์นั้นไม่ตาม Treatwell เอง ต้องแก้ด้วยมือ
 เจ้าของสั่ง 24 ธ.ค. 2026 (Q-KWS-212): หมวดความงามเชิงหัตถการมีราคาและปุ่มจองตรงกับ Treatwell ห้ามซ่อนกลับ รวม Anti-Wrinkle Injections £120 และ Vitamin B & C £60 ใช้ชื่อบริการตาม Treatwell เท่านั้น ไม่ใส่ชื่อยา ยี่ห้อ หรือคำอ้างผล
 
 ## การเปลี่ยนจากระบบร้าน (shop system)
 
 สาขา `shop-agent/services-<id>` · ไฟล์ `data/services.json` · workflow `.github/workflows/auto-merge-shop-agent.yml` merge เองเมื่อด่านผ่าน แล้วสั่ง deploy
+
+ระบบอ่านเมนู Treatwell ทุกชั่วโมง และแก้ `gbp` `wasGbp` ในไฟล์นี้เองเมื่อราคาไม่ตรง ไม่ต้องมีคนอนุมัติ · ราคาที่ต้องพูดซ้ำในคำตอบ FAQ ใช้ token (`data/FAQ.md`) · พิมพ์ราคาซ้ำที่อื่น ⇒ `scripts/check-prices.mjs` ล้ม
 
 ระบบทำได้ / ห้าม
 - ภายในหมวดที่มีอยู่: **เพิ่มบริการ · เปลี่ยนชื่อ · แก้ `desc` · แก้ตัวเลือก** (`option` `minutes` `price` `treatwell_sku`) · **ลบบริการ** (เลิกให้บริการ)

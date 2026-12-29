@@ -33,7 +33,7 @@ const OWNER_COPY = {
   consult:
     "Before your treatment begins, our experienced therapist will consult with you, observe your needs and select the most suitable techniques for your body.",
   modalities: "Traditional Thai • Stretching • Deep Tissue • Swedish • Sports • Aromatherapy • Thai Yoga",
-  price: "£69 / 60 Minutes",
+  price: `£${SITE.signatureGbp} / 60 Minutes`,
   closer: "One body. One session. One treatment designed around you.",
   poweredBy: "Powered by Taitam-D Academy London",
 };
@@ -102,7 +102,7 @@ const FOR_YOU = [
 // The questions and answers live in data/faq.json (pages.signature); see data/FAQ.md.
 const FAQ = pageFaq("signature");
 
-const TITLE = "Taitam-D Signature Thai Massage — £69 / 60 minutes";
+const TITLE = `Taitam-D Signature Thai Massage — £${SITE.signatureGbp} / 60 minutes`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -198,14 +198,12 @@ export default function SignaturePage() {
                 <ArrowUpRight className="h-4 w-4 text-[#d7b874]" />
               </a>
               {/*
-                The price here repeats SITE.whatsappTemplates.signature word for
-                word. Change one and the other has to change in the same commit,
-                or a visitor asking a question quotes a price the booking message
-                no longer offers.
+                The price here is SITE.signatureGbp, the same one the booking
+                message (SITE.whatsappTemplates.signature) quotes.
               */}
               <a
                 href={buildWhatsAppLink(
-                  "Hi Taitam-D, I have a question about the Taitam-D Signature (£69 / 60 minutes) before I book.",
+                  `Hi Taitam-D, I have a question about the Taitam-D Signature (£${SITE.signatureGbp} / 60 minutes) before I book.`,
                   SOURCE_SIGNATURE_QUESTION,
                 )}
                 target="_blank"
@@ -513,7 +511,7 @@ export default function SignaturePage() {
         <section className="ui-section">
           <div className="rounded-[32px] border border-[#d6c198] bg-[#f5efe3] p-7 text-[#183b2d] md:p-12">
             <h2 className="max-w-2xl text-3xl font-semibold leading-tight tracking-[-0.03em] md:text-5xl">
-              One hour, built around you. <span className="text-[#a37d37]">£69.</span>
+              One hour, built around you. <span className="text-[#a37d37]">{`£${SITE.signatureGbp}.`}</span>
             </h2>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#5b6d62] md:text-base">
               Message us on WhatsApp and we will find you a time. {SITE.address}. Open {SITE.hours}.

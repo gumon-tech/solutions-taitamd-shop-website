@@ -35,6 +35,10 @@ jobs:
         working-directory: pr
         run: python3 scripts/no-room-in-runtime --self-test && python3 scripts/no-room-in-runtime
 
+      - name: No menu price typed outside data/services.json
+        working-directory: pr
+        run: node scripts/check-prices.mjs
+
       - name: Checkout the base branch
         uses: actions/checkout@v7
         with:

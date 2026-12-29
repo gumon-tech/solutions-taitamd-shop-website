@@ -146,7 +146,7 @@ export default function Hero({ promotions }: { promotions: { windows: PromotionW
                     href="/signature"
                     className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#6d5223] underline decoration-[#cdb887] underline-offset-4 transition hover:decoration-[#6d5223]"
                   >
-                    Taitam-D Signature — £69 / 60 min
+                    {`Taitam-D Signature — £${SITE.signatureGbp} / 60 min`}
                     <ArrowUpRight className="h-4 w-4" />
                   </Link>
 

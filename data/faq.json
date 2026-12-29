@@ -13,7 +13,7 @@
     {
       "id": "how-much-is-an-hour",
       "q": "How much is an hour of massage?",
-      "a": "Deep tissue, Thai Combination and Aromatherapy are £69 for 60 minutes. Swedish is £59 and Hot Stone is £74. Thirty-minute treatments start at £35."
+      "a": "For 60 minutes, Deep Tissue is {{price:Deep Tissue Massage|60}}, Thai Combination is {{price:Thai Combination Massage|60}}, Aromatherapy is {{price:Aromatherapy Massage|60}}, Swedish is {{price:Swedish Massage|60}} and Hot Stone is {{price:Hot Stone Massage|60}}. Thirty-minute treatments start at {{from:massage|30}}."
     },
     {
       "id": "which-treatments-do-most-people",
@@ -71,7 +71,7 @@
       {
         "id": "how-much-is-a-manicure",
         "q": "How much is a manicure or pedicure?",
-        "a": "A classic manicure with polish is £20 and with gel it is £30. A classic pedicure with polish is £30 and with gel it is £40. Spa versions and manicure-and-pedicure bookings are priced on this page."
+        "a": "A classic manicure with polish is {{price:Classic Manicure with Polish|25}} and with gel it is {{price:Classic Manicure with Gel (UV)|30}}. A classic pedicure with polish is {{price:Classic Pedicure with Polish|30}} and with gel it is {{price:Classic Pedicure with Gel (UV)|30}}. Spa versions and manicure-and-pedicure bookings are priced on this page."
       },
       {
         "id": "how-long-does-gel-last",
@@ -81,7 +81,7 @@
       {
         "id": "do-you-remove-gel-or",
         "q": "Do you remove gel or extensions from somewhere else?",
-        "a": "Yes. Gel removal is £10 and extension removal is £20, and both can be booked with a new set in the same appointment at a lower combined price."
+        "a": "Yes. Gel removal is {{price:Gel (Shellac) Removal|15}} and extension removal is {{price:Extension Removal|15}}, and both can be booked with a new set in the same appointment at a lower combined price."
       },
       {
         "id": "can-i-walk-in-without",
@@ -108,7 +108,7 @@
       {
         "id": "how-much-is-a-facial",
         "q": "How much is a facial?",
-        "a": "Our Luxury Facial is £69 for 55 minutes. The Non-Surgical Face Lift Facial is £89, the Eberlin packages are £89, £99 and £120, and the 90-minute Anti-Ageing Facial is £120. Every option and price is listed on this page."
+        "a": "Our Luxury Facial is {{price:Luxury Facial|55}} for 55 minutes. The Non-Surgical Face Lift Facial is {{price:Non-Surgical Face Lift Facial|60}}, the Eberlin packages are {{price:Eberlin Facial — Equilibrium Package|60}} (Equilibrium), {{price:Eberlin Facial — Infinity Package|60}} (Infinity), {{price:Eberlin Facial — White Package|60}} (White) and {{price:Eberlin Facial — Gold Package|90}} (Gold), and the 90-minute Anti-Ageing Facial is {{price:Anti-Ageing Facial|90}}. Every option and price is listed on this page."
       },
       {
         "id": "how-long-does-a-facial",
@@ -145,7 +145,7 @@
       {
         "id": "how-much-is-a-hollywood",
         "q": "How much is a Hollywood or Brazilian wax?",
-        "a": "A Hollywood is £40 for 40 minutes and a Brazilian is £35 for 30 minutes. Booked with a full leg wax, the Hollywood is £70 and the Brazilian is £65. Every area and price is listed on this page."
+        "a": "A Hollywood is {{price:Ladies' Waxing — Hollywood|40}} for 40 minutes and a Brazilian is {{price:Ladies' Waxing — Brazilian|30}} for 30 minutes. Booked with a full leg wax, the Hollywood is {{price:Ladies' Waxing — Hollywood & Full Leg|60}} and the Brazilian is {{price:Ladies' Waxing — Brazilian & Full Leg|60}}. Every area and price is listed on this page."
       },
       {
         "id": "how-long-should-the-hair",
@@ -182,7 +182,7 @@
       {
         "id": "how-much-are-lash-extensions",
         "q": "How much are lash extensions?",
-        "a": "A classic set is £70, hybrid is £80 and Russian volume is £85, each about an hour. Infills are £35, £45 and £55, and removal is £15."
+        "a": "A classic set is {{price:Eyelash Extensions — Classic|60}}, hybrid is {{price:Eyelash Extensions — Hybrid|60}} and Russian volume is {{price:Eyelash Extensions — Russian Volume|60}}, each about an hour. Infills are {{price:Eyelash Extensions — Classic Infill|30}} for classic, {{price:Eyelash Extensions — Hybrid Infill|45}} for hybrid and {{price:Eyelash Extensions — Russian Volume Infill|45}} for Russian volume, and removal is {{price:Eyelash Extensions — Removal|20}}."
       },
       {
         "id": "how-often-do-they-need",
@@ -219,7 +219,7 @@
       {
         "id": "how-much-is-an-hour",
         "q": "How much is an hour of deep tissue massage?",
-        "a": "A 60-minute deep tissue massage is £69. Thai Combination and Aromatherapy are also £69, Swedish is £59 and Hot Stone is £74. Every length and price is listed on this page."
+        "a": "A 60-minute deep tissue massage is {{price:Deep Tissue Massage|60}}. Thai Combination is {{price:Thai Combination Massage|60}}, Aromatherapy is {{price:Aromatherapy Massage|60}}, Swedish is {{price:Swedish Massage|60}} and Hot Stone is {{price:Hot Stone Massage|60}}. Every length and price is listed on this page."
       },
       {
         "id": "which-massage-do-most-people",
@@ -251,7 +251,7 @@
       {
         "id": "how-much-is-it-and",
         "q": "How much is it and how long does it take?",
-        "a": "The Taitam-D Signature is £69 for 60 minutes. That is the full price for the treatment, not a starting rate."
+        "a": "The Taitam-D Signature is {{signature_price}} for 60 minutes. That is the full price for the treatment, not a starting rate."
       },
       {
         "id": "do-i-need-to-undress",

@@ -34,6 +34,12 @@
 | `{{hours}}` | `10:30am to 9:00pm` | `data/hours.json` |
 | `{{walk_minutes}}` | `5` | `SITE.walkMinutes` ใน `lib/site.ts` |
 | `{{address}}` | `72-74 Caledonian Road, King's Cross, London, N1 9DN` | `SITE.address` |
+| `{{price:Deep Tissue Massage\|60}}` | ราคาของบริการชื่อนั้น ความยาวเท่านั้นนาที (ต้องตรงแถวเดียว) | `data/services.json` |
+| `{{from:massage\|30}}` | ราคาต่ำสุดในหมวดนั้น ความยาวเท่านั้นนาที | `data/services.json` |
+| `{{signature_price}}` | `£69` | `SITE.signatureGbp` ใน `lib/site.ts` (ไม่อยู่ในเมนู จึงไม่ตาม Treatwell) |
+
+ในไฟล์เขียน `|` ตรง ๆ (ในตารางนี้มี `\` เพราะ markdown) · **พิมพ์ราคาเป็นตัวเลขในคำตอบ ⇒ build ล้ม** เพราะระบบร้านแก้ราคาใน `data/services.json`
+ตาม Treatwell เองทุกชั่วโมง ราคาที่พิมพ์ไว้จะค้างของเก่า
 
 เขียนเวลาเปิดร้านเป็นตัวเลขตรง ๆ ในคำตอบไม่ได้ผล ⇒ ใช้ `{{hours}}` เสมอ จะได้ตามไฟล์ `hours.json`
 
@@ -48,7 +54,7 @@
 - **ห้ามลบหรือย้ายลำดับ** (เลิกแสดงให้ตั้ง `status: "hidden"` · ลบจริงต้องผ่านคน) · ห้ามเพิ่มหรือลบ key ของ `pages` (หน้าเป็นโค้ด)
 - **ห้ามแตะ `massage_expectation`** (ย่อหน้าแรกคือ standards notice ถ้อยคำที่เจ้าของอนุมัติ)
 - token ใช้ได้เฉพาะ `{{hours}}` `{{walk_minutes}}` `{{address}}` · วงเล็บปีกกาอื่นไม่ได้
-- ข้อควรรู้: คำตอบเดิมบางข้อมีราคา (`£69`) · ระบบร้านแก้ข้อนั้นไม่ได้ถ้ายังมีราคาอยู่ (ต้องผ่านคน)
+- token ราคา (`{{price:...}}` `{{from:...}}` `{{signature_price}}`) คนใส่เท่านั้น · ระบบร้านแก้คำตอบที่มี token ราคาไม่ได้ (ต้องผ่านคน เหมือนตอนที่ยังพิมพ์ราคา)
 
 ด่านทั้งหมดเหมือนโปรโมชัน (ดู `data/PROMOTIONS.md` หัวข้อ "การเปลี่ยนจากระบบร้าน"): PR แก้ไฟล์นี้ไฟล์เดียว ·
 `npm run test:shop-agent` · `check-orphan-assets` · `next build` (ตัวตรวจของไฟล์นี้ใน `lib/`) · lint · `check:css` ·
