@@ -1981,6 +1981,501 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "injectables",
+      "title": "Cosmetic Injectables & Treatments",
+      "blurb": "Lip, cheek, nose and jawline treatments, PRP and vitamins. Consultation first.",
+      "services": [
+        {
+          "name": "Lip Enhancement",
+          "treatwell_name": "Lip enhancement",
+          "variants": [
+            {
+              "minutes": 30,
+              "price": {
+                "gbp": 129
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "Lumi Eye Lifting and Wrinkle Correction",
+          "treatwell_name": "Lumi Eye lifting and wrinkles correction",
+          "variants": [
+            {
+              "minutes": 30,
+              "price": {
+                "gbp": 129
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "Cheek and Under-Eye Shape Lifting",
+          "treatwell_name": "Cheek and under eye shape lifting",
+          "variants": [
+            {
+              "minutes": 60,
+              "price": {
+                "gbp": 299
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "Nose Enhancement",
+          "treatwell_name": "Nose enhancement",
+          "variants": [
+            {
+              "minutes": 30,
+              "price": {
+                "gbp": 129
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "Smile Line Lifting",
+          "treatwell_name": "Smile line lifting",
+          "variants": [
+            {
+              "minutes": 60,
+              "price": {
+                "gbp": 299
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "Chin and Jawline Strengthening",
+          "treatwell_name": "Chin and jaw line strengthening",
+          "variants": [
+            {
+              "minutes": 30,
+              "price": {
+                "gbp": 129
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "PRP — Vampire Facial",
+          "treatwell_name": "PRP - Vampire Facial",
+          "variants": [
+            {
+              "minutes": 60,
+              "price": {
+                "gbp": 280
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "PRP — Hair Growth (Biotin)",
+          "treatwell_name": "PRP - Hair growth Biotin",
+          "variants": [
+            {
+              "minutes": 60,
+              "price": {
+                "gbp": 250
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "PRP — Hand or Neck Collagen Reboot",
+          "treatwell_name": "PRP - Hand or neck collagen reboot",
+          "variants": [
+            {
+              "minutes": 60,
+              "price": {
+                "gbp": 250
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "Vitamin Injections",
+          "variants": [
+            {
+              "minutes": 10,
+              "price": {
+                "gbp": 60
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "IV Drip",
+          "treatwell_name": "IV drip",
+          "variants": [
+            {
+              "minutes": 15,
+              "price": {
+                "gbp": 60
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "Anti-Wrinkle Injections",
+          "variants": [
+            {
+              "minutes": 30,
+              "price": {
+                "gbp": 120
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "Intramuscular Injection (IM)",
+          "treatwell_name": "IM",
+          "variants": [
+            {
+              "option": "Biotin, skin and hair",
+              "minutes": 15,
+              "price": {
+                "gbp": 60
+              },
+              "treatwell_option": "Biotin skin & hair injection",
+              "treatwell_sku": null
+            },
+            {
+              "option": "Glutathione, antioxidant",
+              "minutes": 15,
+              "price": {
+                "gbp": 60
+              },
+              "treatwell_option": "Glutathione Anti oxidant injection",
+              "treatwell_sku": null
+            },
+            {
+              "option": "Vitamin B & C",
+              "minutes": 15,
+              "price": {
+                "gbp": 60
+              },
+              "treatwell_option": "Vitamin B&C injection",
+              "treatwell_sku": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hifu",
+      "title": "HIFU & Skin Treatments",
+      "blurb": "Non-surgical skin tightening and rejuvenation. Consultation first.",
+      "services": [
+        {
+          "name": "HIFU — Full Face",
+          "treatwell_name": "Full Face - HIFU",
+          "variants": [
+            {
+              "minutes": 45,
+              "price": {
+                "gbp": 299,
+                "wasGbp": 349
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "HIFU — Face & Neck",
+          "treatwell_name": "Face & Neck - HIFU",
+          "variants": [
+            {
+              "minutes": 60,
+              "price": {
+                "gbp": 399,
+                "wasGbp": 449
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "HIFU — Abdomen",
+          "treatwell_name": "Abdomen HIFU Body Treatment",
+          "variants": [
+            {
+              "minutes": 30,
+              "price": {
+                "gbp": 249,
+                "wasGbp": 299
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "HIFU — Inner or Outer Thighs",
+          "treatwell_name": "Inner or Outer Thighs HIFU Treatment",
+          "variants": [
+            {
+              "minutes": 30,
+              "price": {
+                "gbp": 249,
+                "wasGbp": 299
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "HIFU — Upper Arms",
+          "treatwell_name": "Upper Arms HIFU Treatment",
+          "variants": [
+            {
+              "minutes": 25,
+              "price": {
+                "gbp": 199,
+                "wasGbp": 249
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "3D Digital Skin Analysis",
+          "variants": [
+            {
+              "minutes": 15,
+              "price": {
+                "gbp": 40,
+                "wasGbp": 75
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "No-Needle Mesotherapy — Skin Reboot",
+          "treatwell_name": "No Needle Mesotherapy - Skin Reboot",
+          "variants": [
+            {
+              "minutes": 90,
+              "price": {
+                "gbp": 120
+              },
+              "treatwell_option": "Mesotherapy - Skin Reboot",
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "No-Needle Mesotherapy — Skin Reboot Package (buy 4, get 1 free)",
+          "treatwell_name": "No Needle Mesotherapy - Skin Reboot",
+          "variants": [
+            {
+              "minutes": 90,
+              "price": {
+                "gbp": 480
+              },
+              "treatwell_option": "Mesotherapy - Skin Reboot Package (buy 4 get 1 free)",
+              "treatwell_sku": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "spmu",
+      "title": "Semi-Permanent Make-up",
+      "blurb": "Microblading and cosmetic tattooing for brows, eyeliner and lips. Consultation and patch test first.",
+      "services": [
+        {
+          "name": "Microblading — Eyebrow",
+          "treatwell_name": "Microblading - Eyebrow",
+          "variants": [
+            {
+              "minutes": 90,
+              "price": {
+                "gbp": 199,
+                "wasGbp": 250
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "Microblading — Eyeliner",
+          "treatwell_name": "Microblading - Eyeliner",
+          "variants": [
+            {
+              "minutes": 90,
+              "price": {
+                "gbp": 199,
+                "wasGbp": 250
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "Microblading — Lip Liner",
+          "treatwell_name": "Microblading - Lipliner",
+          "variants": [
+            {
+              "minutes": 90,
+              "price": {
+                "gbp": 249,
+                "wasGbp": 300
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "Microblading — Full Lip Colour",
+          "treatwell_name": "Microblading - Full Lip Colour",
+          "variants": [
+            {
+              "minutes": 90,
+              "price": {
+                "gbp": 299,
+                "wasGbp": 400
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "Microblading — Eyebrow + Eyeliner",
+          "treatwell_name": "Microblading - Eyebrow + Eyeliner Combination",
+          "variants": [
+            {
+              "minutes": 90,
+              "price": {
+                "gbp": 369,
+                "wasGbp": 500
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "Microblading Top-Up (within 3 months)",
+          "treatwell_name": "Microblading Top Up (within 3 months)",
+          "variants": [
+            {
+              "minutes": 45,
+              "price": {
+                "gbp": 60
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "Semi-Permanent Make-up — Eyebrows",
+          "treatwell_name": "Semi-Permanent Makeup - Eyebrows",
+          "variants": [
+            {
+              "minutes": 90,
+              "price": {
+                "gbp": 199,
+                "wasGbp": 299
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "Semi-Permanent Make-up — Eyeliner",
+          "treatwell_name": "Semi-Permanent Makeup - Eyeliner",
+          "variants": [
+            {
+              "minutes": 90,
+              "price": {
+                "gbp": 199,
+                "wasGbp": 299
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "Semi-Permanent Make-up — Lip Colour",
+          "treatwell_name": "Semi-Permanent Makeup - Lip Colour",
+          "variants": [
+            {
+              "minutes": 90,
+              "price": {
+                "gbp": 199,
+                "wasGbp": 399
+              },
+              "treatwell_sku": null
+            }
+          ]
+        },
+        {
+          "name": "Patch Test",
+          "variants": [
+            {
+              "minutes": 5,
+              "price": {
+                "gbp": 5
+              },
+              "treatwell_sku": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tattoo-removal",
+      "title": "Tattoo Removal",
+      "blurb": "Laser tattoo removal. Consultation and patch test before any session.",
+      "services": [
+        {
+          "name": "Tattoo Removal",
+          "variants": [
+            {
+              "option": "Small",
+              "minutes": 60,
+              "price": {
+                "gbp": 49
+              },
+              "treatwell_option": "Small",
+              "treatwell_sku": null
+            },
+            {
+              "option": "Medium",
+              "minutes": 60,
+              "price": {
+                "gbp": 99
+              },
+              "treatwell_option": "Medium",
+              "treatwell_sku": null
+            },
+            {
+              "option": "Large",
+              "minutes": 60,
+              "price": {
+                "gbp": 199
+              },
+              "treatwell_option": "Large",
+              "treatwell_sku": null
+            }
+          ]
+        }
+      ]
     }
   ],
   "service_categories": [

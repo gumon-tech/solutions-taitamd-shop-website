@@ -22,7 +22,7 @@ function money(where: string, v: unknown): number {
 
 function variant(where: string, raw: unknown): Variant {
   const o = checkObject(FILE, where, raw);
-  checkKeys(FILE, where, o, ["option", "minutes", "price", "treatwell_sku"]);
+  checkKeys(FILE, where, o, ["option", "minutes", "price", "treatwell_sku", "treatwell_option"]);
   const option = checkOptionalText(FILE, `${where}.option`, o.option, 60);
   if (typeof o.minutes !== "number" || !Number.isInteger(o.minutes) || o.minutes < 1 || o.minutes > 600) failAt(FILE, `${where}.minutes`, "must be a whole number of minutes (1 to 600)");
   const p = checkObject(FILE, `${where}.price`, o.price);
@@ -40,7 +40,7 @@ function variant(where: string, raw: unknown): Variant {
 
 function service(where: string, raw: unknown): Service {
   const o = checkObject(FILE, where, raw);
-  checkKeys(FILE, where, o, ["name", "desc", "note", "featured", "variants"]);
+  checkKeys(FILE, where, o, ["name", "treatwell_name", "desc", "note", "featured", "variants"]);
   const name = checkText(FILE, `${where}.name`, o.name, 100);
   const desc = checkOptionalText(FILE, `${name}.desc`, o.desc, 200);
   const note = checkOptionalText(FILE, `${name}.note`, o.note, 200);

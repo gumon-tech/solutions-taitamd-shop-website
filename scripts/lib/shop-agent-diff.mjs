@@ -87,7 +87,7 @@ const HEALTH =
   /\b(detox\w*|toxins?|circulation|pain\w*|ache\w*|headache\w*|stress\w*|swell\w*|immun\w*|inflammation|cure\w*|heal\w*|relie\w*|tension|sleep\w*|therap\w*|recover\w*|muscle\w*|well-?being|anxiety|depression|insomnia|arthritis|sciatica|migraines?|fatigue|injur\w*|rehab\w*|alleviat\w*|remed\w*|rheumat\w*|fibromyalgia|eczema|asthma|diabet\w*|cancer|covid|stiff\w*|sore\w*|cramp\w*|spasm\w*|chronic|symptom\w*|diagnos\w*|illness|disease|medical|clinical|physio\w*|chiropract\w*|osteo\w*|blood pressure|joints|posture|knot\w*|back problem\w*|lymph\w*|drainage|weight|slim\w*|digest\w*|energ\w*|hormon\w*|breath\w*|nerve\w*|tight\w*)\b/i;
 const HEALTH_ALL = new RegExp(HEALTH.source, "gi");
 // Medical and aesthetic treatments are sold on the site (owner's order 2026-12-24, Q-KWS-212), from lib/catalog.ts, where the
-// 18+ and consultation notice stands above them. The categories of data/services.json never show that notice, so none is added here.
+// 18+ and consultation notice stands above them. The shop system adds no such text to data/services.json: a new one is a person's edit.
 const MEDICAL =
   /\b(botox|botulinum|dysport|azzalure|bocouture|xeomin|anti[- ]?wrinkle|wrinkle[- ]relax\w*|b-?12|inject\w*|filler\w*|hifu|micro-?needl\w*|tattoo removal|laser|prp|mesotherap\w*|skin ?boosters?|spmu|micropigment\w*|semi-?permanent|permanent make-?up|dermal|chemical peel\w*|lipo\w*|fat dissolv\w*|iv drip\w*|vitamin (?:injections?|shots?|drips?)|microblad\w*|enhancement)\b/i;
 // The shop's own name is not a claim.
@@ -413,8 +413,8 @@ function faqDiff(before, after, ctx) {
   return out;
 }
 
-const SERVICE_FIELDS = ["name", "desc", "note", "featured", "variants"];
-const VARIANT_FIELDS = ["option", "minutes", "price", "treatwell_sku"];
+const SERVICE_FIELDS = ["name", "treatwell_name", "desc", "note", "featured", "variants"];
+const VARIANT_FIELDS = ["option", "minutes", "price", "treatwell_sku", "treatwell_option"];
 function servicesDiff(before, after, ctx) {
   const out = [];
   if (!same(before?.service_categories, after.service_categories)) out.push("service_categories: may not be changed by the shop system (the home page cards are a person's edit)");

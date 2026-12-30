@@ -3,6 +3,7 @@ import { ArrowUpRight, MessageCircle, Clock, MapPin, Sparkles, Check } from "luc
 import Reveal from "@/components/Reveal";
 import { SITE } from "@/lib/site";
 import { faqJsonLd, pageFaq } from "@/lib/faq";
+import { teamMembers } from "@/lib/team";
 import { buildWhatsAppLink, SOURCE_SIGNATURE, SOURCE_SIGNATURE_QUESTION } from "@/lib/whatsapp";
 import type { Metadata } from "next";
 
@@ -63,6 +64,10 @@ const TEAM = [
   { name: "Tip", role: "Massage therapist", detail: "Therapeutics and pain relief — Thai, deep tissue, Swedish and aromatherapy." },
   { name: "Sue · Pranee · Veronica", role: "Beauty & body experts", detail: "Nails, facials and skincare, hair removal and massage." },
 ];
+
+// The shop system owns data/team.json. While it is empty the list above stays on the page.
+const members = teamMembers();
+const PEOPLE = members.length ? members.map((m) => ({ name: m.display_name, role: m.role, detail: m.bio })) : TEAM;
 
 const BLEND = [
   { name: "Traditional Thai", note: "Energy-line work along the body, unhurried and rhythmic." },
@@ -471,7 +476,7 @@ export default function SignaturePage() {
                 body. These are the people in the room.
               </p>
               <ul className="mt-6 space-y-3">
-                {TEAM.map((m) => (
+                {PEOPLE.map((m) => (
                   <li key={m.name} className="rounded-2xl border border-ink/10 bg-ink/5 p-4">
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                       <span className="font-semibold">{m.name}</span>

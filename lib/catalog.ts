@@ -73,7 +73,8 @@ export function serviceEnquiryLabel(service: string, v: Variant): string {
 
 // The priced menu itself lives in data/services.json (lib/services.ts checks it; fields in
 // data/SERVICES.md). What stays below in code is everything with a legal ruling attached.
-export const CATALOG: CatalogCategory[] = CATALOG_DATA;
+const MEDICAL_SLUGS = ["injectables", "hifu", "spmu", "tattoo-removal"];
+export const CATALOG: CatalogCategory[] = CATALOG_DATA.filter((c) => !MEDICAL_SLUGS.includes(c.slug));
 
 
 // ---------------------------------------------------------------------------
@@ -83,76 +84,9 @@ export const CATALOG: CatalogCategory[] = CATALOG_DATA;
 export const MEDICAL_NOTICE =
   "For clients aged 18 and over. Results vary from person to person. Every treatment begins with a consultation to assess suitability; microblading and tattoo removal start with a consultation and patch test. Our practitioner licence is displayed in the shop and can be inspected on your visit.";
 
-export const CATALOG_MEDICAL: CatalogCategory[] = [
-  {
-    slug: "injectables",
-    title: "Cosmetic Injectables & Treatments",
-    blurb: "Lip, cheek, nose and jawline treatments, PRP and vitamins. Consultation first.",
-    services: [
-      { name: "Lip Enhancement", variants: [{ minutes: 30, price: { gbp: 129 } }]},
-      { name: "Lumi Eye Lifting and Wrinkle Correction", variants: [{ minutes: 30, price: { gbp: 129 } }]},
-      { name: "Cheek and Under-Eye Shape Lifting", variants: [{ minutes: 60, price: { gbp: 299 } }]},
-      { name: "Nose Enhancement", variants: [{ minutes: 30, price: { gbp: 129 } }]},
-      { name: "Smile Line Lifting", variants: [{ minutes: 60, price: { gbp: 299 } }]},
-      { name: "Chin and Jawline Strengthening", variants: [{ minutes: 30, price: { gbp: 129 } }]},
-      { name: "PRP — Vampire Facial", variants: [{ minutes: 60, price: { gbp: 280 } }]},
-      { name: "PRP — Hair Growth (Biotin)", variants: [{ minutes: 60, price: { gbp: 250 } }]},
-      { name: "PRP — Hand or Neck Collagen Reboot", variants: [{ minutes: 60, price: { gbp: 250 } }]},
-      { name: "Vitamin Injections", variants: [{ minutes: 10, price: { gbp: 60 } }]},
-      { name: "IV Drip", variants: [{ minutes: 15, price: { gbp: 60 } }]},
-      { name: "Anti-Wrinkle Injections", variants: [{ minutes: 30, price: { gbp: 120 } }]},
-      { name: "Intramuscular Injection (IM)", variants: [
-        { option: "Biotin, skin and hair", minutes: 15, price: { gbp: 60 } },
-        { option: "Glutathione, antioxidant", minutes: 15, price: { gbp: 60 } },
-        { option: "Vitamin B & C", minutes: 15, price: { gbp: 60 } },
-      ]},
-    ],
-  },
-  {
-    slug: "hifu",
-    title: "HIFU & Skin Treatments",
-    blurb: "Non-surgical skin tightening and rejuvenation. Consultation first.",
-    services: [
-      { name: "HIFU — Full Face", variants: [{ minutes: 45, price: { gbp: 299, wasGbp: 349 } }]},
-      { name: "HIFU — Face & Neck", variants: [{ minutes: 60, price: { gbp: 399, wasGbp: 449 } }]},
-      { name: "HIFU — Abdomen", variants: [{ minutes: 30, price: { gbp: 249, wasGbp: 299 } }]},
-      { name: "HIFU — Inner or Outer Thighs", variants: [{ minutes: 30, price: { gbp: 249, wasGbp: 299 } }]},
-      { name: "HIFU — Upper Arms", variants: [{ minutes: 25, price: { gbp: 199, wasGbp: 249 } }]},
-      { name: "3D Digital Skin Analysis", variants: [{ minutes: 15, price: { gbp: 40, wasGbp: 75 } }]},
-      { name: "No-Needle Mesotherapy — Skin Reboot", variants: [{ minutes: 90, price: { gbp: 120 } }]},
-      { name: "No-Needle Mesotherapy — Skin Reboot Package (buy 4, get 1 free)", variants: [{ minutes: 90, price: { gbp: 480 } }]},
-    ],
-  },
-  {
-    slug: "spmu",
-    title: "Semi-Permanent Make-up",
-    blurb: "Microblading and cosmetic tattooing for brows, eyeliner and lips. Consultation and patch test first.",
-    services: [
-      { name: "Microblading — Eyebrow", variants: [{ minutes: 90, price: { gbp: 199, wasGbp: 250 } }]},
-      { name: "Microblading — Eyeliner", variants: [{ minutes: 90, price: { gbp: 199, wasGbp: 250 } }]},
-      { name: "Microblading — Lip Liner", variants: [{ minutes: 90, price: { gbp: 249, wasGbp: 300 } }]},
-      { name: "Microblading — Full Lip Colour", variants: [{ minutes: 90, price: { gbp: 299, wasGbp: 400 } }]},
-      { name: "Microblading — Eyebrow + Eyeliner", variants: [{ minutes: 90, price: { gbp: 369, wasGbp: 500 } }]},
-      { name: "Microblading Top-Up (within 3 months)", variants: [{ minutes: 45, price: { gbp: 60 } }]},
-      { name: "Semi-Permanent Make-up — Eyebrows", variants: [{ minutes: 90, price: { gbp: 199, wasGbp: 299 } }]},
-      { name: "Semi-Permanent Make-up — Eyeliner", variants: [{ minutes: 90, price: { gbp: 199, wasGbp: 299 } }]},
-      { name: "Semi-Permanent Make-up — Lip Colour", variants: [{ minutes: 90, price: { gbp: 199, wasGbp: 399 } }]},
-      { name: "Patch Test", variants: [{ minutes: 5, price: { gbp: 5 } }]},
-    ],
-  },
-  {
-    slug: "tattoo-removal",
-    title: "Tattoo Removal",
-    blurb: "Laser tattoo removal. Consultation and patch test before any session.",
-    services: [
-      { name: "Tattoo Removal", variants: [
-        { option: "Small", minutes: 60, price: { gbp: 49 } },
-        { option: "Medium", minutes: 60, price: { gbp: 99 } },
-        { option: "Large", minutes: 60, price: { gbp: 199 } },
-      ]},
-    ],
-  },
-];
+// The medical and aesthetic prices are in data/services.json too, so they follow Treatwell like the rest.
+// These four categories render under MEDICAL_NOTICE and stay out of the plain menu and its structured data.
+export const CATALOG_MEDICAL: CatalogCategory[] = CATALOG_DATA.filter((c) => MEDICAL_SLUGS.includes(c.slug));
 
 /** Retail products available in the shop. */
 export const PRODUCTS: Product[] = [
